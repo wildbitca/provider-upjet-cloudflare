@@ -1,6 +1,10 @@
 package zero
 
-import ujconfig "github.com/crossplane/upjet/v2/pkg/config"
+import (
+	"encoding/json"
+
+	ujconfig "github.com/crossplane/upjet/v2/pkg/config"
+)
 
 // Configure adds Zero Trust resource configurators.
 func Configure(p *ujconfig.Provider) {
@@ -8,6 +12,7 @@ func Configure(p *ujconfig.Provider) {
 	// Configuring it requires a previous-secret expiry, so it must not be late-initialized.
 	p.AddResourceConfigurator("cloudflare_zero_trust_access_service_token", func(r *ujconfig.Resource) {
 		r.LateInitializer.IgnoredFields = append(r.LateInitializer.IgnoredFields, "client_secret_version")
+		r.Sensitive.AdditionalConnectionDetailsFn = serviceTokenConnectionDetails
 	})
 
 	// CF GET for self-hosted apps always returns both destinations and
@@ -17,6 +22,9 @@ func Configure(p *ujconfig.Provider) {
 	// The user picks exactly one of the two fields in their spec; the other
 	// must be absent so TF only sees a single field in main.tf.json.
 	p.AddResourceConfigurator("cloudflare_zero_trust_access_application", func(r *ujconfig.Resource) {
+		r.References["policies.include.service_token.token_id"] = ujconfig.Reference{
+			TerraformName: "cloudflare_zero_trust_access_service_token",
+		}
 		r.LateInitializer = ujconfig.LateInitializer{
 			IgnoredFields: []string{"destinations", "self_hosted_domains"},
 		}
@@ -30,4 +38,36 @@ func Configure(p *ujconfig.Provider) {
 			IgnoredFields: []string{"scim_config"},
 		}
 	})
+
+	p.AddResourceConfigurator("cloudflare_zero_trust_tunnel_cloudflared", func(r *ujconfig.Resource) {
+		r.Sensitive.AdditionalConnectionDetailsFn = tunnelConnectionDetails
+	})
+}
+
+func serviceTokenConnectionDetails(attrs map[string]any) (map[string][]byte, error) {
+	details := map[string][]byte{}
+	for _, key := range []string{"client_id", "client_secret"} {
+		if value, ok := attrs[key].(string); ok && value != "" {
+			details[key] = []byte(value)
+		}
+	}
+	return details, nil
+}
+
+func tunnelConnectionDetails(attrs map[string]any) (map[string][]byte, error) {
+	accountTag, _ := attrs["account_id"].(string)
+	tunnelID, _ := attrs["id"].(string)
+	tunnelSecret, _ := attrs["tunnel_secret"].(string)
+	if accountTag == "" || tunnelID == "" || tunnelSecret == "" {
+		return nil, nil
+	}
+	credentials, err := json.Marshal(map[string]string{
+		"AccountTag":   accountTag,
+		"TunnelID":     tunnelID,
+		"TunnelSecret": tunnelSecret,
+	})
+	if err != nil {
+		return nil, err
+	}
+	return map[string][]byte{"credentials.json": credentials, "tunnel_id": []byte(tunnelID)}, nil
 }
