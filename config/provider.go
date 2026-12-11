@@ -10,6 +10,7 @@ import (
 
 	accountCluster "github.com/wildbitca/provider-upjet-cloudflare/config/cluster/account"
 	addressCluster "github.com/wildbitca/provider-upjet-cloudflare/config/cluster/address"
+	connectivityCluster "github.com/wildbitca/provider-upjet-cloudflare/config/cluster/connectivity"
 	dnsCluster "github.com/wildbitca/provider-upjet-cloudflare/config/cluster/dns"
 	secretsstoreCluster "github.com/wildbitca/provider-upjet-cloudflare/config/cluster/secretsstore"
 	streamCluster "github.com/wildbitca/provider-upjet-cloudflare/config/cluster/stream"
@@ -17,6 +18,7 @@ import (
 	zoneCluster "github.com/wildbitca/provider-upjet-cloudflare/config/cluster/zone"
 	accountNamespaced "github.com/wildbitca/provider-upjet-cloudflare/config/namespaced/account"
 	addressNamespaced "github.com/wildbitca/provider-upjet-cloudflare/config/namespaced/address"
+	connectivityNamespaced "github.com/wildbitca/provider-upjet-cloudflare/config/namespaced/connectivity"
 	dnsNamespaced "github.com/wildbitca/provider-upjet-cloudflare/config/namespaced/dns"
 	secretsstoreNamespaced "github.com/wildbitca/provider-upjet-cloudflare/config/namespaced/secretsstore"
 	streamNamespaced "github.com/wildbitca/provider-upjet-cloudflare/config/namespaced/stream"
@@ -54,6 +56,7 @@ func GetProvider() *ujconfig.Provider {
 		zeroCluster.Configure,
 		secretsstoreCluster.Configure,
 		streamCluster.Configure,
+		connectivityCluster.Configure,
 	} {
 		configure(pc)
 	}
@@ -84,6 +87,7 @@ func GetProviderNamespaced() *ujconfig.Provider {
 		zeroNamespaced.Configure,
 		secretsstoreNamespaced.Configure,
 		streamNamespaced.Configure,
+		connectivityNamespaced.Configure,
 	} {
 		configure(pc)
 	}
