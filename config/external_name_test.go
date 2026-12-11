@@ -317,3 +317,135 @@ func TestSecretsStoreExternalNames(t *testing.T) {
 		})
 	}
 }
+
+func TestMTLSHostnameSettingsExternalName(t *testing.T) {
+	cfg := ExternalNameConfigs["cloudflare_zero_trust_access_mtls_hostname_settings"]
+	const accountID, zoneID = "023e105f4ecef8ad9ca31a8372d0c353", testZoneID
+
+	t.Run("GetExternalNameFn", func(t *testing.T) {
+		for name, tc := range map[string]struct {
+			tfstate map[string]interface{}
+			want    string
+			wantErr bool
+		}{
+			"account scope": {tfstate: map[string]interface{}{"account_id": accountID, "zone_id": nil}, want: "accounts/" + accountID},
+			"zone scope":    {tfstate: map[string]interface{}{"account_id": nil, "zone_id": zoneID}, want: "zones/" + zoneID},
+			"no scope":      {tfstate: map[string]interface{}{"hostname": "app.example.com"}, wantErr: true},
+		} {
+			t.Run(name, func(t *testing.T) {
+				got, err := cfg.GetExternalNameFn(tc.tfstate)
+				if (err != nil) != tc.wantErr {
+					t.Fatalf("GetExternalNameFn() error = %v, wantErr %t", err, tc.wantErr)
+				}
+				if got != tc.want {
+					t.Fatalf("GetExternalNameFn() = %q, want %q", got, tc.want)
+				}
+			})
+		}
+	})
+
+	t.Run("SetIdentifierArgumentFn", func(t *testing.T) {
+		for name, tc := range map[string]struct {
+			externalName string
+			want         map[string]interface{}
+		}{
+			"account scope": {externalName: "accounts/" + accountID, want: map[string]interface{}{"account_id": accountID}},
+			"zone scope":    {externalName: "zones/" + zoneID, want: map[string]interface{}{"zone_id": zoneID}},
+			"empty":         {want: map[string]interface{}{}},
+			"bare ID":       {externalName: accountID, want: map[string]interface{}{}},
+			"unknown scope": {externalName: "users/" + accountID, want: map[string]interface{}{}},
+			"extra segment": {externalName: "zones/" + zoneID + "/x", want: map[string]interface{}{}},
+		} {
+			t.Run(name, func(t *testing.T) {
+				got := map[string]interface{}{}
+				cfg.SetIdentifierArgumentFn(got, tc.externalName)
+				if len(got) != len(tc.want) {
+					t.Fatalf("SetIdentifierArgumentFn() = %v, want %v", got, tc.want)
+				}
+				for k, v := range tc.want {
+					if got[k] != v {
+						t.Fatalf("SetIdentifierArgumentFn() = %v, want %v", got, tc.want)
+					}
+				}
+			})
+		}
+	})
+
+	t.Run("GetImportIDFn", func(t *testing.T) {
+		for name, tc := range map[string]struct {
+			externalName string
+			parameters   map[string]interface{}
+			want         string
+			wantErr      bool
+		}{
+			"no external name skips import":  {parameters: map[string]interface{}{"account_id": accountID}},
+			"account scope":                  {externalName: "accounts/" + accountID, want: "accounts/" + accountID},
+			"zone scope":                     {externalName: "zones/" + zoneID, want: "zones/" + zoneID},
+			"bare ID uses scope argument":    {externalName: zoneID, parameters: map[string]interface{}{"zone_id": zoneID}, want: "zones/" + zoneID},
+			"bare ID without scope argument": {externalName: zoneID, wantErr: true},
+		} {
+			t.Run(name, func(t *testing.T) {
+				got, err := cfg.GetImportIDFn(context.Background(), tc.externalName, tc.parameters, nil)
+				if (err != nil) != tc.wantErr {
+					t.Fatalf("GetImportIDFn() error = %v, wantErr %t", err, tc.wantErr)
+				}
+				if got != tc.want {
+					t.Fatalf("GetImportIDFn() = %q, want %q", got, tc.want)
+				}
+			})
+		}
+	})
+
+	t.Run("GetIDFn", func(t *testing.T) {
+		for _, externalName := range []string{"", "accounts/" + accountID} {
+			got, err := cfg.GetIDFn(context.Background(), externalName, nil, nil)
+			if err != nil || got != externalName {
+				t.Fatalf("GetIDFn(%q) = (%q, %v), want the external name", externalName, got, err)
+			}
+		}
+	})
+}
+
+// Resources with no `id` attribute whose external name cannot yet be derived
+// from state. Each fails every observe with "cannot find id in tfstate".
+var idLessWithoutExternalName = map[string]bool{
+	"cloudflare_api_shield_discovery_operation":       true,
+	"cloudflare_api_shield_schema":                    true,
+	"cloudflare_calls_sfu_app":                        true,
+	"cloudflare_calls_turn_app":                       true,
+	"cloudflare_logpush_ownership_challenge":          true,
+	"cloudflare_oauth_client":                         true,
+	"cloudflare_organization_profile":                 true,
+	"cloudflare_queue_consumer":                       true,
+	"cloudflare_rate_limit":                           true,
+	"cloudflare_schema_validation_operation_settings": true,
+	"cloudflare_snippets":                             true,
+	"cloudflare_stream":                               true,
+	"cloudflare_stream_audio_track":                   true,
+	"cloudflare_stream_caption_language":              true,
+	"cloudflare_stream_download":                      true,
+	"cloudflare_stream_live_input":                    true,
+	"cloudflare_stream_watermark":                     true,
+	"cloudflare_stream_webhook":                       true,
+}
+
+func TestIDLessResourcesYieldExternalName(t *testing.T) {
+	for _, p := range []*config.Provider{GetProvider(), GetProviderNamespaced()} {
+		for name, cfg := range p.Resources {
+			if _, ok := cfg.TerraformResource.Schema["id"]; ok {
+				continue
+			}
+			state := map[string]any{}
+			for attr := range cfg.TerraformResource.Schema {
+				state[attr] = "v-" + attr
+			}
+			_, err := resource.SetCriticalAnnotations(&metav1.ObjectMeta{}, cfg, state, "")
+			switch {
+			case idLessWithoutExternalName[name] && err == nil:
+				t.Errorf("%s now yields an external name; remove it from idLessWithoutExternalName", name)
+			case !idLessWithoutExternalName[name] && err != nil:
+				t.Errorf("%s has no id attribute and SetCriticalAnnotations() = %v", name, err)
+			}
+		}
+	}
+}
