@@ -65,6 +65,87 @@ var accountIDAsExternalName = config.ExternalName{
 	DisableNameInitializer: true,
 }
 
+// idScope is a Cloudflare scope (account or zone) that can own a resource.
+type idScope struct {
+	segment string
+	attr    string
+}
+
+var (
+	accountScope = idScope{segment: "accounts", attr: "account_id"}
+	zoneScope    = idScope{segment: "zones", attr: "zone_id"}
+)
+
+type idScopes []idScope
+
+// parse splits "<segment>/<id>" into the scope and its ID.
+func (ss idScopes) parse(externalName string) (idScope, string, bool) {
+	segment, id, ok := strings.Cut(externalName, "/")
+	if !ok || id == "" || strings.Contains(id, "/") {
+		return idScope{}, "", false
+	}
+	for _, s := range ss {
+		if s.segment == segment {
+			return s, id, true
+		}
+	}
+	return idScope{}, "", false
+}
+
+// nameFrom builds "<segment>/<id>" from the first scope attribute set in args.
+func (ss idScopes) nameFrom(args map[string]interface{}) (string, bool) {
+	for _, s := range ss {
+		if id, ok := args[s.attr].(string); ok && id != "" {
+			return s.segment + "/" + id, true
+		}
+	}
+	return "", false
+}
+
+func (ss idScopes) attrs() string {
+	a := make([]string, len(ss))
+	for i, s := range ss {
+		a[i] = s.attr
+	}
+	return strings.Join(a, ", ")
+}
+
+// scopeIDAsExternalName is for singletons with no `id` attribute that can be
+// owned by any one of several scopes. The external name is
+// "<segment>/<scope id>" (e.g. "accounts/<account_id>"), which is also the
+// Terraform import ID, and it sets the matching scope argument.
+func scopeIDAsExternalName(scopes ...idScope) config.ExternalName {
+	ss := idScopes(scopes)
+	return config.ExternalName{
+		SetIdentifierArgumentFn: func(base map[string]interface{}, externalName string) {
+			if s, id, ok := ss.parse(externalName); ok {
+				base[s.attr] = id
+			}
+		},
+		GetExternalNameFn: func(tfstate map[string]interface{}) (string, error) {
+			if name, ok := ss.nameFrom(tfstate); ok {
+				return name, nil
+			}
+			return "", fmt.Errorf("cannot determine external name: none of %s found in tfstate", ss.attrs())
+		},
+		GetIDFn: config.ExternalNameAsID,
+		GetImportIDFn: func(_ context.Context, externalName string, parameters, _ map[string]interface{}) (string, error) {
+			if externalName == "" {
+				return "", nil
+			}
+			if _, _, ok := ss.parse(externalName); ok {
+				return externalName, nil
+			}
+			if name, ok := ss.nameFrom(parameters); ok {
+				return name, nil
+			}
+			return "", fmt.Errorf("cannot determine import ID: external name %q has no known scope prefix and none of %s is set",
+				externalName, ss.attrs())
+		},
+		DisableNameInitializer: true,
+	}
+}
+
 // bucketNameAsExternalName is a custom ExternalName config for R2
 // bucket-scoped singletons (lifecycle, cors, lock, sippy, event
 // notification). These resources' Terraform Plugin Framework schema:
@@ -203,13 +284,13 @@ func scopedExternalName(scopeKeys ...string) config.ExternalName {
 // provider. Cloudflare uses Terraform Plugin Framework. All 198 managed
 // resources use IdentifierFromProvider (provider-generated IDs).
 // Resources whose TF provider schema omits the `id` attribute use
-// zoneIDAsExternalName / accountIDAsExternalName / bucketNameAsExternalName
-// depending on their scope.
+// zoneIDAsExternalName / accountIDAsExternalName / scopeIDAsExternalName /
+// bucketNameAsExternalName / attributeAsExternalName depending on their scope.
 // See https://registry.terraform.io/providers/cloudflare/cloudflare/latest/docs
 var ExternalNameConfigs = map[string]config.ExternalName{
 	"cloudflare_access_rule":                                     config.IdentifierFromProvider,
 	"cloudflare_account":                                         config.IdentifierFromProvider,
-	"cloudflare_account_dns_settings":                            config.IdentifierFromProvider,
+	"cloudflare_account_dns_settings":                            attributeAsExternalName("account_id"),
 	"cloudflare_account_dns_settings_internal_view":              config.IdentifierFromProvider,
 	"cloudflare_account_member":                                  config.IdentifierFromProvider,
 	"cloudflare_account_subscription":                            config.IdentifierFromProvider,
@@ -241,7 +322,7 @@ var ExternalNameConfigs = map[string]config.ExternalName{
 	"cloudflare_cloudforce_one_request_message":                  config.IdentifierFromProvider,
 	"cloudflare_cloudforce_one_request_priority":                 config.IdentifierFromProvider,
 	"cloudflare_connectivity_directory_service":                  config.IdentifierFromProvider,
-	"cloudflare_content_scanning":                                config.IdentifierFromProvider,
+	"cloudflare_content_scanning":                                zoneIDAsExternalName,
 	"cloudflare_content_scanning_expression":                     config.IdentifierFromProvider,
 	"cloudflare_custom_hostname":                                 config.IdentifierFromProvider,
 	"cloudflare_custom_hostname_fallback_origin":                 config.IdentifierFromProvider,
@@ -281,7 +362,7 @@ var ExternalNameConfigs = map[string]config.ExternalName{
 	"cloudflare_logpull_retention":                               config.IdentifierFromProvider,
 	"cloudflare_logpush_job":                                     config.IdentifierFromProvider,
 	"cloudflare_logpush_ownership_challenge":                     config.IdentifierFromProvider,
-	"cloudflare_magic_network_monitoring_configuration":          config.IdentifierFromProvider,
+	"cloudflare_magic_network_monitoring_configuration":          attributeAsExternalName("account_id"),
 	"cloudflare_magic_network_monitoring_rule":                   config.IdentifierFromProvider,
 	"cloudflare_magic_transit_connector":                         config.IdentifierFromProvider,
 	"cloudflare_magic_transit_site":                              config.IdentifierFromProvider,
@@ -324,7 +405,7 @@ var ExternalNameConfigs = map[string]config.ExternalName{
 	"cloudflare_ruleset":                                                 config.IdentifierFromProvider,
 	"cloudflare_schema_validation_operation_settings":                    config.IdentifierFromProvider,
 	"cloudflare_schema_validation_schemas":                               config.IdentifierFromProvider,
-	"cloudflare_schema_validation_settings":                              config.IdentifierFromProvider,
+	"cloudflare_schema_validation_settings":                              zoneIDAsExternalName,
 	"cloudflare_secrets_store":                                           scopedExternalName("account_id"),
 	"cloudflare_secrets_store_secret":                                    scopedExternalName("account_id", "store_id"),
 	"cloudflare_snippet":                                                 config.IdentifierFromProvider,
@@ -377,7 +458,7 @@ var ExternalNameConfigs = map[string]config.ExternalName{
 	"cloudflare_zero_trust_access_infrastructure_target":                 config.IdentifierFromProvider,
 	"cloudflare_zero_trust_access_key_configuration":                     config.IdentifierFromProvider,
 	"cloudflare_zero_trust_access_mtls_certificate":                      config.IdentifierFromProvider,
-	"cloudflare_zero_trust_access_mtls_hostname_settings":                config.IdentifierFromProvider,
+	"cloudflare_zero_trust_access_mtls_hostname_settings":                scopeIDAsExternalName(accountScope, zoneScope),
 	"cloudflare_zero_trust_access_policy":                                config.IdentifierFromProvider,
 	"cloudflare_zero_trust_access_service_token":                         config.IdentifierFromProvider,
 	"cloudflare_zero_trust_access_short_lived_certificate":               config.IdentifierFromProvider,
@@ -385,12 +466,12 @@ var ExternalNameConfigs = map[string]config.ExternalName{
 	"cloudflare_zero_trust_device_custom_profile":                        config.IdentifierFromProvider,
 	"cloudflare_zero_trust_device_custom_profile_local_domain_fallback":  config.IdentifierFromProvider,
 	"cloudflare_zero_trust_device_default_profile":                       config.IdentifierFromProvider,
-	"cloudflare_zero_trust_device_default_profile_certificates":          config.IdentifierFromProvider,
+	"cloudflare_zero_trust_device_default_profile_certificates":          zoneIDAsExternalName,
 	"cloudflare_zero_trust_device_default_profile_local_domain_fallback": config.IdentifierFromProvider,
 	"cloudflare_zero_trust_device_managed_networks":                      config.IdentifierFromProvider,
 	"cloudflare_zero_trust_device_posture_integration":                   config.IdentifierFromProvider,
 	"cloudflare_zero_trust_device_posture_rule":                          config.IdentifierFromProvider,
-	"cloudflare_zero_trust_device_settings":                              config.IdentifierFromProvider,
+	"cloudflare_zero_trust_device_settings":                              attributeAsExternalName("account_id"),
 	"cloudflare_zero_trust_dex_test":                                     config.IdentifierFromProvider,
 	"cloudflare_zero_trust_dlp_custom_entry":                             config.IdentifierFromProvider,
 	"cloudflare_zero_trust_dlp_custom_profile":                           config.IdentifierFromProvider,
@@ -409,7 +490,7 @@ var ExternalNameConfigs = map[string]config.ExternalName{
 	"cloudflare_zero_trust_network_hostname_route":                       config.IdentifierFromProvider,
 	// TrustOrganization is a singleton per account; TF uses account_id as ID.
 	"cloudflare_zero_trust_organization":                       accountIDAsExternalName,
-	"cloudflare_zero_trust_risk_behavior":                      config.IdentifierFromProvider,
+	"cloudflare_zero_trust_risk_behavior":                      attributeAsExternalName("account_id"),
 	"cloudflare_zero_trust_risk_scoring_integration":           config.IdentifierFromProvider,
 	"cloudflare_zero_trust_tunnel_cloudflared":                 scopedExternalName("account_id"),
 	"cloudflare_zero_trust_tunnel_cloudflared_config":          config.IdentifierFromProvider,
@@ -419,7 +500,7 @@ var ExternalNameConfigs = map[string]config.ExternalName{
 	"cloudflare_zone":                config.IdentifierFromProvider,
 	"cloudflare_zone_cache_reserve":  config.IdentifierFromProvider,
 	"cloudflare_zone_cache_variants": config.IdentifierFromProvider,
-	"cloudflare_zone_dns_settings":   config.IdentifierFromProvider,
+	"cloudflare_zone_dns_settings":   zoneIDAsExternalName,
 	"cloudflare_zone_dnssec":         config.IdentifierFromProvider,
 	"cloudflare_zone_hold":           config.IdentifierFromProvider,
 	"cloudflare_zone_lockdown":       config.IdentifierFromProvider,
