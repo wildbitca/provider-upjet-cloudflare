@@ -411,7 +411,7 @@ var ExternalNameConfigs = map[string]config.ExternalName{
 	"cloudflare_zero_trust_organization":                       accountIDAsExternalName,
 	"cloudflare_zero_trust_risk_behavior":                      config.IdentifierFromProvider,
 	"cloudflare_zero_trust_risk_scoring_integration":           config.IdentifierFromProvider,
-	"cloudflare_zero_trust_tunnel_cloudflared":                 config.IdentifierFromProvider,
+	"cloudflare_zero_trust_tunnel_cloudflared":                 scopedExternalName("account_id"),
 	"cloudflare_zero_trust_tunnel_cloudflared_config":          config.IdentifierFromProvider,
 	"cloudflare_zero_trust_tunnel_cloudflared_route":           config.IdentifierFromProvider,
 	"cloudflare_zero_trust_tunnel_cloudflared_virtual_network": config.IdentifierFromProvider,
