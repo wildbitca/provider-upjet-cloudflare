@@ -196,6 +196,7 @@ type BindingsInitParameters struct {
 
 	// (String) Name of Worker to bind to.
 	// Name of Worker to bind to.
+	// +crossplane:generate:reference:type=github.com/wildbitca/provider-upjet-cloudflare/apis/namespaced/workers/v1alpha1.Script
 	Service *string `json:"service,omitempty" tf:"service,omitempty"`
 
 	// (String) Identifier of the VPC service to bind to.
@@ -210,6 +211,14 @@ type BindingsInitParameters struct {
 	// Selector for a DirectoryService in connectivity to populate serviceId.
 	// +kubebuilder:validation:Optional
 	ServiceIDSelector *v2.NamespacedSelector `json:"serviceIdSelector,omitempty" tf:"-"`
+
+	// Reference to a Script in workers to populate service.
+	// +kubebuilder:validation:Optional
+	ServiceRef *v2.NamespacedReference `json:"serviceRef,omitempty" tf:"-"`
+
+	// Selector for a Script in workers to populate service.
+	// +kubebuilder:validation:Optional
+	ServiceSelector *v2.NamespacedSelector `json:"serviceSelector,omitempty" tf:"-"`
 
 	// (Attributes) A simple rate limit. (see below for nested schema)
 	Simple *SimpleInitParameters `json:"simple,omitempty" tf:"simple,omitempty"`
@@ -590,6 +599,7 @@ type BindingsParameters struct {
 
 	// (String) Name of Worker to bind to.
 	// Name of Worker to bind to.
+	// +crossplane:generate:reference:type=github.com/wildbitca/provider-upjet-cloudflare/apis/namespaced/workers/v1alpha1.Script
 	// +kubebuilder:validation:Optional
 	Service *string `json:"service,omitempty" tf:"service,omitempty"`
 
@@ -606,6 +616,14 @@ type BindingsParameters struct {
 	// Selector for a DirectoryService in connectivity to populate serviceId.
 	// +kubebuilder:validation:Optional
 	ServiceIDSelector *v2.NamespacedSelector `json:"serviceIdSelector,omitempty" tf:"-"`
+
+	// Reference to a Script in workers to populate service.
+	// +kubebuilder:validation:Optional
+	ServiceRef *v2.NamespacedReference `json:"serviceRef,omitempty" tf:"-"`
+
+	// Selector for a Script in workers to populate service.
+	// +kubebuilder:validation:Optional
+	ServiceSelector *v2.NamespacedSelector `json:"serviceSelector,omitempty" tf:"-"`
 
 	// (Attributes) A simple rate limit. (see below for nested schema)
 	// +kubebuilder:validation:Optional
