@@ -369,6 +369,16 @@ func (in *BindingsInitParameters) DeepCopyInto(out *BindingsInitParameters) {
 		*out = new(v2.Selector)
 		(*in).DeepCopyInto(*out)
 	}
+	if in.ServiceRef != nil {
+		in, out := &in.ServiceRef, &out.ServiceRef
+		*out = new(v2.Reference)
+		(*in).DeepCopyInto(*out)
+	}
+	if in.ServiceSelector != nil {
+		in, out := &in.ServiceSelector, &out.ServiceSelector
+		*out = new(v2.Selector)
+		(*in).DeepCopyInto(*out)
+	}
 	if in.Simple != nil {
 		in, out := &in.Simple, &out.Simple
 		*out = new(SimpleInitParameters)
@@ -867,6 +877,16 @@ func (in *BindingsParameters) DeepCopyInto(out *BindingsParameters) {
 	}
 	if in.ServiceIDSelector != nil {
 		in, out := &in.ServiceIDSelector, &out.ServiceIDSelector
+		*out = new(v2.Selector)
+		(*in).DeepCopyInto(*out)
+	}
+	if in.ServiceRef != nil {
+		in, out := &in.ServiceRef, &out.ServiceRef
+		*out = new(v2.Reference)
+		(*in).DeepCopyInto(*out)
+	}
+	if in.ServiceSelector != nil {
+		in, out := &in.ServiceSelector, &out.ServiceSelector
 		*out = new(v2.Selector)
 		(*in).DeepCopyInto(*out)
 	}
