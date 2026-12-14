@@ -35,7 +35,7 @@ spec:
     schema:
       openAPIV3Schema:
         description: Variant is the Schema for the Variants API. Accepted Permissions
-          Images ReadImages Write
+          Images Metadata ReadImages ReadImages Write
         properties:
           apiVersion:
             description: |-

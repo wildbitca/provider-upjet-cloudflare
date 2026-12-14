@@ -35,7 +35,7 @@ spec:
     schema:
       openAPIV3Schema:
         description: LiveInput is the Schema for the LiveInputs API. Accepted Permissions
-          Stream ReadStream Write
+          Stream Metadata ReadStream ReadStream Write
         properties:
           apiVersion:
             description: |-

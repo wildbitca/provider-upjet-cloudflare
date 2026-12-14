@@ -232,7 +232,10 @@ type TrustAccessAIControlsMcpServerObservation struct {
 	// Route outbound traffic to this MCP server through Zero Trust Secure Web Gateway.
 	SecureWebGateway *bool `json:"secureWebGateway,omitempty" tf:"secure_web_gateway,omitempty"`
 
-	// (String)
+	// (String) Current sync state of the server
+	// Available values: "waiting", "ready", "stale", "error".
+	// Current sync state of the server
+	// Available values: "waiting", "ready", "stale", "error".
 	Status *string `json:"status,omitempty" tf:"status,omitempty"`
 
 	// (List of Map of String)

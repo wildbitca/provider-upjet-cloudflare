@@ -223,7 +223,7 @@ spec:
               atProvider:
                 properties:
                   id:
-                    description: (String) The ID of the rule.
+                    description: (String) The ID of this resource.
                     type: string
                   rules:
                     description: (Attributes List) (see below for nested schema)

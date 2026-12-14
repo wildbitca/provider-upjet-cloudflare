@@ -35,7 +35,10 @@ spec:
     schema:
       openAPIV3Schema:
         description: Workflow is the Schema for the Workflows API. Accepted Permissions
-          Workers Scripts ReadWorkers Scripts WriteWorkers Tail Read
+          Granular Workers Scripts ReadIndividual Workers AdminIndividual Workers
+          Content Read-OnlyIndividual Workers EditorIndividual Workers Metadata Read-OnlyWorkers
+          AdminWorkers Content Read-OnlyWorkers EditorWorkers Metadata Read-OnlyWorkers
+          Scripts ReadWorkers Scripts WriteWorkers Tail Read
         properties:
           apiVersion:
             description: |-

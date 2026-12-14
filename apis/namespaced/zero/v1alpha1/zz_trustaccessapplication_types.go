@@ -625,6 +625,9 @@ type DestinationsInitParameters struct {
 	// A MCP server id configured in ai-controls. Access will secure the MCP server if accessed through a MCP portal.
 	McpServerID *string `json:"mcpServerId,omitempty" tf:"mcp_server_id,omitempty"`
 
+	// (Attributes List) Rules that override how Access handles requests to this destination. Each rule can make a matching path public, bypassing Access authentication. Overrides are supported for public destinations and Worker destinations. (see below for nested schema)
+	Overrides []OverridesInitParameters `json:"overrides,omitempty" tf:"overrides,omitempty"`
+
 	// (String) The port range of the destination. Can be a single port or a range of ports. When omitted, all ports will match.
 	// The port range of the destination. Can be a single port or a range of ports. When omitted, all ports will match.
 	PortRange *string `json:"portRange,omitempty" tf:"port_range,omitempty"`
@@ -666,6 +669,9 @@ type DestinationsObservation struct {
 	// controls. Access will secure the MCP server if accessed through a MCP portal.
 	// A MCP server id configured in ai-controls. Access will secure the MCP server if accessed through a MCP portal.
 	McpServerID *string `json:"mcpServerId,omitempty" tf:"mcp_server_id,omitempty"`
+
+	// (Attributes List) Rules that override how Access handles requests to this destination. Each rule can make a matching path public, bypassing Access authentication. Overrides are supported for public destinations and Worker destinations. (see below for nested schema)
+	Overrides []OverridesObservation `json:"overrides,omitempty" tf:"overrides,omitempty"`
 
 	// (String) The port range of the destination. Can be a single port or a range of ports. When omitted, all ports will match.
 	// The port range of the destination. Can be a single port or a range of ports. When omitted, all ports will match.
@@ -712,6 +718,10 @@ type DestinationsParameters struct {
 	// A MCP server id configured in ai-controls. Access will secure the MCP server if accessed through a MCP portal.
 	// +kubebuilder:validation:Optional
 	McpServerID *string `json:"mcpServerId,omitempty" tf:"mcp_server_id,omitempty"`
+
+	// (Attributes List) Rules that override how Access handles requests to this destination. Each rule can make a matching path public, bypassing Access authentication. Overrides are supported for public destinations and Worker destinations. (see below for nested schema)
+	// +kubebuilder:validation:Optional
+	Overrides []OverridesParameters `json:"overrides,omitempty" tf:"overrides,omitempty"`
 
 	// (String) The port range of the destination. Can be a single port or a range of ports. When omitted, all ports will match.
 	// The port range of the destination. Can be a single port or a range of ports. When omitted, all ports will match.
@@ -2859,6 +2869,47 @@ type OperationsParameters struct {
 	Update *bool `json:"update,omitempty" tf:"update,omitempty"`
 }
 
+type OverridesInitParameters struct {
+
+	// (String) The behavior to apply to matching requests.
+	// Available value: "public".
+	// The behavior to apply to matching requests.
+	// Available value: "public".
+	Behavior *string `json:"behavior,omitempty" tf:"behavior,omitempty"`
+
+	// (String) The request path pattern to match. Wildcards (*) are supported, but each path segment may have at most one wildcard. Unlike the uri in public destinations, override path patterns do not implicitly cover subpaths; to do that, use a wildcard.
+	// The request path pattern to match. Wildcards (`*`) are supported, but each path segment may have at most one wildcard. Unlike the `uri` in public destinations, override path patterns do not implicitly cover subpaths; to do that, use a wildcard.
+	PathPattern *string `json:"pathPattern,omitempty" tf:"path_pattern,omitempty"`
+}
+
+type OverridesObservation struct {
+
+	// (String) The behavior to apply to matching requests.
+	// Available value: "public".
+	// The behavior to apply to matching requests.
+	// Available value: "public".
+	Behavior *string `json:"behavior,omitempty" tf:"behavior,omitempty"`
+
+	// (String) The request path pattern to match. Wildcards (*) are supported, but each path segment may have at most one wildcard. Unlike the uri in public destinations, override path patterns do not implicitly cover subpaths; to do that, use a wildcard.
+	// The request path pattern to match. Wildcards (`*`) are supported, but each path segment may have at most one wildcard. Unlike the `uri` in public destinations, override path patterns do not implicitly cover subpaths; to do that, use a wildcard.
+	PathPattern *string `json:"pathPattern,omitempty" tf:"path_pattern,omitempty"`
+}
+
+type OverridesParameters struct {
+
+	// (String) The behavior to apply to matching requests.
+	// Available value: "public".
+	// The behavior to apply to matching requests.
+	// Available value: "public".
+	// +kubebuilder:validation:Optional
+	Behavior *string `json:"behavior" tf:"behavior,omitempty"`
+
+	// (String) The request path pattern to match. Wildcards (*) are supported, but each path segment may have at most one wildcard. Unlike the uri in public destinations, override path patterns do not implicitly cover subpaths; to do that, use a wildcard.
+	// The request path pattern to match. Wildcards (`*`) are supported, but each path segment may have at most one wildcard. Unlike the `uri` in public destinations, override path patterns do not implicitly cover subpaths; to do that, use a wildcard.
+	// +kubebuilder:validation:Optional
+	PathPattern *string `json:"pathPattern" tf:"path_pattern,omitempty"`
+}
+
 type PoliciesInitParameters struct {
 
 	// (Attributes) The rules that define how users may connect to the targets secured by your application. (see below for nested schema)
@@ -2893,6 +2944,10 @@ type PoliciesInitParameters struct {
 
 	// (Attributes Set) Rules evaluated with an AND logical operator. To match the policy, a user must meet all of the Require rules. (see below for nested schema)
 	Require []RequireInitParameters `json:"require,omitempty" tf:"require,omitempty"`
+
+	// (String) The amount of time that tokens issued for this application will be valid. Must be in the format 300ms or 2h45m. Valid time units are: ns, us (or µs), ms, s, m, h. For infrastructure applications, this is the maximum connection duration; connections are terminated once it elapses. Infrastructure durations must use s, m, or h and resolve to whole seconds. Defaults to 24h for supported application types.
+	// The amount of time that tokens issued for the application will be valid. Must be in the format `300ms` or `2h45m`. Valid time units are: ns, us (or µs), ms, s, m, h. Takes precedence over the application's `session_duration`. Only for policies created in the application (with `include`), and not supported by infrastructure applications.
+	SessionDuration *string `json:"sessionDuration,omitempty" tf:"session_duration,omitempty"`
 }
 
 type PoliciesMfaConfigInitParameters struct {
@@ -2983,6 +3038,10 @@ type PoliciesObservation struct {
 
 	// (Attributes Set) Rules evaluated with an AND logical operator. To match the policy, a user must meet all of the Require rules. (see below for nested schema)
 	Require []RequireObservation `json:"require,omitempty" tf:"require,omitempty"`
+
+	// (String) The amount of time that tokens issued for this application will be valid. Must be in the format 300ms or 2h45m. Valid time units are: ns, us (or µs), ms, s, m, h. For infrastructure applications, this is the maximum connection duration; connections are terminated once it elapses. Infrastructure durations must use s, m, or h and resolve to whole seconds. Defaults to 24h for supported application types.
+	// The amount of time that tokens issued for the application will be valid. Must be in the format `300ms` or `2h45m`. Valid time units are: ns, us (or µs), ms, s, m, h. Takes precedence over the application's `session_duration`. Only for policies created in the application (with `include`), and not supported by infrastructure applications.
+	SessionDuration *string `json:"sessionDuration,omitempty" tf:"session_duration,omitempty"`
 }
 
 type PoliciesParameters struct {
@@ -3028,6 +3087,11 @@ type PoliciesParameters struct {
 	// (Attributes Set) Rules evaluated with an AND logical operator. To match the policy, a user must meet all of the Require rules. (see below for nested schema)
 	// +kubebuilder:validation:Optional
 	Require []RequireParameters `json:"require,omitempty" tf:"require,omitempty"`
+
+	// (String) The amount of time that tokens issued for this application will be valid. Must be in the format 300ms or 2h45m. Valid time units are: ns, us (or µs), ms, s, m, h. For infrastructure applications, this is the maximum connection duration; connections are terminated once it elapses. Infrastructure durations must use s, m, or h and resolve to whole seconds. Defaults to 24h for supported application types.
+	// The amount of time that tokens issued for the application will be valid. Must be in the format `300ms` or `2h45m`. Valid time units are: ns, us (or µs), ms, s, m, h. Takes precedence over the application's `session_duration`. Only for policies created in the application (with `include`), and not supported by infrastructure applications.
+	// +kubebuilder:validation:Optional
+	SessionDuration *string `json:"sessionDuration,omitempty" tf:"session_duration,omitempty"`
 }
 
 type RdpInitParameters struct {

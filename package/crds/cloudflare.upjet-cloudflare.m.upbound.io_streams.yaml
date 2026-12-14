@@ -35,7 +35,7 @@ spec:
     schema:
       openAPIV3Schema:
         description: Stream is the Schema for the Streams API. Accepted Permissions
-          Stream ReadStream Write
+          AI Search Index EngineStream Metadata ReadStream ReadStream Write
         properties:
           apiVersion:
             description: |-
@@ -484,6 +484,11 @@ spec:
                       defined identifier for the media creator.
                       A user-defined identifier for the media creator.
                     type: string
+                  customerCode:
+                    description: |-
+                      (String) The account's unique customer code.
+                      The account's unique customer code.
+                    type: string
                   directUser:
                     description: |-
                       (Boolean) Provisions a URL to let your end users upload videos directly to Cloudflare Stream without exposing your API token to clients.
@@ -494,6 +499,13 @@ spec:
                       1 means the duration is unknown. The duration becomes available after the upload and before the video is ready.
                       The duration of the video in seconds. A value of `-1` means the duration is unknown. The duration becomes available after the upload and before the video is ready.
                     type: number
+                  encodingMode:
+                    description: |-
+                      (String) Specifies whether to generate a preview rendition before the standard encoding ladder. default generates only the standard encoding ladder. previewFirst generates a preview rendition first.
+                      Available values: "default", "previewFirst".
+                      Specifies whether to generate a preview rendition before the standard encoding ladder. `default` generates only the standard encoding ladder. `previewFirst` generates a preview rendition first.
+                      Available values: "default", "previewFirst".
+                    type: string
                   id:
                     type: string
                   identifier:
@@ -558,6 +570,12 @@ spec:
                     description: |-
                       (String) The video's preview page URI. This field is omitted until encoding is complete.
                       The video's preview page URI. This field is omitted until encoding is complete.
+                    type: string
+                  previewStatus:
+                    description: |-
+                      eligible-container", "not-eligible-video-codec", "not-eligible-audio-codec", "not-eligible-resolution", "not-eligible-bitrate", "not-eligible-gop", "not-eligible-pixel-format", "not-eligible-edit-list".
+                      Reports the current status of preview generation. This value is `null` when `encodingMode` is `default`.
+                      Available values: "pending", "ready", "error", "not-eligible-container", "not-eligible-video-codec", "not-eligible-audio-codec", "not-eligible-resolution", "not-eligible-bitrate", "not-eligible-gop", "not-eligible-pixel-format", "not-eligible-edit-list".
                     type: string
                   publicDetails:
                     description: (Attributes) Public details for the video including

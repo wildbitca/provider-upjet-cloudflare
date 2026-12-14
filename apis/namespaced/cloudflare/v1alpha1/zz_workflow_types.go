@@ -276,7 +276,7 @@ type WorkflowStatus struct {
 // +kubebuilder:subresource:status
 // +kubebuilder:storageversion
 
-// Workflow is the Schema for the Workflows API. Accepted Permissions Workers Scripts ReadWorkers Scripts WriteWorkers Tail Read
+// Workflow is the Schema for the Workflows API. Accepted Permissions Granular Workers Scripts ReadIndividual Workers AdminIndividual Workers Content Read-OnlyIndividual Workers EditorIndividual Workers Metadata Read-OnlyWorkers AdminWorkers Content Read-OnlyWorkers EditorWorkers Metadata Read-OnlyWorkers Scripts ReadWorkers Scripts WriteWorkers Tail Read
 // +kubebuilder:printcolumn:name="SYNCED",type="string",JSONPath=".status.conditions[?(@.type=='Synced')].status"
 // +kubebuilder:printcolumn:name="READY",type="string",JSONPath=".status.conditions[?(@.type=='Ready')].status"
 // +kubebuilder:printcolumn:name="EXTERNAL-NAME",type="string",JSONPath=".metadata.annotations.crossplane\\.io/external-name"

@@ -35,7 +35,7 @@ spec:
     schema:
       openAPIV3Schema:
         description: TrustGatewayPolicy is the Schema for the TrustGatewayPolicys
-          API.
+          API. Accepted Permissions Zero Trust ReadZero Trust Write
         properties:
           apiVersion:
             description: |-
@@ -103,7 +103,7 @@ spec:
                   expiration:
                     description: (Attributes) Defines the expiration time stamp and
                       default duration of a DNS policy. Takes precedence over the
-                      policy's schedule configuration, if any. This  does not apply
+                      policy's schedule configuration, if any. This does not apply
                       to HTTP or network policies. Settable only for dns rules. (see
                       below for nested schema)
                     properties:
@@ -114,8 +114,8 @@ spec:
                         type: number
                       expiresAt:
                         description: |-
-                          zero offsets but converts them to the equivalent UTC+00:00  value and returns timestamps with a trailing Z. Expiration policies ignore client  timezones and expire globally at the specified expires_at time.
-                          Show the timestamp when the policy expires and stops applying.  The value must follow RFC 3339 and include a UTC offset.  The system accepts non-zero offsets but converts them to the equivalent UTC+00:00  value and returns timestamps with a trailing Z. Expiration policies ignore client  timezones and expire globally at the specified expires_at time.
+                          zero offsets but converts them to the equivalent UTC+00:00 value and returns timestamps with a trailing Z. Expiration policies ignore client timezones and expire globally at the specified expires_at time.
+                          Show the timestamp when the policy expires and stops applying. The value must follow RFC 3339 and include a UTC offset. The system accepts non-zero offsets but converts them to the equivalent UTC+00:00 value and returns timestamps with a trailing Z. Expiration policies ignore client timezones and expire globally at the specified expires_at time.
                         type: string
                     type: object
                   filters:
@@ -668,7 +668,7 @@ spec:
                   expiration:
                     description: (Attributes) Defines the expiration time stamp and
                       default duration of a DNS policy. Takes precedence over the
-                      policy's schedule configuration, if any. This  does not apply
+                      policy's schedule configuration, if any. This does not apply
                       to HTTP or network policies. Settable only for dns rules. (see
                       below for nested schema)
                     properties:
@@ -679,8 +679,8 @@ spec:
                         type: number
                       expiresAt:
                         description: |-
-                          zero offsets but converts them to the equivalent UTC+00:00  value and returns timestamps with a trailing Z. Expiration policies ignore client  timezones and expire globally at the specified expires_at time.
-                          Show the timestamp when the policy expires and stops applying.  The value must follow RFC 3339 and include a UTC offset.  The system accepts non-zero offsets but converts them to the equivalent UTC+00:00  value and returns timestamps with a trailing Z. Expiration policies ignore client  timezones and expire globally at the specified expires_at time.
+                          zero offsets but converts them to the equivalent UTC+00:00 value and returns timestamps with a trailing Z. Expiration policies ignore client timezones and expire globally at the specified expires_at time.
+                          Show the timestamp when the policy expires and stops applying. The value must follow RFC 3339 and include a UTC offset. The system accepts non-zero offsets but converts them to the equivalent UTC+00:00 value and returns timestamps with a trailing Z. Expiration policies ignore client timezones and expire globally at the specified expires_at time.
                         type: string
                     type: object
                   filters:
@@ -1332,7 +1332,7 @@ spec:
                   expiration:
                     description: (Attributes) Defines the expiration time stamp and
                       default duration of a DNS policy. Takes precedence over the
-                      policy's schedule configuration, if any. This  does not apply
+                      policy's schedule configuration, if any. This does not apply
                       to HTTP or network policies. Settable only for dns rules. (see
                       below for nested schema)
                     properties:
@@ -1348,8 +1348,8 @@ spec:
                         type: boolean
                       expiresAt:
                         description: |-
-                          zero offsets but converts them to the equivalent UTC+00:00  value and returns timestamps with a trailing Z. Expiration policies ignore client  timezones and expire globally at the specified expires_at time.
-                          Show the timestamp when the policy expires and stops applying.  The value must follow RFC 3339 and include a UTC offset.  The system accepts non-zero offsets but converts them to the equivalent UTC+00:00  value and returns timestamps with a trailing Z. Expiration policies ignore client  timezones and expire globally at the specified expires_at time.
+                          zero offsets but converts them to the equivalent UTC+00:00 value and returns timestamps with a trailing Z. Expiration policies ignore client timezones and expire globally at the specified expires_at time.
+                          Show the timestamp when the policy expires and stops applying. The value must follow RFC 3339 and include a UTC offset. The system accepts non-zero offsets but converts them to the equivalent UTC+00:00 value and returns timestamps with a trailing Z. Expiration policies ignore client timezones and expire globally at the specified expires_at time.
                         type: string
                     type: object
                   filters:

@@ -362,6 +362,14 @@ type TrustDeviceCustomProfileInitParameters struct {
 	// Whether to allow devices to leave the organization.
 	AllowedToLeave *bool `json:"allowedToLeave,omitempty" tf:"allowed_to_leave,omitempty"`
 
+	// (List of Map of String, Deprecated) Deprecated and unused. This field is ignored by the server.
+	// Deprecated and unused. This field is ignored by the server.
+	AlwaysExclude []map[string]*string `json:"alwaysExclude,omitempty" tf:"always_exclude,omitempty"`
+
+	// (List of Map of String, Deprecated) Deprecated and unused. This field is ignored by the server.
+	// Deprecated and unused. This field is ignored by the server.
+	AlwaysInclude []map[string]*string `json:"alwaysInclude,omitempty" tf:"always_include,omitempty"`
+
 	// (Number) The amount of time in seconds to reconnect after having been disabled.
 	// The amount of time in seconds to reconnect after having been disabled.
 	AutoConnect *float64 `json:"autoConnect,omitempty" tf:"auto_connect,omitempty"`
@@ -388,6 +396,10 @@ type TrustDeviceCustomProfileInitParameters struct {
 	// Determines whether the WARP client can silently reauthenticate the user with device credentials (Microsoft Entra) instead of prompting for browser-based reauthentication.
 	EnableDeviceCredentialAuthentication *bool `json:"enableDeviceCredentialAuthentication,omitempty" tf:"enable_device_credential_authentication,omitempty"`
 
+	// (Boolean) Determines whether NetBIOS over TCP/IP (NetBT) is enabled on the WARP tunnel interface. (Windows only). NetBT is disabled by default for security reasons.
+	// Determines whether NetBIOS over TCP/IP (NetBT) is enabled on the WARP tunnel interface. (Windows only). NetBT is disabled by default for security reasons.
+	EnableNetbt *bool `json:"enableNetbt,omitempty" tf:"enable_netbt,omitempty"`
+
 	// (Boolean) Whether the policy will be applied to matching devices.
 	// Whether the policy will be applied to matching devices.
 	Enabled *bool `json:"enabled,omitempty" tf:"enabled,omitempty"`
@@ -405,12 +417,12 @@ type TrustDeviceCustomProfileInitParameters struct {
 	// (Attributes List) List of routes included in the WARP client's tunnel. Both 'exclude' and 'include' cannot be set in the same request. (see below for nested schema)
 	Include []TrustDeviceCustomProfileIncludeInitParameters `json:"include,omitempty" tf:"include,omitempty"`
 
-	// (Number) The amount of time in minutes a user is allowed access to their LAN. A value of 0 will allow LAN access until the next WARP reconnection, such as a reboot or a laptop waking from sleep. Note that this field is omitted from the response if null or unset.
-	// The amount of time in minutes a user is allowed access to their LAN. A value of 0 will allow LAN access until the next WARP reconnection, such as a reboot or a laptop waking from sleep. Note that this field is omitted from the response if null or unset.
+	// (Number) The amount of time in minutes a user is allowed access to their LAN. A value of 0 will allow LAN access until the next WARP reconnection, such as a reboot or a laptop waking from sleep. Set to null to unset.
+	// The amount of time in minutes a user is allowed access to their LAN. A value of 0 will allow LAN access until the next WARP reconnection, such as a reboot or a laptop waking from sleep. Set to null to unset.
 	LanAllowMinutes *float64 `json:"lanAllowMinutes,omitempty" tf:"lan_allow_minutes,omitempty"`
 
-	// (Number) The size of the subnet for the local access network. Note that this field is omitted from the response if null or unset.
-	// The size of the subnet for the local access network. Note that this field is omitted from the response if null or unset.
+	// (Number) The size of the subnet for the local access network. Set to null to unset.
+	// The size of the subnet for the local access network. Set to null to unset.
 	LanAllowSubnetSize *float64 `json:"lanAllowSubnetSize,omitempty" tf:"lan_allow_subnet_size,omitempty"`
 
 	// (String) The wirefilter expression to match devices. Available values: "identity.email", "identity.groups.id", "identity.groups.name", "identity.groups.email", "identity.service_token_uuid", "identity.saml_attributes", "network", "os.name", "os.version", "device.tags".
@@ -425,9 +437,9 @@ type TrustDeviceCustomProfileInitParameters struct {
 	// The precedence of the policy. Lower values indicate higher precedence. Policies will be evaluated in ascending order of this field.
 	Precedence *float64 `json:"precedence,omitempty" tf:"precedence,omitempty"`
 
-	// (String) The client type to which the device settings profile applies. This field is set when the profile is created and cannot be changed.
+	// (String) The client type to which the device settings profile applies. This field is set when the profile is created, cannot be changed, and is ignored on updates.
 	// Available values: "warp", "browser_extension".
-	// The client type to which the device settings profile applies. This field is set when the profile is created and cannot be changed.
+	// The client type to which the device settings profile applies. This field is set when the profile is created, cannot be changed, and is ignored on updates.
 	// Available values: "warp", "browser_extension".
 	ProfileType *string `json:"profileType,omitempty" tf:"profile_type,omitempty"`
 
@@ -441,6 +453,11 @@ type TrustDeviceCustomProfileInitParameters struct {
 
 	// (Attributes) (see below for nested schema)
 	ServiceModeV2 *ServiceModeV2InitParameters `json:"serviceModeV2,omitempty" tf:"service_mode_v2,omitempty"`
+
+	// (Map of String, Deprecated) Deprecated and unused. This field is ignored by the server.
+	// Deprecated and unused. This field is ignored by the server.
+	// +mapType=granular
+	SpeedTestSettings map[string]*string `json:"speedTestSettings,omitempty" tf:"speed_test_settings,omitempty"`
 
 	// (String) The URL to launch when the Send Feedback button is clicked.
 	// The URL to launch when the Send Feedback button is clicked.
@@ -479,6 +496,14 @@ type TrustDeviceCustomProfileObservation struct {
 	// Whether to allow devices to leave the organization.
 	AllowedToLeave *bool `json:"allowedToLeave,omitempty" tf:"allowed_to_leave,omitempty"`
 
+	// (List of Map of String, Deprecated) Deprecated and unused. This field is ignored by the server.
+	// Deprecated and unused. This field is ignored by the server.
+	AlwaysExclude []map[string]*string `json:"alwaysExclude,omitempty" tf:"always_exclude,omitempty"`
+
+	// (List of Map of String, Deprecated) Deprecated and unused. This field is ignored by the server.
+	// Deprecated and unused. This field is ignored by the server.
+	AlwaysInclude []map[string]*string `json:"alwaysInclude,omitempty" tf:"always_include,omitempty"`
+
 	// (Number) The amount of time in seconds to reconnect after having been disabled.
 	// The amount of time in seconds to reconnect after having been disabled.
 	AutoConnect *float64 `json:"autoConnect,omitempty" tf:"auto_connect,omitempty"`
@@ -509,6 +534,10 @@ type TrustDeviceCustomProfileObservation struct {
 	// Determines whether the WARP client can silently reauthenticate the user with device credentials (Microsoft Entra) instead of prompting for browser-based reauthentication.
 	EnableDeviceCredentialAuthentication *bool `json:"enableDeviceCredentialAuthentication,omitempty" tf:"enable_device_credential_authentication,omitempty"`
 
+	// (Boolean) Determines whether NetBIOS over TCP/IP (NetBT) is enabled on the WARP tunnel interface. (Windows only). NetBT is disabled by default for security reasons.
+	// Determines whether NetBIOS over TCP/IP (NetBT) is enabled on the WARP tunnel interface. (Windows only). NetBT is disabled by default for security reasons.
+	EnableNetbt *bool `json:"enableNetbt,omitempty" tf:"enable_netbt,omitempty"`
+
 	// (Boolean) Whether the policy will be applied to matching devices.
 	// Whether the policy will be applied to matching devices.
 	Enabled *bool `json:"enabled,omitempty" tf:"enabled,omitempty"`
@@ -535,12 +564,12 @@ type TrustDeviceCustomProfileObservation struct {
 	// (Attributes List) List of routes included in the WARP client's tunnel. Both 'exclude' and 'include' cannot be set in the same request. (see below for nested schema)
 	Include []TrustDeviceCustomProfileIncludeObservation `json:"include,omitempty" tf:"include,omitempty"`
 
-	// (Number) The amount of time in minutes a user is allowed access to their LAN. A value of 0 will allow LAN access until the next WARP reconnection, such as a reboot or a laptop waking from sleep. Note that this field is omitted from the response if null or unset.
-	// The amount of time in minutes a user is allowed access to their LAN. A value of 0 will allow LAN access until the next WARP reconnection, such as a reboot or a laptop waking from sleep. Note that this field is omitted from the response if null or unset.
+	// (Number) The amount of time in minutes a user is allowed access to their LAN. A value of 0 will allow LAN access until the next WARP reconnection, such as a reboot or a laptop waking from sleep. Set to null to unset.
+	// The amount of time in minutes a user is allowed access to their LAN. A value of 0 will allow LAN access until the next WARP reconnection, such as a reboot or a laptop waking from sleep. Set to null to unset.
 	LanAllowMinutes *float64 `json:"lanAllowMinutes,omitempty" tf:"lan_allow_minutes,omitempty"`
 
-	// (Number) The size of the subnet for the local access network. Note that this field is omitted from the response if null or unset.
-	// The size of the subnet for the local access network. Note that this field is omitted from the response if null or unset.
+	// (Number) The size of the subnet for the local access network. Set to null to unset.
+	// The size of the subnet for the local access network. Set to null to unset.
 	LanAllowSubnetSize *float64 `json:"lanAllowSubnetSize,omitempty" tf:"lan_allow_subnet_size,omitempty"`
 
 	// (String) The wirefilter expression to match devices. Available values: "identity.email", "identity.groups.id", "identity.groups.name", "identity.groups.email", "identity.service_token_uuid", "identity.saml_attributes", "network", "os.name", "os.version", "device.tags".
@@ -558,9 +587,9 @@ type TrustDeviceCustomProfileObservation struct {
 	// The precedence of the policy. Lower values indicate higher precedence. Policies will be evaluated in ascending order of this field.
 	Precedence *float64 `json:"precedence,omitempty" tf:"precedence,omitempty"`
 
-	// (String) The client type to which the device settings profile applies. This field is set when the profile is created and cannot be changed.
+	// (String) The client type to which the device settings profile applies. This field is set when the profile is created, cannot be changed, and is ignored on updates.
 	// Available values: "warp", "browser_extension".
-	// The client type to which the device settings profile applies. This field is set when the profile is created and cannot be changed.
+	// The client type to which the device settings profile applies. This field is set when the profile is created, cannot be changed, and is ignored on updates.
 	// Available values: "warp", "browser_extension".
 	ProfileType *string `json:"profileType,omitempty" tf:"profile_type,omitempty"`
 
@@ -574,6 +603,11 @@ type TrustDeviceCustomProfileObservation struct {
 
 	// (Attributes) (see below for nested schema)
 	ServiceModeV2 *ServiceModeV2Observation `json:"serviceModeV2,omitempty" tf:"service_mode_v2,omitempty"`
+
+	// (Map of String, Deprecated) Deprecated and unused. This field is ignored by the server.
+	// Deprecated and unused. This field is ignored by the server.
+	// +mapType=granular
+	SpeedTestSettings map[string]*string `json:"speedTestSettings,omitempty" tf:"speed_test_settings,omitempty"`
 
 	// (String) The URL to launch when the Send Feedback button is clicked.
 	// The URL to launch when the Send Feedback button is clicked.
@@ -619,6 +653,16 @@ type TrustDeviceCustomProfileParameters struct {
 	// +kubebuilder:validation:Optional
 	AllowedToLeave *bool `json:"allowedToLeave,omitempty" tf:"allowed_to_leave,omitempty"`
 
+	// (List of Map of String, Deprecated) Deprecated and unused. This field is ignored by the server.
+	// Deprecated and unused. This field is ignored by the server.
+	// +kubebuilder:validation:Optional
+	AlwaysExclude []map[string]*string `json:"alwaysExclude,omitempty" tf:"always_exclude,omitempty"`
+
+	// (List of Map of String, Deprecated) Deprecated and unused. This field is ignored by the server.
+	// Deprecated and unused. This field is ignored by the server.
+	// +kubebuilder:validation:Optional
+	AlwaysInclude []map[string]*string `json:"alwaysInclude,omitempty" tf:"always_include,omitempty"`
+
 	// (Number) The amount of time in seconds to reconnect after having been disabled.
 	// The amount of time in seconds to reconnect after having been disabled.
 	// +kubebuilder:validation:Optional
@@ -652,6 +696,11 @@ type TrustDeviceCustomProfileParameters struct {
 	// +kubebuilder:validation:Optional
 	EnableDeviceCredentialAuthentication *bool `json:"enableDeviceCredentialAuthentication,omitempty" tf:"enable_device_credential_authentication,omitempty"`
 
+	// (Boolean) Determines whether NetBIOS over TCP/IP (NetBT) is enabled on the WARP tunnel interface. (Windows only). NetBT is disabled by default for security reasons.
+	// Determines whether NetBIOS over TCP/IP (NetBT) is enabled on the WARP tunnel interface. (Windows only). NetBT is disabled by default for security reasons.
+	// +kubebuilder:validation:Optional
+	EnableNetbt *bool `json:"enableNetbt,omitempty" tf:"enable_netbt,omitempty"`
+
 	// (Boolean) Whether the policy will be applied to matching devices.
 	// Whether the policy will be applied to matching devices.
 	// +kubebuilder:validation:Optional
@@ -674,13 +723,13 @@ type TrustDeviceCustomProfileParameters struct {
 	// +kubebuilder:validation:Optional
 	Include []TrustDeviceCustomProfileIncludeParameters `json:"include,omitempty" tf:"include,omitempty"`
 
-	// (Number) The amount of time in minutes a user is allowed access to their LAN. A value of 0 will allow LAN access until the next WARP reconnection, such as a reboot or a laptop waking from sleep. Note that this field is omitted from the response if null or unset.
-	// The amount of time in minutes a user is allowed access to their LAN. A value of 0 will allow LAN access until the next WARP reconnection, such as a reboot or a laptop waking from sleep. Note that this field is omitted from the response if null or unset.
+	// (Number) The amount of time in minutes a user is allowed access to their LAN. A value of 0 will allow LAN access until the next WARP reconnection, such as a reboot or a laptop waking from sleep. Set to null to unset.
+	// The amount of time in minutes a user is allowed access to their LAN. A value of 0 will allow LAN access until the next WARP reconnection, such as a reboot or a laptop waking from sleep. Set to null to unset.
 	// +kubebuilder:validation:Optional
 	LanAllowMinutes *float64 `json:"lanAllowMinutes,omitempty" tf:"lan_allow_minutes,omitempty"`
 
-	// (Number) The size of the subnet for the local access network. Note that this field is omitted from the response if null or unset.
-	// The size of the subnet for the local access network. Note that this field is omitted from the response if null or unset.
+	// (Number) The size of the subnet for the local access network. Set to null to unset.
+	// The size of the subnet for the local access network. Set to null to unset.
 	// +kubebuilder:validation:Optional
 	LanAllowSubnetSize *float64 `json:"lanAllowSubnetSize,omitempty" tf:"lan_allow_subnet_size,omitempty"`
 
@@ -699,9 +748,9 @@ type TrustDeviceCustomProfileParameters struct {
 	// +kubebuilder:validation:Optional
 	Precedence *float64 `json:"precedence,omitempty" tf:"precedence,omitempty"`
 
-	// (String) The client type to which the device settings profile applies. This field is set when the profile is created and cannot be changed.
+	// (String) The client type to which the device settings profile applies. This field is set when the profile is created, cannot be changed, and is ignored on updates.
 	// Available values: "warp", "browser_extension".
-	// The client type to which the device settings profile applies. This field is set when the profile is created and cannot be changed.
+	// The client type to which the device settings profile applies. This field is set when the profile is created, cannot be changed, and is ignored on updates.
 	// Available values: "warp", "browser_extension".
 	// +kubebuilder:validation:Optional
 	ProfileType *string `json:"profileType,omitempty" tf:"profile_type,omitempty"`
@@ -719,6 +768,12 @@ type TrustDeviceCustomProfileParameters struct {
 	// (Attributes) (see below for nested schema)
 	// +kubebuilder:validation:Optional
 	ServiceModeV2 *ServiceModeV2Parameters `json:"serviceModeV2,omitempty" tf:"service_mode_v2,omitempty"`
+
+	// (Map of String, Deprecated) Deprecated and unused. This field is ignored by the server.
+	// Deprecated and unused. This field is ignored by the server.
+	// +kubebuilder:validation:Optional
+	// +mapType=granular
+	SpeedTestSettings map[string]*string `json:"speedTestSettings,omitempty" tf:"speed_test_settings,omitempty"`
 
 	// (String) The URL to launch when the Send Feedback button is clicked.
 	// The URL to launch when the Send Feedback button is clicked.

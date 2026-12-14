@@ -185,8 +185,8 @@ type TrustAccessIdentityProviderConfigInitParameters struct {
 	// (Attributes List) Add a list of attribute names that will be returned in the response header from the Access callback. (see below for nested schema)
 	HeaderAttributes []HeaderAttributesInitParameters `json:"headerAttributes,omitempty" tf:"header_attributes,omitempty"`
 
-	// (List of String) X509 certificate to verify the signature in the SAML authentication response
-	// X509 certificate to verify the signature in the SAML authentication response
+	// (List of String) X509 certificate to verify the signature in the SAML authentication response. Mutually exclusive with metadata_url.
+	// X509 certificate to verify the signature in the SAML authentication response. Mutually exclusive with `metadata_url`.
 	IdpPublicCerts []*string `json:"idpPublicCerts,omitempty" tf:"idp_public_certs,omitempty"`
 
 	// (String) The issuer URL from the Duo Generic OIDC Relying Party metadata.
@@ -206,6 +206,10 @@ type TrustAccessIdentityProviderConfigInitParameters struct {
 	// is stored server-side and a short nonce is passed to the IdP instead.
 	// Set this if your IdP enforces a URL length limit.
 	MaxSsoURLLength *float64 `json:"maxSsoUrlLength,omitempty" tf:"max_sso_url_length,omitempty"`
+
+	// (String) HTTPS URL of the IdP's SAML metadata document from which Access reads the signing certificates used to verify SAML authentication responses. Mutually exclusive with idp_public_certs.
+	// HTTPS URL of the IdP's SAML metadata document from which Access reads the signing certificates used to verify SAML authentication responses. Mutually exclusive with `idp_public_certs`.
+	MetadataURL *string `json:"metadataUrl,omitempty" tf:"metadata_url,omitempty"`
 
 	// (String) Your okta account url
 	// Your okta account url
@@ -335,8 +339,8 @@ type TrustAccessIdentityProviderConfigObservation struct {
 	// (Attributes List) Add a list of attribute names that will be returned in the response header from the Access callback. (see below for nested schema)
 	HeaderAttributes []HeaderAttributesObservation `json:"headerAttributes,omitempty" tf:"header_attributes,omitempty"`
 
-	// (List of String) X509 certificate to verify the signature in the SAML authentication response
-	// X509 certificate to verify the signature in the SAML authentication response
+	// (List of String) X509 certificate to verify the signature in the SAML authentication response. Mutually exclusive with metadata_url.
+	// X509 certificate to verify the signature in the SAML authentication response. Mutually exclusive with `metadata_url`.
 	IdpPublicCerts []*string `json:"idpPublicCerts,omitempty" tf:"idp_public_certs,omitempty"`
 
 	// (String) The issuer URL from the Duo Generic OIDC Relying Party metadata.
@@ -356,6 +360,10 @@ type TrustAccessIdentityProviderConfigObservation struct {
 	// is stored server-side and a short nonce is passed to the IdP instead.
 	// Set this if your IdP enforces a URL length limit.
 	MaxSsoURLLength *float64 `json:"maxSsoUrlLength,omitempty" tf:"max_sso_url_length,omitempty"`
+
+	// (String) HTTPS URL of the IdP's SAML metadata document from which Access reads the signing certificates used to verify SAML authentication responses. Mutually exclusive with idp_public_certs.
+	// HTTPS URL of the IdP's SAML metadata document from which Access reads the signing certificates used to verify SAML authentication responses. Mutually exclusive with `idp_public_certs`.
+	MetadataURL *string `json:"metadataUrl,omitempty" tf:"metadata_url,omitempty"`
 
 	// (String) Your okta account url
 	// Your okta account url
@@ -511,8 +519,8 @@ type TrustAccessIdentityProviderConfigParameters struct {
 	// +kubebuilder:validation:Optional
 	HeaderAttributes []HeaderAttributesParameters `json:"headerAttributes,omitempty" tf:"header_attributes,omitempty"`
 
-	// (List of String) X509 certificate to verify the signature in the SAML authentication response
-	// X509 certificate to verify the signature in the SAML authentication response
+	// (List of String) X509 certificate to verify the signature in the SAML authentication response. Mutually exclusive with metadata_url.
+	// X509 certificate to verify the signature in the SAML authentication response. Mutually exclusive with `metadata_url`.
 	// +kubebuilder:validation:Optional
 	IdpPublicCerts []*string `json:"idpPublicCerts,omitempty" tf:"idp_public_certs,omitempty"`
 
@@ -536,6 +544,11 @@ type TrustAccessIdentityProviderConfigParameters struct {
 	// Set this if your IdP enforces a URL length limit.
 	// +kubebuilder:validation:Optional
 	MaxSsoURLLength *float64 `json:"maxSsoUrlLength,omitempty" tf:"max_sso_url_length,omitempty"`
+
+	// (String) HTTPS URL of the IdP's SAML metadata document from which Access reads the signing certificates used to verify SAML authentication responses. Mutually exclusive with idp_public_certs.
+	// HTTPS URL of the IdP's SAML metadata document from which Access reads the signing certificates used to verify SAML authentication responses. Mutually exclusive with `idp_public_certs`.
+	// +kubebuilder:validation:Optional
+	MetadataURL *string `json:"metadataUrl,omitempty" tf:"metadata_url,omitempty"`
 
 	// (String) Your okta account url
 	// Your okta account url
@@ -846,7 +859,7 @@ type TrustAccessIdentityProviderStatus struct {
 // +kubebuilder:subresource:status
 // +kubebuilder:storageversion
 
-// TrustAccessIdentityProvider is the Schema for the TrustAccessIdentityProviders API. Accepted Permissions Access: Organizations, Identity Providers, and Groups ReadAccess: Organizations, Identity Providers, and Groups Write
+// TrustAccessIdentityProvider is the Schema for the TrustAccessIdentityProviders API. Accepted Permissions Access: Identity Providers ReadAccess: Identity Providers WriteAccess: Organizations, Identity Providers, and Groups ReadAccess: Organizations, Identity Providers, and Groups WriteIndividual Access Identity Provider AdminIndividual Access Identity Provider ReadZero Trust ReadZero Trust Write
 // +kubebuilder:printcolumn:name="SYNCED",type="string",JSONPath=".status.conditions[?(@.type=='Synced')].status"
 // +kubebuilder:printcolumn:name="READY",type="string",JSONPath=".status.conditions[?(@.type=='Ready')].status"
 // +kubebuilder:printcolumn:name="EXTERNAL-NAME",type="string",JSONPath=".metadata.annotations.crossplane\\.io/external-name"

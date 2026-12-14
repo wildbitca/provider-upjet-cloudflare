@@ -12,6 +12,8 @@ spec:
     dns:
       name: ssh.example.com
       type: CNAME
+    edgeAlpnProtocols:
+    - h2
     edgeIps:
       connectivity: all
       type: dynamic

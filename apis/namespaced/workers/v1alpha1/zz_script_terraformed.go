@@ -125,5 +125,5 @@ func (tr *Script) LateInitialize(attrs []byte) (bool, error) {
 
 // GetTerraformSchemaVersion returns the associated Terraform schema version
 func (tr *Script) GetTerraformSchemaVersion() int {
-	return 500
+	return 501
 }

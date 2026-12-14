@@ -36,7 +36,7 @@ spec:
       openAPIV3Schema:
         description: 'PolicyWebhooks is the Schema for the PolicyWebhookss API. Accepted
           Permissions Account Settings ReadAccount Settings WriteNotifications ReadNotifications
-          WriteZero Trust: PII Read'
+          WriteObservability ReadObservability WriteZero Trust: PII Read'
         properties:
           apiVersion:
             description: |-

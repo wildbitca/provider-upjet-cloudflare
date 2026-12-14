@@ -23,8 +23,12 @@ type TrustGatewayCertificateInitParameters struct {
 	// Whether to activate the certificate on Cloudflare's edge. When true, the certificate will be activated. When false, the certificate will be deactivated at the edge. Monitor `binding_status` for the activation status. Once a certificate is activated, you may use the certificate to intercept traffic
 	Activate *bool `json:"activate,omitempty" tf:"activate,omitempty"`
 
-	// 10,950 days / ~30 years). Defaults to 1,825 days (5 years). Important: This field is only settable during the certificate creation.  Certificates becomes immutable after creation - use the /activate and /deactivate endpoints to manage certificate lifecycle.
-	// Sets the certificate validity period in days (range: 1-10,950 days / ~30 years). Defaults to 1,825 days (5 years). **Important**: This field is only settable during the certificate creation.  Certificates becomes immutable after creation - use the `/activate` and `/deactivate` endpoints to manage certificate lifecycle.
+	// use the /activate and /deactivate endpoints to manage certificate lifecycle.
+	// Pin the generated certificate authority's key material to one of the account's selected Data Localization Suite regions. **Important**: This field is only settable during certificate creation. Certificates become immutable after creation - use the `/activate` and `/deactivate` endpoints to manage certificate lifecycle.
+	Region *string `json:"region,omitempty" tf:"region,omitempty"`
+
+	// 10,950 days / ~30 years). Defaults to 1,825 days (5 years). Important: This field is only settable during the certificate creation. Certificates becomes immutable after creation - use the /activate and /deactivate endpoints to manage certificate lifecycle.
+	// Sets the certificate validity period in days (range: 1-10,950 days / ~30 years). Defaults to 1,825 days (5 years). **Important**: This field is only settable during the certificate creation. Certificates becomes immutable after creation - use the `/activate` and `/deactivate` endpoints to manage certificate lifecycle.
 	ValidityPeriodDays *float64 `json:"validityPeriodDays,omitempty" tf:"validity_period_days,omitempty"`
 }
 
@@ -73,8 +77,8 @@ type TrustGatewayCertificateObservation struct {
 	// Provide the entire issuer field of the certificate (read-only).
 	IssuerRaw *string `json:"issuerRaw,omitempty" tf:"issuer_raw,omitempty"`
 
-	// only region the certificate authority's key material is pinned to. Omitted for certificates that were created without a region.
-	// Indicate the read-only region the certificate authority's key material is pinned to. Omitted for certificates that were created without a region.
+	// use the /activate and /deactivate endpoints to manage certificate lifecycle.
+	// Pin the generated certificate authority's key material to one of the account's selected Data Localization Suite regions. **Important**: This field is only settable during certificate creation. Certificates become immutable after creation - use the `/activate` and `/deactivate` endpoints to manage certificate lifecycle.
 	Region *string `json:"region,omitempty" tf:"region,omitempty"`
 
 	// only certificate type, BYO-PKI (custom) or Gateway-managed.
@@ -89,8 +93,8 @@ type TrustGatewayCertificateObservation struct {
 	// (String)
 	UploadedOn *string `json:"uploadedOn,omitempty" tf:"uploaded_on,omitempty"`
 
-	// 10,950 days / ~30 years). Defaults to 1,825 days (5 years). Important: This field is only settable during the certificate creation.  Certificates becomes immutable after creation - use the /activate and /deactivate endpoints to manage certificate lifecycle.
-	// Sets the certificate validity period in days (range: 1-10,950 days / ~30 years). Defaults to 1,825 days (5 years). **Important**: This field is only settable during the certificate creation.  Certificates becomes immutable after creation - use the `/activate` and `/deactivate` endpoints to manage certificate lifecycle.
+	// 10,950 days / ~30 years). Defaults to 1,825 days (5 years). Important: This field is only settable during the certificate creation. Certificates becomes immutable after creation - use the /activate and /deactivate endpoints to manage certificate lifecycle.
+	// Sets the certificate validity period in days (range: 1-10,950 days / ~30 years). Defaults to 1,825 days (5 years). **Important**: This field is only settable during the certificate creation. Certificates becomes immutable after creation - use the `/activate` and `/deactivate` endpoints to manage certificate lifecycle.
 	ValidityPeriodDays *float64 `json:"validityPeriodDays,omitempty" tf:"validity_period_days,omitempty"`
 }
 
@@ -106,8 +110,13 @@ type TrustGatewayCertificateParameters struct {
 	// +kubebuilder:validation:Optional
 	Activate *bool `json:"activate,omitempty" tf:"activate,omitempty"`
 
-	// 10,950 days / ~30 years). Defaults to 1,825 days (5 years). Important: This field is only settable during the certificate creation.  Certificates becomes immutable after creation - use the /activate and /deactivate endpoints to manage certificate lifecycle.
-	// Sets the certificate validity period in days (range: 1-10,950 days / ~30 years). Defaults to 1,825 days (5 years). **Important**: This field is only settable during the certificate creation.  Certificates becomes immutable after creation - use the `/activate` and `/deactivate` endpoints to manage certificate lifecycle.
+	// use the /activate and /deactivate endpoints to manage certificate lifecycle.
+	// Pin the generated certificate authority's key material to one of the account's selected Data Localization Suite regions. **Important**: This field is only settable during certificate creation. Certificates become immutable after creation - use the `/activate` and `/deactivate` endpoints to manage certificate lifecycle.
+	// +kubebuilder:validation:Optional
+	Region *string `json:"region,omitempty" tf:"region,omitempty"`
+
+	// 10,950 days / ~30 years). Defaults to 1,825 days (5 years). Important: This field is only settable during the certificate creation. Certificates becomes immutable after creation - use the /activate and /deactivate endpoints to manage certificate lifecycle.
+	// Sets the certificate validity period in days (range: 1-10,950 days / ~30 years). Defaults to 1,825 days (5 years). **Important**: This field is only settable during the certificate creation. Certificates becomes immutable after creation - use the `/activate` and `/deactivate` endpoints to manage certificate lifecycle.
 	// +kubebuilder:validation:Optional
 	ValidityPeriodDays *float64 `json:"validityPeriodDays,omitempty" tf:"validity_period_days,omitempty"`
 }
@@ -139,7 +148,7 @@ type TrustGatewayCertificateStatus struct {
 // +kubebuilder:subresource:status
 // +kubebuilder:storageversion
 
-// TrustGatewayCertificate is the Schema for the TrustGatewayCertificates API.
+// TrustGatewayCertificate is the Schema for the TrustGatewayCertificates API. Accepted Permissions Zero Trust ReadZero Trust Write
 // +kubebuilder:printcolumn:name="SYNCED",type="string",JSONPath=".status.conditions[?(@.type=='Synced')].status"
 // +kubebuilder:printcolumn:name="READY",type="string",JSONPath=".status.conditions[?(@.type=='Ready')].status"
 // +kubebuilder:printcolumn:name="EXTERNAL-NAME",type="string",JSONPath=".metadata.annotations.crossplane\\.io/external-name"
