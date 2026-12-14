@@ -6,10 +6,13 @@ import (
 	"github.com/crossplane/upjet/v2/pkg/pipeline/templates"
 )
 
-// TerraformedTemplate preserves the observed region map when a Gateway
+// TerraformedTemplate adds resource-specific Terraform behavior.
+var TerraformedTemplate = workerPlacementTerraformedTemplate(gatewaySettingsTerraformedTemplate)
+
+// gatewaySettingsTerraformedTemplate preserves the observed region map when a Gateway
 // settings manifest leaves regions unset. Upjet's generic late initializer
 // cannot copy a map of structs.
-var TerraformedTemplate = replaceTerraformedTemplate(
+var gatewaySettingsTerraformedTemplate = replaceTerraformedTemplate(
 	templates.TerraformedTemplate,
 	"    return li.LateInitialize(&tr.Spec.ForProvider, params)",
 	`{{ if eq .Terraform.ResourceType "cloudflare_zero_trust_gateway_settings" }}    changed, err := li.LateInitialize(&tr.Spec.ForProvider, params)
@@ -29,6 +32,32 @@ var TerraformedTemplate = replaceTerraformedTemplate(
     return true, nil
 {{ else }}    return li.LateInitialize(&tr.Spec.ForProvider, params){{ end }}`,
 )
+
+func workerPlacementTerraformedTemplate(source string) string {
+	const anchor = `    return base, json.TFParser.Unmarshal(p, &base)
+}
+
+// SetParameters`
+	return replaceTerraformedTemplate(source, anchor, `{{ if eq .Terraform.ResourceType "cloudflare_workers_script" }}    if err := json.TFParser.Unmarshal(p, &base); err != nil {
+        return nil, err
+    }
+    if tr.GetDeletionTimestamp() == nil {
+        // Terraform keeps an omitted placement. Send an empty object only
+        // while Cloudflare still reports a mode, which clears it on upload.
+        if placement, ok := base["placement"].(map[string]any); ok && len(placement) == 0 {
+            delete(base, "placement")
+        }
+        observed := tr.Status.AtProvider.Placement
+        if _, declared := base["placement"]; !declared && observed != nil && observed.Mode != nil && *observed.Mode != "" {
+            base["placement"] = map[string]any{}
+        }
+    }
+    return base, nil
+{{ else }}    return base, json.TFParser.Unmarshal(p, &base)
+{{ end }}}
+
+// SetParameters`)
+}
 
 func replaceTerraformedTemplate(source, anchor, replacement string) string {
 	if strings.Count(source, anchor) != 1 {
