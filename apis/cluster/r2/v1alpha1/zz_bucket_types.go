@@ -28,6 +28,10 @@ type BucketInitParameters struct {
 	// +kubebuilder:validation:Optional
 	AccountIDSelector *v2.Selector `json:"accountIdSelector,omitempty" tf:"-"`
 
+	// progress multipart uploads aren't aborted, so a bucket that has any of these still can't be deleted. Defaults to false.
+	// Whether destroying the bucket first deletes every object in it. Without it, destroying a bucket that still has objects fails. The objects are deleted permanently, by an R2 job that empties the bucket. The setting is read from state, so set it to `true` and apply before you destroy the bucket. A bucket with event notification rules can't be emptied. Objects protected by bucket lock rules can't be deleted, and in-progress multipart uploads aren't aborted, so a bucket that has any of these still can't be deleted. Defaults to `false`.
+	ForceDestroy *bool `json:"forceDestroy,omitempty" tf:"force_destroy,omitempty"`
+
 	// (String) Jurisdiction where objects in this bucket are guaranteed to be stored.
 	// Available values: "default", "eu", "fedramp", "us".
 	// Jurisdiction where objects in this bucket are guaranteed to be stored.
@@ -59,6 +63,10 @@ type BucketObservation struct {
 	// (String) Creation timestamp.
 	// Creation timestamp.
 	CreationDate *string `json:"creationDate,omitempty" tf:"creation_date,omitempty"`
+
+	// progress multipart uploads aren't aborted, so a bucket that has any of these still can't be deleted. Defaults to false.
+	// Whether destroying the bucket first deletes every object in it. Without it, destroying a bucket that still has objects fails. The objects are deleted permanently, by an R2 job that empties the bucket. The setting is read from state, so set it to `true` and apply before you destroy the bucket. A bucket with event notification rules can't be emptied. Objects protected by bucket lock rules can't be deleted, and in-progress multipart uploads aren't aborted, so a bucket that has any of these still can't be deleted. Defaults to `false`.
+	ForceDestroy *bool `json:"forceDestroy,omitempty" tf:"force_destroy,omitempty"`
 
 	// (String) Name of the bucket.
 	ID *string `json:"id,omitempty" tf:"id,omitempty"`
@@ -100,6 +108,11 @@ type BucketParameters struct {
 	// Selector for a Account in account to populate accountId.
 	// +kubebuilder:validation:Optional
 	AccountIDSelector *v2.Selector `json:"accountIdSelector,omitempty" tf:"-"`
+
+	// progress multipart uploads aren't aborted, so a bucket that has any of these still can't be deleted. Defaults to false.
+	// Whether destroying the bucket first deletes every object in it. Without it, destroying a bucket that still has objects fails. The objects are deleted permanently, by an R2 job that empties the bucket. The setting is read from state, so set it to `true` and apply before you destroy the bucket. A bucket with event notification rules can't be emptied. Objects protected by bucket lock rules can't be deleted, and in-progress multipart uploads aren't aborted, so a bucket that has any of these still can't be deleted. Defaults to `false`.
+	// +kubebuilder:validation:Optional
+	ForceDestroy *bool `json:"forceDestroy,omitempty" tf:"force_destroy,omitempty"`
 
 	// (String) Jurisdiction where objects in this bucket are guaranteed to be stored.
 	// Available values: "default", "eu", "fedramp", "us".
@@ -154,7 +167,7 @@ type BucketStatus struct {
 // +kubebuilder:subresource:status
 // +kubebuilder:storageversion
 
-// Bucket is the Schema for the Buckets API. Accepted Permissions Workers R2 Storage Write
+// Bucket is the Schema for the Buckets API. Accepted Permissions Auto Rag Write Run EngineWorkers R2 Storage Write
 // +kubebuilder:printcolumn:name="SYNCED",type="string",JSONPath=".status.conditions[?(@.type=='Synced')].status"
 // +kubebuilder:printcolumn:name="READY",type="string",JSONPath=".status.conditions[?(@.type=='Ready')].status"
 // +kubebuilder:printcolumn:name="EXTERNAL-NAME",type="string",JSONPath=".metadata.annotations.crossplane\\.io/external-name"

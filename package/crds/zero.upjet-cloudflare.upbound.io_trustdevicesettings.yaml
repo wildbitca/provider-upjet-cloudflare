@@ -319,6 +319,7 @@ spec:
                       Enable gateway proxy filtering on UDP.
                     type: boolean
                   id:
+                    description: (String) The ID of this resource.
                     type: string
                   rootCertificateInstallationEnabled:
                     description: |-

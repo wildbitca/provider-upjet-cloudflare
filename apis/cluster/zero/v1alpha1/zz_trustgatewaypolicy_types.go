@@ -505,8 +505,8 @@ type ExpirationInitParameters struct {
 	// Defines the default duration a policy active in minutes. Must set in order to use the `reset_expiration` endpoint on this rule.
 	Duration *float64 `json:"duration,omitempty" tf:"duration,omitempty"`
 
-	// zero offsets but converts them to the equivalent UTC+00:00  value and returns timestamps with a trailing Z. Expiration policies ignore client  timezones and expire globally at the specified expires_at time.
-	// Show the timestamp when the policy expires and stops applying.  The value must follow RFC 3339 and include a UTC offset.  The system accepts non-zero offsets but converts them to the equivalent UTC+00:00  value and returns timestamps with a trailing Z. Expiration policies ignore client  timezones and expire globally at the specified expires_at time.
+	// zero offsets but converts them to the equivalent UTC+00:00 value and returns timestamps with a trailing Z. Expiration policies ignore client timezones and expire globally at the specified expires_at time.
+	// Show the timestamp when the policy expires and stops applying. The value must follow RFC 3339 and include a UTC offset. The system accepts non-zero offsets but converts them to the equivalent UTC+00:00 value and returns timestamps with a trailing Z. Expiration policies ignore client timezones and expire globally at the specified expires_at time.
 	ExpiresAt *string `json:"expiresAt,omitempty" tf:"expires_at,omitempty"`
 }
 
@@ -520,8 +520,8 @@ type ExpirationObservation struct {
 	// Indicates whether the policy is expired.
 	Expired *bool `json:"expired,omitempty" tf:"expired,omitempty"`
 
-	// zero offsets but converts them to the equivalent UTC+00:00  value and returns timestamps with a trailing Z. Expiration policies ignore client  timezones and expire globally at the specified expires_at time.
-	// Show the timestamp when the policy expires and stops applying.  The value must follow RFC 3339 and include a UTC offset.  The system accepts non-zero offsets but converts them to the equivalent UTC+00:00  value and returns timestamps with a trailing Z. Expiration policies ignore client  timezones and expire globally at the specified expires_at time.
+	// zero offsets but converts them to the equivalent UTC+00:00 value and returns timestamps with a trailing Z. Expiration policies ignore client timezones and expire globally at the specified expires_at time.
+	// Show the timestamp when the policy expires and stops applying. The value must follow RFC 3339 and include a UTC offset. The system accepts non-zero offsets but converts them to the equivalent UTC+00:00 value and returns timestamps with a trailing Z. Expiration policies ignore client timezones and expire globally at the specified expires_at time.
 	ExpiresAt *string `json:"expiresAt,omitempty" tf:"expires_at,omitempty"`
 }
 
@@ -532,8 +532,8 @@ type ExpirationParameters struct {
 	// +kubebuilder:validation:Optional
 	Duration *float64 `json:"duration,omitempty" tf:"duration,omitempty"`
 
-	// zero offsets but converts them to the equivalent UTC+00:00  value and returns timestamps with a trailing Z. Expiration policies ignore client  timezones and expire globally at the specified expires_at time.
-	// Show the timestamp when the policy expires and stops applying.  The value must follow RFC 3339 and include a UTC offset.  The system accepts non-zero offsets but converts them to the equivalent UTC+00:00  value and returns timestamps with a trailing Z. Expiration policies ignore client  timezones and expire globally at the specified expires_at time.
+	// zero offsets but converts them to the equivalent UTC+00:00 value and returns timestamps with a trailing Z. Expiration policies ignore client timezones and expire globally at the specified expires_at time.
+	// Show the timestamp when the policy expires and stops applying. The value must follow RFC 3339 and include a UTC offset. The system accepts non-zero offsets but converts them to the equivalent UTC+00:00 value and returns timestamps with a trailing Z. Expiration policies ignore client timezones and expire globally at the specified expires_at time.
 	// +kubebuilder:validation:Optional
 	ExpiresAt *string `json:"expiresAt" tf:"expires_at,omitempty"`
 }
@@ -1279,7 +1279,7 @@ type TrustGatewayPolicyInitParameters struct {
 	// Specify whether the rule is enabled.
 	Enabled *bool `json:"enabled,omitempty" tf:"enabled,omitempty"`
 
-	// (Attributes) Defines the expiration time stamp and default duration of a DNS policy. Takes precedence over the policy's schedule configuration, if any. This  does not apply to HTTP or network policies. Settable only for dns rules. (see below for nested schema)
+	// (Attributes) Defines the expiration time stamp and default duration of a DNS policy. Takes precedence over the policy's schedule configuration, if any. This does not apply to HTTP or network policies. Settable only for dns rules. (see below for nested schema)
 	Expiration *ExpirationInitParameters `json:"expiration,omitempty" tf:"expiration,omitempty"`
 
 	// (List of String) Specify the protocol or layer to evaluate the traffic, identity, and device posture expressions. Can only contain a single value.
@@ -1340,7 +1340,7 @@ type TrustGatewayPolicyObservation struct {
 	// Specify whether the rule is enabled.
 	Enabled *bool `json:"enabled,omitempty" tf:"enabled,omitempty"`
 
-	// (Attributes) Defines the expiration time stamp and default duration of a DNS policy. Takes precedence over the policy's schedule configuration, if any. This  does not apply to HTTP or network policies. Settable only for dns rules. (see below for nested schema)
+	// (Attributes) Defines the expiration time stamp and default duration of a DNS policy. Takes precedence over the policy's schedule configuration, if any. This does not apply to HTTP or network policies. Settable only for dns rules. (see below for nested schema)
 	Expiration *ExpirationObservation `json:"expiration,omitempty" tf:"expiration,omitempty"`
 
 	// (List of String) Specify the protocol or layer to evaluate the traffic, identity, and device posture expressions. Can only contain a single value.
@@ -1425,7 +1425,7 @@ type TrustGatewayPolicyParameters struct {
 	// +kubebuilder:validation:Optional
 	Enabled *bool `json:"enabled,omitempty" tf:"enabled,omitempty"`
 
-	// (Attributes) Defines the expiration time stamp and default duration of a DNS policy. Takes precedence over the policy's schedule configuration, if any. This  does not apply to HTTP or network policies. Settable only for dns rules. (see below for nested schema)
+	// (Attributes) Defines the expiration time stamp and default duration of a DNS policy. Takes precedence over the policy's schedule configuration, if any. This does not apply to HTTP or network policies. Settable only for dns rules. (see below for nested schema)
 	// +kubebuilder:validation:Optional
 	Expiration *ExpirationParameters `json:"expiration,omitempty" tf:"expiration,omitempty"`
 
@@ -1518,7 +1518,7 @@ type TrustGatewayPolicyStatus struct {
 // +kubebuilder:subresource:status
 // +kubebuilder:storageversion
 
-// TrustGatewayPolicy is the Schema for the TrustGatewayPolicys API.
+// TrustGatewayPolicy is the Schema for the TrustGatewayPolicys API. Accepted Permissions Zero Trust ReadZero Trust Write
 // +kubebuilder:printcolumn:name="SYNCED",type="string",JSONPath=".status.conditions[?(@.type=='Synced')].status"
 // +kubebuilder:printcolumn:name="READY",type="string",JSONPath=".status.conditions[?(@.type=='Ready')].status"
 // +kubebuilder:printcolumn:name="EXTERNAL-NAME",type="string",JSONPath=".metadata.annotations.crossplane\\.io/external-name"

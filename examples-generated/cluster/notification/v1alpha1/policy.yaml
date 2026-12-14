@@ -26,8 +26,18 @@ spec:
       - string
       alertTriggerPreferences:
       - string
+      alertTriggerPreferencesLongWindow:
+      - 4h
+      alertTriggerPreferencesMinimumThreshold:
+      - string
+      alertTriggerPreferencesOperator:
+      - '>'
+      alertTriggerPreferencesShortWindow:
+      - 5m
       alertTriggerPreferencesValue:
       - string
+      checkId:
+      - 699d9864-2c56-4d2e-855e-9661899b7252
       enabled:
       - string
       environment:
@@ -38,6 +48,8 @@ spec:
       - string
       eventType:
       - string
+      executionInterval:
+      - 5m
       groupBy:
       - string
       healthCheckId:
@@ -70,6 +82,8 @@ spec:
       - string
       protocol:
       - string
+      queryId:
+      - string
       queryTag:
       - string
       requestsPerSecond:
@@ -80,6 +94,8 @@ spec:
       - string
       slo:
       - "99.9"
+      source:
+      - sql_api
       status:
       - string
       targetHostname:
@@ -90,6 +106,8 @@ spec:
       - string
       tokenId:
       - x
+      totalSpendDollars:
+      - "100"
       trafficExclusions:
       - security_events
       tunnelId:

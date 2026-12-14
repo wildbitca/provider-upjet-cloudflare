@@ -35,7 +35,7 @@ spec:
     schema:
       openAPIV3Schema:
         description: Retention is the Schema for the Retentions API. Accepted Permissions
-          Logs ReadLogs Write
+          Logs ReadLogs WriteObservability ReadObservability Write
         properties:
           apiVersion:
             description: |-

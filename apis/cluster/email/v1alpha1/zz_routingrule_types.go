@@ -63,7 +63,7 @@ type RoutingRuleInitParameters struct {
 	// Routing rule status.
 	Enabled *bool `json:"enabled,omitempty" tf:"enabled,omitempty"`
 
-	// (Attributes List) Matching patterns to forward to your actions. (see below for nested schema)
+	// (Attributes List) Matching patterns to forward to your actions. Creating or updating a rule requires exactly one matcher. (see below for nested schema)
 	Matchers []RoutingRuleMatchersInitParameters `json:"matchers,omitempty" tf:"matchers,omitempty"`
 
 	// (String) Routing rule name.
@@ -95,9 +95,9 @@ type RoutingRuleInitParameters struct {
 
 type RoutingRuleMatchersInitParameters struct {
 
-	// (String) Field for type matcher.
+	// (String) Field for type matcher. Required for literal matchers, and must be to.
 	// Available values: "to".
-	// Field for type matcher.
+	// Field for type matcher. Required for `literal` matchers, and must be `to`.
 	// Available values: "to".
 	Field *string `json:"field,omitempty" tf:"field,omitempty"`
 
@@ -114,9 +114,9 @@ type RoutingRuleMatchersInitParameters struct {
 
 type RoutingRuleMatchersObservation struct {
 
-	// (String) Field for type matcher.
+	// (String) Field for type matcher. Required for literal matchers, and must be to.
 	// Available values: "to".
-	// Field for type matcher.
+	// Field for type matcher. Required for `literal` matchers, and must be `to`.
 	// Available values: "to".
 	Field *string `json:"field,omitempty" tf:"field,omitempty"`
 
@@ -133,9 +133,9 @@ type RoutingRuleMatchersObservation struct {
 
 type RoutingRuleMatchersParameters struct {
 
-	// (String) Field for type matcher.
+	// (String) Field for type matcher. Required for literal matchers, and must be to.
 	// Available values: "to".
-	// Field for type matcher.
+	// Field for type matcher. Required for `literal` matchers, and must be `to`.
 	// Available values: "to".
 	// +kubebuilder:validation:Optional
 	Field *string `json:"field,omitempty" tf:"field,omitempty"`
@@ -165,7 +165,7 @@ type RoutingRuleObservation struct {
 	// (String) Routing rule identifier.
 	ID *string `json:"id,omitempty" tf:"id,omitempty"`
 
-	// (Attributes List) Matching patterns to forward to your actions. (see below for nested schema)
+	// (Attributes List) Matching patterns to forward to your actions. Creating or updating a rule requires exactly one matcher. (see below for nested schema)
 	Matchers []RoutingRuleMatchersObservation `json:"matchers,omitempty" tf:"matchers,omitempty"`
 
 	// (String) Routing rule name.
@@ -210,7 +210,7 @@ type RoutingRuleParameters struct {
 	// +kubebuilder:validation:Optional
 	Enabled *bool `json:"enabled,omitempty" tf:"enabled,omitempty"`
 
-	// (Attributes List) Matching patterns to forward to your actions. (see below for nested schema)
+	// (Attributes List) Matching patterns to forward to your actions. Creating or updating a rule requires exactly one matcher. (see below for nested schema)
 	// +kubebuilder:validation:Optional
 	Matchers []RoutingRuleMatchersParameters `json:"matchers,omitempty" tf:"matchers,omitempty"`
 

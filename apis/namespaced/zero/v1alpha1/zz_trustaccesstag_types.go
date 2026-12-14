@@ -78,7 +78,7 @@ type TrustAccessTagStatus struct {
 // +kubebuilder:subresource:status
 // +kubebuilder:storageversion
 
-// TrustAccessTag is the Schema for the TrustAccessTags API.
+// TrustAccessTag is the Schema for the TrustAccessTags API. Accepted Permissions Access: Apps and Policies ReadAccess: Apps and Policies WriteAccess: Tags ReadAccess: Tags WriteZero Trust ReadZero Trust Write
 // +kubebuilder:printcolumn:name="SYNCED",type="string",JSONPath=".status.conditions[?(@.type=='Synced')].status"
 // +kubebuilder:printcolumn:name="READY",type="string",JSONPath=".status.conditions[?(@.type=='Ready')].status"
 // +kubebuilder:printcolumn:name="EXTERNAL-NAME",type="string",JSONPath=".metadata.annotations.crossplane\\.io/external-name"

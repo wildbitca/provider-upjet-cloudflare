@@ -417,7 +417,7 @@ var ExternalNameConfigs = map[string]config.ExternalName{
 	"cloudflare_stream_audio_track":                                      config.IdentifierFromProvider,
 	"cloudflare_stream_caption_language":                                 config.IdentifierFromProvider,
 	"cloudflare_stream_download":                                         config.IdentifierFromProvider,
-	"cloudflare_stream_key":                                              config.IdentifierFromProvider,
+	"cloudflare_stream_key":                                              scopedExternalName("account_id"),
 	"cloudflare_stream_live_input":                                       config.IdentifierFromProvider,
 	"cloudflare_stream_watermark":                                        config.IdentifierFromProvider,
 	"cloudflare_stream_webhook":                                          config.IdentifierFromProvider,

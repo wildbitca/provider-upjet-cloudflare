@@ -142,8 +142,63 @@ func (in *FiltersInitParameters) DeepCopyInto(out *FiltersInitParameters) {
 			}
 		}
 	}
+	if in.AlertTriggerPreferencesLongWindow != nil {
+		in, out := &in.AlertTriggerPreferencesLongWindow, &out.AlertTriggerPreferencesLongWindow
+		*out = make([]*string, len(*in))
+		for i := range *in {
+			if (*in)[i] != nil {
+				in, out := &(*in)[i], &(*out)[i]
+				*out = new(string)
+				**out = **in
+			}
+		}
+	}
+	if in.AlertTriggerPreferencesMinimumThreshold != nil {
+		in, out := &in.AlertTriggerPreferencesMinimumThreshold, &out.AlertTriggerPreferencesMinimumThreshold
+		*out = make([]*string, len(*in))
+		for i := range *in {
+			if (*in)[i] != nil {
+				in, out := &(*in)[i], &(*out)[i]
+				*out = new(string)
+				**out = **in
+			}
+		}
+	}
+	if in.AlertTriggerPreferencesOperator != nil {
+		in, out := &in.AlertTriggerPreferencesOperator, &out.AlertTriggerPreferencesOperator
+		*out = make([]*string, len(*in))
+		for i := range *in {
+			if (*in)[i] != nil {
+				in, out := &(*in)[i], &(*out)[i]
+				*out = new(string)
+				**out = **in
+			}
+		}
+	}
+	if in.AlertTriggerPreferencesShortWindow != nil {
+		in, out := &in.AlertTriggerPreferencesShortWindow, &out.AlertTriggerPreferencesShortWindow
+		*out = make([]*string, len(*in))
+		for i := range *in {
+			if (*in)[i] != nil {
+				in, out := &(*in)[i], &(*out)[i]
+				*out = new(string)
+				**out = **in
+			}
+		}
+	}
 	if in.AlertTriggerPreferencesValue != nil {
 		in, out := &in.AlertTriggerPreferencesValue, &out.AlertTriggerPreferencesValue
+		*out = make([]*string, len(*in))
+		for i := range *in {
+			if (*in)[i] != nil {
+				in, out := &(*in)[i], &(*out)[i]
+				*out = new(string)
+				**out = **in
+			}
+		}
+	}
+	if in.CheckID != nil {
+		in, out := &in.CheckID, &out.CheckID
 		*out = make([]*string, len(*in))
 		for i := range *in {
 			if (*in)[i] != nil {
@@ -199,6 +254,17 @@ func (in *FiltersInitParameters) DeepCopyInto(out *FiltersInitParameters) {
 	}
 	if in.EventType != nil {
 		in, out := &in.EventType, &out.EventType
+		*out = make([]*string, len(*in))
+		for i := range *in {
+			if (*in)[i] != nil {
+				in, out := &(*in)[i], &(*out)[i]
+				*out = new(string)
+				**out = **in
+			}
+		}
+	}
+	if in.ExecutionInterval != nil {
+		in, out := &in.ExecutionInterval, &out.ExecutionInterval
 		*out = make([]*string, len(*in))
 		for i := range *in {
 			if (*in)[i] != nil {
@@ -384,6 +450,17 @@ func (in *FiltersInitParameters) DeepCopyInto(out *FiltersInitParameters) {
 			}
 		}
 	}
+	if in.QueryID != nil {
+		in, out := &in.QueryID, &out.QueryID
+		*out = make([]*string, len(*in))
+		for i := range *in {
+			if (*in)[i] != nil {
+				in, out := &(*in)[i], &(*out)[i]
+				*out = new(string)
+				**out = **in
+			}
+		}
+	}
 	if in.QueryTag != nil {
 		in, out := &in.QueryTag, &out.QueryTag
 		*out = make([]*string, len(*in))
@@ -439,6 +516,17 @@ func (in *FiltersInitParameters) DeepCopyInto(out *FiltersInitParameters) {
 			}
 		}
 	}
+	if in.Source != nil {
+		in, out := &in.Source, &out.Source
+		*out = make([]*string, len(*in))
+		for i := range *in {
+			if (*in)[i] != nil {
+				in, out := &(*in)[i], &(*out)[i]
+				*out = new(string)
+				**out = **in
+			}
+		}
+	}
 	if in.Status != nil {
 		in, out := &in.Status, &out.Status
 		*out = make([]*string, len(*in))
@@ -485,6 +573,17 @@ func (in *FiltersInitParameters) DeepCopyInto(out *FiltersInitParameters) {
 	}
 	if in.TokenID != nil {
 		in, out := &in.TokenID, &out.TokenID
+		*out = make([]*string, len(*in))
+		for i := range *in {
+			if (*in)[i] != nil {
+				in, out := &(*in)[i], &(*out)[i]
+				*out = new(string)
+				**out = **in
+			}
+		}
+	}
+	if in.TotalSpendDollars != nil {
+		in, out := &in.TotalSpendDollars, &out.TotalSpendDollars
 		*out = make([]*string, len(*in))
 		for i := range *in {
 			if (*in)[i] != nil {
@@ -641,8 +740,63 @@ func (in *FiltersObservation) DeepCopyInto(out *FiltersObservation) {
 			}
 		}
 	}
+	if in.AlertTriggerPreferencesLongWindow != nil {
+		in, out := &in.AlertTriggerPreferencesLongWindow, &out.AlertTriggerPreferencesLongWindow
+		*out = make([]*string, len(*in))
+		for i := range *in {
+			if (*in)[i] != nil {
+				in, out := &(*in)[i], &(*out)[i]
+				*out = new(string)
+				**out = **in
+			}
+		}
+	}
+	if in.AlertTriggerPreferencesMinimumThreshold != nil {
+		in, out := &in.AlertTriggerPreferencesMinimumThreshold, &out.AlertTriggerPreferencesMinimumThreshold
+		*out = make([]*string, len(*in))
+		for i := range *in {
+			if (*in)[i] != nil {
+				in, out := &(*in)[i], &(*out)[i]
+				*out = new(string)
+				**out = **in
+			}
+		}
+	}
+	if in.AlertTriggerPreferencesOperator != nil {
+		in, out := &in.AlertTriggerPreferencesOperator, &out.AlertTriggerPreferencesOperator
+		*out = make([]*string, len(*in))
+		for i := range *in {
+			if (*in)[i] != nil {
+				in, out := &(*in)[i], &(*out)[i]
+				*out = new(string)
+				**out = **in
+			}
+		}
+	}
+	if in.AlertTriggerPreferencesShortWindow != nil {
+		in, out := &in.AlertTriggerPreferencesShortWindow, &out.AlertTriggerPreferencesShortWindow
+		*out = make([]*string, len(*in))
+		for i := range *in {
+			if (*in)[i] != nil {
+				in, out := &(*in)[i], &(*out)[i]
+				*out = new(string)
+				**out = **in
+			}
+		}
+	}
 	if in.AlertTriggerPreferencesValue != nil {
 		in, out := &in.AlertTriggerPreferencesValue, &out.AlertTriggerPreferencesValue
+		*out = make([]*string, len(*in))
+		for i := range *in {
+			if (*in)[i] != nil {
+				in, out := &(*in)[i], &(*out)[i]
+				*out = new(string)
+				**out = **in
+			}
+		}
+	}
+	if in.CheckID != nil {
+		in, out := &in.CheckID, &out.CheckID
 		*out = make([]*string, len(*in))
 		for i := range *in {
 			if (*in)[i] != nil {
@@ -698,6 +852,17 @@ func (in *FiltersObservation) DeepCopyInto(out *FiltersObservation) {
 	}
 	if in.EventType != nil {
 		in, out := &in.EventType, &out.EventType
+		*out = make([]*string, len(*in))
+		for i := range *in {
+			if (*in)[i] != nil {
+				in, out := &(*in)[i], &(*out)[i]
+				*out = new(string)
+				**out = **in
+			}
+		}
+	}
+	if in.ExecutionInterval != nil {
+		in, out := &in.ExecutionInterval, &out.ExecutionInterval
 		*out = make([]*string, len(*in))
 		for i := range *in {
 			if (*in)[i] != nil {
@@ -883,6 +1048,17 @@ func (in *FiltersObservation) DeepCopyInto(out *FiltersObservation) {
 			}
 		}
 	}
+	if in.QueryID != nil {
+		in, out := &in.QueryID, &out.QueryID
+		*out = make([]*string, len(*in))
+		for i := range *in {
+			if (*in)[i] != nil {
+				in, out := &(*in)[i], &(*out)[i]
+				*out = new(string)
+				**out = **in
+			}
+		}
+	}
 	if in.QueryTag != nil {
 		in, out := &in.QueryTag, &out.QueryTag
 		*out = make([]*string, len(*in))
@@ -938,6 +1114,17 @@ func (in *FiltersObservation) DeepCopyInto(out *FiltersObservation) {
 			}
 		}
 	}
+	if in.Source != nil {
+		in, out := &in.Source, &out.Source
+		*out = make([]*string, len(*in))
+		for i := range *in {
+			if (*in)[i] != nil {
+				in, out := &(*in)[i], &(*out)[i]
+				*out = new(string)
+				**out = **in
+			}
+		}
+	}
 	if in.Status != nil {
 		in, out := &in.Status, &out.Status
 		*out = make([]*string, len(*in))
@@ -984,6 +1171,17 @@ func (in *FiltersObservation) DeepCopyInto(out *FiltersObservation) {
 	}
 	if in.TokenID != nil {
 		in, out := &in.TokenID, &out.TokenID
+		*out = make([]*string, len(*in))
+		for i := range *in {
+			if (*in)[i] != nil {
+				in, out := &(*in)[i], &(*out)[i]
+				*out = new(string)
+				**out = **in
+			}
+		}
+	}
+	if in.TotalSpendDollars != nil {
+		in, out := &in.TotalSpendDollars, &out.TotalSpendDollars
 		*out = make([]*string, len(*in))
 		for i := range *in {
 			if (*in)[i] != nil {
@@ -1140,8 +1338,63 @@ func (in *FiltersParameters) DeepCopyInto(out *FiltersParameters) {
 			}
 		}
 	}
+	if in.AlertTriggerPreferencesLongWindow != nil {
+		in, out := &in.AlertTriggerPreferencesLongWindow, &out.AlertTriggerPreferencesLongWindow
+		*out = make([]*string, len(*in))
+		for i := range *in {
+			if (*in)[i] != nil {
+				in, out := &(*in)[i], &(*out)[i]
+				*out = new(string)
+				**out = **in
+			}
+		}
+	}
+	if in.AlertTriggerPreferencesMinimumThreshold != nil {
+		in, out := &in.AlertTriggerPreferencesMinimumThreshold, &out.AlertTriggerPreferencesMinimumThreshold
+		*out = make([]*string, len(*in))
+		for i := range *in {
+			if (*in)[i] != nil {
+				in, out := &(*in)[i], &(*out)[i]
+				*out = new(string)
+				**out = **in
+			}
+		}
+	}
+	if in.AlertTriggerPreferencesOperator != nil {
+		in, out := &in.AlertTriggerPreferencesOperator, &out.AlertTriggerPreferencesOperator
+		*out = make([]*string, len(*in))
+		for i := range *in {
+			if (*in)[i] != nil {
+				in, out := &(*in)[i], &(*out)[i]
+				*out = new(string)
+				**out = **in
+			}
+		}
+	}
+	if in.AlertTriggerPreferencesShortWindow != nil {
+		in, out := &in.AlertTriggerPreferencesShortWindow, &out.AlertTriggerPreferencesShortWindow
+		*out = make([]*string, len(*in))
+		for i := range *in {
+			if (*in)[i] != nil {
+				in, out := &(*in)[i], &(*out)[i]
+				*out = new(string)
+				**out = **in
+			}
+		}
+	}
 	if in.AlertTriggerPreferencesValue != nil {
 		in, out := &in.AlertTriggerPreferencesValue, &out.AlertTriggerPreferencesValue
+		*out = make([]*string, len(*in))
+		for i := range *in {
+			if (*in)[i] != nil {
+				in, out := &(*in)[i], &(*out)[i]
+				*out = new(string)
+				**out = **in
+			}
+		}
+	}
+	if in.CheckID != nil {
+		in, out := &in.CheckID, &out.CheckID
 		*out = make([]*string, len(*in))
 		for i := range *in {
 			if (*in)[i] != nil {
@@ -1197,6 +1450,17 @@ func (in *FiltersParameters) DeepCopyInto(out *FiltersParameters) {
 	}
 	if in.EventType != nil {
 		in, out := &in.EventType, &out.EventType
+		*out = make([]*string, len(*in))
+		for i := range *in {
+			if (*in)[i] != nil {
+				in, out := &(*in)[i], &(*out)[i]
+				*out = new(string)
+				**out = **in
+			}
+		}
+	}
+	if in.ExecutionInterval != nil {
+		in, out := &in.ExecutionInterval, &out.ExecutionInterval
 		*out = make([]*string, len(*in))
 		for i := range *in {
 			if (*in)[i] != nil {
@@ -1382,6 +1646,17 @@ func (in *FiltersParameters) DeepCopyInto(out *FiltersParameters) {
 			}
 		}
 	}
+	if in.QueryID != nil {
+		in, out := &in.QueryID, &out.QueryID
+		*out = make([]*string, len(*in))
+		for i := range *in {
+			if (*in)[i] != nil {
+				in, out := &(*in)[i], &(*out)[i]
+				*out = new(string)
+				**out = **in
+			}
+		}
+	}
 	if in.QueryTag != nil {
 		in, out := &in.QueryTag, &out.QueryTag
 		*out = make([]*string, len(*in))
@@ -1437,6 +1712,17 @@ func (in *FiltersParameters) DeepCopyInto(out *FiltersParameters) {
 			}
 		}
 	}
+	if in.Source != nil {
+		in, out := &in.Source, &out.Source
+		*out = make([]*string, len(*in))
+		for i := range *in {
+			if (*in)[i] != nil {
+				in, out := &(*in)[i], &(*out)[i]
+				*out = new(string)
+				**out = **in
+			}
+		}
+	}
 	if in.Status != nil {
 		in, out := &in.Status, &out.Status
 		*out = make([]*string, len(*in))
@@ -1483,6 +1769,17 @@ func (in *FiltersParameters) DeepCopyInto(out *FiltersParameters) {
 	}
 	if in.TokenID != nil {
 		in, out := &in.TokenID, &out.TokenID
+		*out = make([]*string, len(*in))
+		for i := range *in {
+			if (*in)[i] != nil {
+				in, out := &(*in)[i], &(*out)[i]
+				*out = new(string)
+				**out = **in
+			}
+		}
+	}
+	if in.TotalSpendDollars != nil {
+		in, out := &in.TotalSpendDollars, &out.TotalSpendDollars
 		*out = make([]*string, len(*in))
 		for i := range *in {
 			if (*in)[i] != nil {

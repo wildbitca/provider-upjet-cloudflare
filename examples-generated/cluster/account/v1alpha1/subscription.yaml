@@ -13,5 +13,5 @@ spec:
         testing.upbound.io/example-name: example
     frequency: monthly
     ratePlan:
-      id: free
+      id: business
       scope: zone
