@@ -34,7 +34,9 @@ spec:
     name: v1alpha1
     schema:
       openAPIV3Schema:
-        description: TrustAccessTag is the Schema for the TrustAccessTags API.
+        description: 'TrustAccessTag is the Schema for the TrustAccessTags API. Accepted
+          Permissions Access: Apps and Policies ReadAccess: Apps and Policies WriteAccess:
+          Tags ReadAccess: Tags WriteZero Trust ReadZero Trust Write'
         properties:
           apiVersion:
             description: |-

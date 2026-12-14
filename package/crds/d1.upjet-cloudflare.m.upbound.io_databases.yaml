@@ -35,7 +35,7 @@ spec:
     schema:
       openAPIV3Schema:
         description: Database is the Schema for the Databases API. Accepted Permissions
-          D1 ReadD1 Write
+          AI Search Index EngineD1 Metadata ReadD1 ReadD1 Write
         properties:
           apiVersion:
             description: |-

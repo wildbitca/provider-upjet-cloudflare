@@ -117,7 +117,7 @@ type CaptionLanguageStatus struct {
 // +kubebuilder:subresource:status
 // +kubebuilder:storageversion
 
-// CaptionLanguage is the Schema for the CaptionLanguages API. Accepted Permissions Stream ReadStream Write
+// CaptionLanguage is the Schema for the CaptionLanguages API. Accepted Permissions AI Search Index EngineStream Metadata ReadStream ReadStream Write
 // +kubebuilder:printcolumn:name="SYNCED",type="string",JSONPath=".status.conditions[?(@.type=='Synced')].status"
 // +kubebuilder:printcolumn:name="READY",type="string",JSONPath=".status.conditions[?(@.type=='Ready')].status"
 // +kubebuilder:printcolumn:name="EXTERNAL-NAME",type="string",JSONPath=".metadata.annotations.crossplane\\.io/external-name"

@@ -3460,7 +3460,7 @@ type TrustAccessPolicyStatus struct {
 // +kubebuilder:subresource:status
 // +kubebuilder:storageversion
 
-// TrustAccessPolicy is the Schema for the TrustAccessPolicys API. Accepted Permissions Access: Apps and Policies ReadAccess: Apps and Policies Write
+// TrustAccessPolicy is the Schema for the TrustAccessPolicys API. Accepted Permissions Access: Apps and Policies ReadAccess: Apps and Policies WriteAccess: Policies ReadAccess: Policies WriteIndividual Access Policy AdminIndividual Access Policy ReadZero Trust ReadZero Trust Write
 // +kubebuilder:printcolumn:name="SYNCED",type="string",JSONPath=".status.conditions[?(@.type=='Synced')].status"
 // +kubebuilder:printcolumn:name="READY",type="string",JSONPath=".status.conditions[?(@.type=='Ready')].status"
 // +kubebuilder:printcolumn:name="EXTERNAL-NAME",type="string",JSONPath=".metadata.annotations.crossplane\\.io/external-name"

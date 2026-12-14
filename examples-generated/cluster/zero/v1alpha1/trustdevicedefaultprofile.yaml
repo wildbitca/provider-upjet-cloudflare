@@ -14,11 +14,13 @@ spec:
     allowedToLeave: true
     autoConnect: 0
     captivePortal: 180
+    description: Policy for test teams.
     disableAutoFallback: true
     dnsSearchSuffixes:
     - description: Example internal domains
       suffix: internal.corp
     enableDeviceCredentialAuthentication: false
+    enableNetbt: false
     exclude:
     - address: 192.0.2.0/24
       description: Exclude testing domains from the tunnel

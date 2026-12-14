@@ -58,7 +58,21 @@ func (tr *Script) GetParameters() (map[string]any, error) {
 		return nil, err
 	}
 	base := map[string]any{}
-	return base, json.TFParser.Unmarshal(p, &base)
+	if err := json.TFParser.Unmarshal(p, &base); err != nil {
+		return nil, err
+	}
+	if tr.GetDeletionTimestamp() == nil {
+		// Terraform keeps an omitted placement. Send an empty object only
+		// while Cloudflare still reports a mode, which clears it on upload.
+		if placement, ok := base["placement"].(map[string]any); ok && len(placement) == 0 {
+			delete(base, "placement")
+		}
+		observed := tr.Status.AtProvider.Placement
+		if _, declared := base["placement"]; !declared && observed != nil && observed.Mode != nil && *observed.Mode != "" {
+			base["placement"] = map[string]any{}
+		}
+	}
+	return base, nil
 }
 
 // SetParameters for this Script
@@ -118,6 +132,7 @@ func (tr *Script) LateInitialize(attrs []byte) (bool, error) {
 		return false, errors.Wrap(err, "failed to unmarshal Terraform state parameters for late-initialization")
 	}
 	opts := []resource.GenericLateInitializerOption{resource.WithZeroValueJSONOmitEmptyFilter(resource.CNameWildcard)}
+	opts = append(opts, resource.WithNameFilter("Placement"))
 
 	li := resource.NewGenericLateInitializer(opts...)
 	return li.LateInitialize(&tr.Spec.ForProvider, params)
@@ -125,5 +140,5 @@ func (tr *Script) LateInitialize(attrs []byte) (bool, error) {
 
 // GetTerraformSchemaVersion returns the associated Terraform schema version
 func (tr *Script) GetTerraformSchemaVersion() int {
-	return 500
+	return 501
 }

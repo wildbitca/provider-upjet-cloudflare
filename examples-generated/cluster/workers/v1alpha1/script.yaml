@@ -103,7 +103,7 @@ spec:
         headSamplingRate: 0.1
         invocationLogs: true
         persist: true
-      redact_query_string: false
+      redactQueryString: false
       traces:
         destinations:
         - cloudflare

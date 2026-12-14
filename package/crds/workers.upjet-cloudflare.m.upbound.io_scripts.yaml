@@ -312,16 +312,27 @@ spec:
                             nested schema)
                           properties:
                             params:
-                              description: |-
-                                (List of String) Pass information from the Dispatch Worker to the Outbound Worker through the parameters.
-                                Pass information from the Dispatch Worker to the Outbound Worker through the parameters.
+                              description: (Attributes List) Pass information from
+                                the Dispatch Worker to the Outbound Worker through
+                                the parameters. (see below for nested schema)
                               items:
-                                type: string
+                                properties:
+                                  name:
+                                    description: |-
+                                      (String) A JavaScript variable name for the binding.
+                                      Name of the parameter.
+                                    type: string
+                                type: object
                               type: array
                             worker:
                               description: (Attributes) Outbound worker. (see below
                                 for nested schema)
                               properties:
+                                entrypoint:
+                                  description: |-
+                                    (String) Entrypoint to invoke on the target Worker.
+                                    Entrypoint to invoke on the outbound worker.
+                                  type: string
                                 environment:
                                   description: |-
                                     (String) The environment of the script_name to bind to.
@@ -603,9 +614,9 @@ spec:
                         type:
                           description: |-
                             (String) The kind of resource that the binding provides.
-                            Available values: "ai", "ai_search", "ai_search_namespace", "messaging", "analytics_engine", "artifacts", "assets", "browser", "d1", "data_blob", "dispatch_namespace", "durable_object_namespace", "hyperdrive", "inherit", "images", "json", "kv_namespace", "media", "mtls_certificate", "plain_text", "pipelines", "k2", "queue", "ratelimit", "r2_bucket", "secret_text", "send_email", "service", "text_blob", "vectorize", "version_metadata", "secrets_store_secret", "flagship", "secret_key", "workflow", "wasm_module", "vpc_service", "vpc_network".
+                            Available values: "ai", "ai_search", "ai_search_namespace", "messaging", "analytics_engine", "artifacts", "assets", "browser", "d1", "data_blob", "dispatch_namespace", "durable_object_namespace", "hyperdrive", "inherit", "images", "json", "kv_namespace", "media", "mtls_certificate", "plain_text", "pipelines", "k2", "queue", "ratelimit", "r2_bucket", "secret_text", "send_email", "service", "text_blob", "vectorize", "version_metadata", "secrets_store_secret", "flagship", "secret_key", "workflow", "wasm_module", "vpc_service", "vpc_network", "worker_loader".
                             The kind of resource that the binding provides.
-                            Available values: "ai", "ai_search", "ai_search_namespace", "messaging", "analytics_engine", "artifacts", "assets", "browser", "d1", "data_blob", "dispatch_namespace", "durable_object_namespace", "hyperdrive", "inherit", "images", "json", "kv_namespace", "media", "mtls_certificate", "plain_text", "pipelines", "k2", "queue", "ratelimit", "r2_bucket", "secret_text", "send_email", "service", "text_blob", "vectorize", "version_metadata", "secrets_store_secret", "flagship", "secret_key", "workflow", "wasm_module", "vpc_service", "vpc_network".
+                            Available values: "ai", "ai_search", "ai_search_namespace", "messaging", "analytics_engine", "artifacts", "assets", "browser", "d1", "data_blob", "dispatch_namespace", "durable_object_namespace", "hyperdrive", "inherit", "images", "json", "kv_namespace", "media", "mtls_certificate", "plain_text", "pipelines", "k2", "queue", "ratelimit", "r2_bucket", "secret_text", "send_email", "service", "text_blob", "vectorize", "version_metadata", "secrets_store_secret", "flagship", "secret_key", "workflow", "wasm_module", "vpc_service", "vpc_network", "worker_loader".
                           type: string
                         usages:
                           description: |-
@@ -675,8 +686,7 @@ spec:
                         type: number
                       mode:
                         description: |-
-                          (String) Apply Durable Object code updates immediately.
-                          Available values: "immediate", "deferred".
+                          (String) Use "smart" for Smart Placement or "targeted" with a single target.
                           Apply Durable Object code updates immediately.
                           Available values: "immediate", "deferred".
                         type: string
@@ -731,7 +741,7 @@ spec:
                         type:
                           description: |-
                             (String) The kind of resource that the binding provides.
-                            Available values: "ai", "ai_search", "ai_search_namespace", "messaging", "analytics_engine", "artifacts", "assets", "browser", "d1", "data_blob", "dispatch_namespace", "durable_object_namespace", "hyperdrive", "inherit", "images", "json", "kv_namespace", "media", "mtls_certificate", "plain_text", "pipelines", "k2", "queue", "ratelimit", "r2_bucket", "secret_text", "send_email", "service", "text_blob", "vectorize", "version_metadata", "secrets_store_secret", "flagship", "secret_key", "workflow", "wasm_module", "vpc_service", "vpc_network".
+                            Available values: "ai", "ai_search", "ai_search_namespace", "messaging", "analytics_engine", "artifacts", "assets", "browser", "d1", "data_blob", "dispatch_namespace", "durable_object_namespace", "hyperdrive", "inherit", "images", "json", "kv_namespace", "media", "mtls_certificate", "plain_text", "pipelines", "k2", "queue", "ratelimit", "r2_bucket", "secret_text", "send_email", "service", "text_blob", "vectorize", "version_metadata", "secrets_store_secret", "flagship", "secret_key", "workflow", "wasm_module", "vpc_service", "vpc_network", "worker_loader".
                             The kind of entrypoint. A `type: worker` entry overrides the top-level `cache_options` for this specific entrypoint.
                           type: string
                       type: object
@@ -937,6 +947,26 @@ spec:
                     description: (Attributes) Observability settings for the Worker.
                       (see below for nested schema)
                     properties:
+                      agents:
+                        description: (Attributes) Agents observability settings for
+                          the Worker. (see below for nested schema)
+                        properties:
+                          enabled:
+                            description: |-
+                              (Boolean) Whether caching is enabled for this Worker.
+                              Whether Agents observability is enabled for the Worker.
+                            type: boolean
+                          headSamplingRate:
+                            description: |-
+                              (Number) The sampling rate for incoming requests. From 0 to 1 (1 = 100%, 0.1 = 10%). Default is 1.
+                              The sampling rate for Agents observability. From 0 to 1 (1 = 100%, 0.1 = 10%). Defaults to the root head_sampling_rate.
+                            type: number
+                          persist:
+                            description: |-
+                              (Boolean) Whether Agents observability data is persisted for the Worker.
+                              Whether Agents observability data is persisted for the Worker.
+                            type: boolean
+                        type: object
                       enabled:
                         description: |-
                           (Boolean) Whether caching is enabled for this Worker.
@@ -985,10 +1015,15 @@ spec:
                             type: boolean
                           persist:
                             description: |-
-                              (Boolean) Whether log persistence is enabled for the Worker.
+                              (Boolean) Whether Agents observability data is persisted for the Worker.
                               Whether log persistence is enabled for the Worker.
                             type: boolean
                         type: object
+                      redactQueryString:
+                        description: |-
+                          (Boolean) Whether query strings are removed from request URLs in logs and traces.
+                          Whether query strings are removed from request URLs in logs and traces.
+                        type: boolean
                       traces:
                         description: (Attributes) Trace settings for the Worker. (see
                           below for nested schema)
@@ -1012,7 +1047,7 @@ spec:
                             type: number
                           persist:
                             description: |-
-                              (Boolean) Whether log persistence is enabled for the Worker.
+                              (Boolean) Whether Agents observability data is persisted for the Worker.
                               Whether trace persistence is enabled for the Worker.
                             type: boolean
                           propagationPolicy:
@@ -1048,19 +1083,53 @@ spec:
                       type: object
                     type: array
                   placement:
-                    description: (Attributes) Configuration for Smart Placement. Specify
-                      mode='smart' for Smart Placement, or one of region/hostname/host.
+                    description: level region, hostname and host are not supported.
                       (see below for nested schema)
                     properties:
+                      host:
+                        description: |-
+                          (String) TCP host:port for targeted placement.
+                          Not supported: setting it fails validation. Use mode='targeted' and target = [{ host = "db.example.com:5432" }] instead.
+                        type: string
+                      hostname:
+                        description: |-
+                          (String) HTTP hostname for targeted placement.
+                          Not supported: setting it fails validation. Use mode='targeted' and target = [{ hostname = "api.example.com" }] instead.
+                        type: string
                       mode:
                         description: |-
-                          (String) Apply Durable Object code updates immediately.
-                          Available values: "immediate", "deferred".
-                          Enables [Smart Placement](https://developers.cloudflare.com/workers/configuration/smart-placement).
-
-                          Targeted placement mode.
+                          (String) Use "smart" for Smart Placement or "targeted" with a single target.
+                          Placement mode. "smart" enables [Smart Placement](https://developers.cloudflare.com/workers/configuration/smart-placement). "targeted" runs the Worker near the one entry in target, which is required.
                           Available values: "smart", "targeted".
                         type: string
+                      region:
+                        description: |-
+                          (String) Use placement.target[].region with mode "targeted".
+                          Not supported: setting it fails validation. Use mode='targeted' and target = [{ region = "aws:us-east-1" }] instead.
+                        type: string
+                      target:
+                        description: (Attributes List) Array of placement targets
+                          (currently limited to single target). Requires mode='targeted'.
+                          (see below for nested schema)
+                        items:
+                          properties:
+                            host:
+                              description: |-
+                                (String) TCP host:port for targeted placement.
+                                TCP host:port for targeted placement.
+                              type: string
+                            hostname:
+                              description: |-
+                                (String) HTTP hostname for targeted placement.
+                                HTTP hostname for targeted placement.
+                              type: string
+                            region:
+                              description: |-
+                                east-1".
+                                Cloud region in format 'provider:region'.
+                              type: string
+                          type: object
+                        type: array
                     type: object
                   scriptName:
                     description: |-
@@ -1361,16 +1430,27 @@ spec:
                             nested schema)
                           properties:
                             params:
-                              description: |-
-                                (List of String) Pass information from the Dispatch Worker to the Outbound Worker through the parameters.
-                                Pass information from the Dispatch Worker to the Outbound Worker through the parameters.
+                              description: (Attributes List) Pass information from
+                                the Dispatch Worker to the Outbound Worker through
+                                the parameters. (see below for nested schema)
                               items:
-                                type: string
+                                properties:
+                                  name:
+                                    description: |-
+                                      (String) A JavaScript variable name for the binding.
+                                      Name of the parameter.
+                                    type: string
+                                type: object
                               type: array
                             worker:
                               description: (Attributes) Outbound worker. (see below
                                 for nested schema)
                               properties:
+                                entrypoint:
+                                  description: |-
+                                    (String) Entrypoint to invoke on the target Worker.
+                                    Entrypoint to invoke on the outbound worker.
+                                  type: string
                                 environment:
                                   description: |-
                                     (String) The environment of the script_name to bind to.
@@ -1652,9 +1732,9 @@ spec:
                         type:
                           description: |-
                             (String) The kind of resource that the binding provides.
-                            Available values: "ai", "ai_search", "ai_search_namespace", "messaging", "analytics_engine", "artifacts", "assets", "browser", "d1", "data_blob", "dispatch_namespace", "durable_object_namespace", "hyperdrive", "inherit", "images", "json", "kv_namespace", "media", "mtls_certificate", "plain_text", "pipelines", "k2", "queue", "ratelimit", "r2_bucket", "secret_text", "send_email", "service", "text_blob", "vectorize", "version_metadata", "secrets_store_secret", "flagship", "secret_key", "workflow", "wasm_module", "vpc_service", "vpc_network".
+                            Available values: "ai", "ai_search", "ai_search_namespace", "messaging", "analytics_engine", "artifacts", "assets", "browser", "d1", "data_blob", "dispatch_namespace", "durable_object_namespace", "hyperdrive", "inherit", "images", "json", "kv_namespace", "media", "mtls_certificate", "plain_text", "pipelines", "k2", "queue", "ratelimit", "r2_bucket", "secret_text", "send_email", "service", "text_blob", "vectorize", "version_metadata", "secrets_store_secret", "flagship", "secret_key", "workflow", "wasm_module", "vpc_service", "vpc_network", "worker_loader".
                             The kind of resource that the binding provides.
-                            Available values: "ai", "ai_search", "ai_search_namespace", "messaging", "analytics_engine", "artifacts", "assets", "browser", "d1", "data_blob", "dispatch_namespace", "durable_object_namespace", "hyperdrive", "inherit", "images", "json", "kv_namespace", "media", "mtls_certificate", "plain_text", "pipelines", "k2", "queue", "ratelimit", "r2_bucket", "secret_text", "send_email", "service", "text_blob", "vectorize", "version_metadata", "secrets_store_secret", "flagship", "secret_key", "workflow", "wasm_module", "vpc_service", "vpc_network".
+                            Available values: "ai", "ai_search", "ai_search_namespace", "messaging", "analytics_engine", "artifacts", "assets", "browser", "d1", "data_blob", "dispatch_namespace", "durable_object_namespace", "hyperdrive", "inherit", "images", "json", "kv_namespace", "media", "mtls_certificate", "plain_text", "pipelines", "k2", "queue", "ratelimit", "r2_bucket", "secret_text", "send_email", "service", "text_blob", "vectorize", "version_metadata", "secrets_store_secret", "flagship", "secret_key", "workflow", "wasm_module", "vpc_service", "vpc_network", "worker_loader".
                           type: string
                         usages:
                           description: |-
@@ -1724,8 +1804,7 @@ spec:
                         type: number
                       mode:
                         description: |-
-                          (String) Apply Durable Object code updates immediately.
-                          Available values: "immediate", "deferred".
+                          (String) Use "smart" for Smart Placement or "targeted" with a single target.
                           Apply Durable Object code updates immediately.
                           Available values: "immediate", "deferred".
                         type: string
@@ -1780,7 +1859,7 @@ spec:
                         type:
                           description: |-
                             (String) The kind of resource that the binding provides.
-                            Available values: "ai", "ai_search", "ai_search_namespace", "messaging", "analytics_engine", "artifacts", "assets", "browser", "d1", "data_blob", "dispatch_namespace", "durable_object_namespace", "hyperdrive", "inherit", "images", "json", "kv_namespace", "media", "mtls_certificate", "plain_text", "pipelines", "k2", "queue", "ratelimit", "r2_bucket", "secret_text", "send_email", "service", "text_blob", "vectorize", "version_metadata", "secrets_store_secret", "flagship", "secret_key", "workflow", "wasm_module", "vpc_service", "vpc_network".
+                            Available values: "ai", "ai_search", "ai_search_namespace", "messaging", "analytics_engine", "artifacts", "assets", "browser", "d1", "data_blob", "dispatch_namespace", "durable_object_namespace", "hyperdrive", "inherit", "images", "json", "kv_namespace", "media", "mtls_certificate", "plain_text", "pipelines", "k2", "queue", "ratelimit", "r2_bucket", "secret_text", "send_email", "service", "text_blob", "vectorize", "version_metadata", "secrets_store_secret", "flagship", "secret_key", "workflow", "wasm_module", "vpc_service", "vpc_network", "worker_loader".
                             The kind of entrypoint. A `type: worker` entry overrides the top-level `cache_options` for this specific entrypoint.
                           type: string
                       type: object
@@ -1986,6 +2065,26 @@ spec:
                     description: (Attributes) Observability settings for the Worker.
                       (see below for nested schema)
                     properties:
+                      agents:
+                        description: (Attributes) Agents observability settings for
+                          the Worker. (see below for nested schema)
+                        properties:
+                          enabled:
+                            description: |-
+                              (Boolean) Whether caching is enabled for this Worker.
+                              Whether Agents observability is enabled for the Worker.
+                            type: boolean
+                          headSamplingRate:
+                            description: |-
+                              (Number) The sampling rate for incoming requests. From 0 to 1 (1 = 100%, 0.1 = 10%). Default is 1.
+                              The sampling rate for Agents observability. From 0 to 1 (1 = 100%, 0.1 = 10%). Defaults to the root head_sampling_rate.
+                            type: number
+                          persist:
+                            description: |-
+                              (Boolean) Whether Agents observability data is persisted for the Worker.
+                              Whether Agents observability data is persisted for the Worker.
+                            type: boolean
+                        type: object
                       enabled:
                         description: |-
                           (Boolean) Whether caching is enabled for this Worker.
@@ -2034,10 +2133,15 @@ spec:
                             type: boolean
                           persist:
                             description: |-
-                              (Boolean) Whether log persistence is enabled for the Worker.
+                              (Boolean) Whether Agents observability data is persisted for the Worker.
                               Whether log persistence is enabled for the Worker.
                             type: boolean
                         type: object
+                      redactQueryString:
+                        description: |-
+                          (Boolean) Whether query strings are removed from request URLs in logs and traces.
+                          Whether query strings are removed from request URLs in logs and traces.
+                        type: boolean
                       traces:
                         description: (Attributes) Trace settings for the Worker. (see
                           below for nested schema)
@@ -2061,7 +2165,7 @@ spec:
                             type: number
                           persist:
                             description: |-
-                              (Boolean) Whether log persistence is enabled for the Worker.
+                              (Boolean) Whether Agents observability data is persisted for the Worker.
                               Whether trace persistence is enabled for the Worker.
                             type: boolean
                           propagationPolicy:
@@ -2097,19 +2201,53 @@ spec:
                       type: object
                     type: array
                   placement:
-                    description: (Attributes) Configuration for Smart Placement. Specify
-                      mode='smart' for Smart Placement, or one of region/hostname/host.
+                    description: level region, hostname and host are not supported.
                       (see below for nested schema)
                     properties:
+                      host:
+                        description: |-
+                          (String) TCP host:port for targeted placement.
+                          Not supported: setting it fails validation. Use mode='targeted' and target = [{ host = "db.example.com:5432" }] instead.
+                        type: string
+                      hostname:
+                        description: |-
+                          (String) HTTP hostname for targeted placement.
+                          Not supported: setting it fails validation. Use mode='targeted' and target = [{ hostname = "api.example.com" }] instead.
+                        type: string
                       mode:
                         description: |-
-                          (String) Apply Durable Object code updates immediately.
-                          Available values: "immediate", "deferred".
-                          Enables [Smart Placement](https://developers.cloudflare.com/workers/configuration/smart-placement).
-
-                          Targeted placement mode.
+                          (String) Use "smart" for Smart Placement or "targeted" with a single target.
+                          Placement mode. "smart" enables [Smart Placement](https://developers.cloudflare.com/workers/configuration/smart-placement). "targeted" runs the Worker near the one entry in target, which is required.
                           Available values: "smart", "targeted".
                         type: string
+                      region:
+                        description: |-
+                          (String) Use placement.target[].region with mode "targeted".
+                          Not supported: setting it fails validation. Use mode='targeted' and target = [{ region = "aws:us-east-1" }] instead.
+                        type: string
+                      target:
+                        description: (Attributes List) Array of placement targets
+                          (currently limited to single target). Requires mode='targeted'.
+                          (see below for nested schema)
+                        items:
+                          properties:
+                            host:
+                              description: |-
+                                (String) TCP host:port for targeted placement.
+                                TCP host:port for targeted placement.
+                              type: string
+                            hostname:
+                              description: |-
+                                (String) HTTP hostname for targeted placement.
+                                HTTP hostname for targeted placement.
+                              type: string
+                            region:
+                              description: |-
+                                east-1".
+                                Cloud region in format 'provider:region'.
+                              type: string
+                          type: object
+                        type: array
                     type: object
                   scriptName:
                     description: |-
@@ -2437,16 +2575,27 @@ spec:
                             nested schema)
                           properties:
                             params:
-                              description: |-
-                                (List of String) Pass information from the Dispatch Worker to the Outbound Worker through the parameters.
-                                Pass information from the Dispatch Worker to the Outbound Worker through the parameters.
+                              description: (Attributes List) Pass information from
+                                the Dispatch Worker to the Outbound Worker through
+                                the parameters. (see below for nested schema)
                               items:
-                                type: string
+                                properties:
+                                  name:
+                                    description: |-
+                                      (String) A JavaScript variable name for the binding.
+                                      Name of the parameter.
+                                    type: string
+                                type: object
                               type: array
                             worker:
                               description: (Attributes) Outbound worker. (see below
                                 for nested schema)
                               properties:
+                                entrypoint:
+                                  description: |-
+                                    (String) Entrypoint to invoke on the target Worker.
+                                    Entrypoint to invoke on the outbound worker.
+                                  type: string
                                 environment:
                                   description: |-
                                     (String) The environment of the script_name to bind to.
@@ -2550,9 +2699,9 @@ spec:
                         type:
                           description: |-
                             (String) The kind of resource that the binding provides.
-                            Available values: "ai", "ai_search", "ai_search_namespace", "messaging", "analytics_engine", "artifacts", "assets", "browser", "d1", "data_blob", "dispatch_namespace", "durable_object_namespace", "hyperdrive", "inherit", "images", "json", "kv_namespace", "media", "mtls_certificate", "plain_text", "pipelines", "k2", "queue", "ratelimit", "r2_bucket", "secret_text", "send_email", "service", "text_blob", "vectorize", "version_metadata", "secrets_store_secret", "flagship", "secret_key", "workflow", "wasm_module", "vpc_service", "vpc_network".
+                            Available values: "ai", "ai_search", "ai_search_namespace", "messaging", "analytics_engine", "artifacts", "assets", "browser", "d1", "data_blob", "dispatch_namespace", "durable_object_namespace", "hyperdrive", "inherit", "images", "json", "kv_namespace", "media", "mtls_certificate", "plain_text", "pipelines", "k2", "queue", "ratelimit", "r2_bucket", "secret_text", "send_email", "service", "text_blob", "vectorize", "version_metadata", "secrets_store_secret", "flagship", "secret_key", "workflow", "wasm_module", "vpc_service", "vpc_network", "worker_loader".
                             The kind of resource that the binding provides.
-                            Available values: "ai", "ai_search", "ai_search_namespace", "messaging", "analytics_engine", "artifacts", "assets", "browser", "d1", "data_blob", "dispatch_namespace", "durable_object_namespace", "hyperdrive", "inherit", "images", "json", "kv_namespace", "media", "mtls_certificate", "plain_text", "pipelines", "k2", "queue", "ratelimit", "r2_bucket", "secret_text", "send_email", "service", "text_blob", "vectorize", "version_metadata", "secrets_store_secret", "flagship", "secret_key", "workflow", "wasm_module", "vpc_service", "vpc_network".
+                            Available values: "ai", "ai_search", "ai_search_namespace", "messaging", "analytics_engine", "artifacts", "assets", "browser", "d1", "data_blob", "dispatch_namespace", "durable_object_namespace", "hyperdrive", "inherit", "images", "json", "kv_namespace", "media", "mtls_certificate", "plain_text", "pipelines", "k2", "queue", "ratelimit", "r2_bucket", "secret_text", "send_email", "service", "text_blob", "vectorize", "version_metadata", "secrets_store_secret", "flagship", "secret_key", "workflow", "wasm_module", "vpc_service", "vpc_network", "worker_loader".
                           type: string
                         usages:
                           description: |-
@@ -2622,8 +2771,7 @@ spec:
                         type: number
                       mode:
                         description: |-
-                          (String) Apply Durable Object code updates immediately.
-                          Available values: "immediate", "deferred".
+                          (String) Use "smart" for Smart Placement or "targeted" with a single target.
                           Apply Durable Object code updates immediately.
                           Available values: "immediate", "deferred".
                         type: string
@@ -2688,7 +2836,7 @@ spec:
                         type:
                           description: |-
                             (String) The kind of resource that the binding provides.
-                            Available values: "ai", "ai_search", "ai_search_namespace", "messaging", "analytics_engine", "artifacts", "assets", "browser", "d1", "data_blob", "dispatch_namespace", "durable_object_namespace", "hyperdrive", "inherit", "images", "json", "kv_namespace", "media", "mtls_certificate", "plain_text", "pipelines", "k2", "queue", "ratelimit", "r2_bucket", "secret_text", "send_email", "service", "text_blob", "vectorize", "version_metadata", "secrets_store_secret", "flagship", "secret_key", "workflow", "wasm_module", "vpc_service", "vpc_network".
+                            Available values: "ai", "ai_search", "ai_search_namespace", "messaging", "analytics_engine", "artifacts", "assets", "browser", "d1", "data_blob", "dispatch_namespace", "durable_object_namespace", "hyperdrive", "inherit", "images", "json", "kv_namespace", "media", "mtls_certificate", "plain_text", "pipelines", "k2", "queue", "ratelimit", "r2_bucket", "secret_text", "send_email", "service", "text_blob", "vectorize", "version_metadata", "secrets_store_secret", "flagship", "secret_key", "workflow", "wasm_module", "vpc_service", "vpc_network", "worker_loader".
                             The kind of entrypoint. A `type: worker` entry overrides the top-level `cache_options` for this specific entrypoint.
                           type: string
                       type: object
@@ -2955,6 +3103,26 @@ spec:
                     description: (Attributes) Observability settings for the Worker.
                       (see below for nested schema)
                     properties:
+                      agents:
+                        description: (Attributes) Agents observability settings for
+                          the Worker. (see below for nested schema)
+                        properties:
+                          enabled:
+                            description: |-
+                              (Boolean) Whether caching is enabled for this Worker.
+                              Whether Agents observability is enabled for the Worker.
+                            type: boolean
+                          headSamplingRate:
+                            description: |-
+                              (Number) The sampling rate for incoming requests. From 0 to 1 (1 = 100%, 0.1 = 10%). Default is 1.
+                              The sampling rate for Agents observability. From 0 to 1 (1 = 100%, 0.1 = 10%). Defaults to the root head_sampling_rate.
+                            type: number
+                          persist:
+                            description: |-
+                              (Boolean) Whether Agents observability data is persisted for the Worker.
+                              Whether Agents observability data is persisted for the Worker.
+                            type: boolean
+                        type: object
                       enabled:
                         description: |-
                           (Boolean) Whether caching is enabled for this Worker.
@@ -3003,10 +3171,15 @@ spec:
                             type: boolean
                           persist:
                             description: |-
-                              (Boolean) Whether log persistence is enabled for the Worker.
+                              (Boolean) Whether Agents observability data is persisted for the Worker.
                               Whether log persistence is enabled for the Worker.
                             type: boolean
                         type: object
+                      redactQueryString:
+                        description: |-
+                          (Boolean) Whether query strings are removed from request URLs in logs and traces.
+                          Whether query strings are removed from request URLs in logs and traces.
+                        type: boolean
                       traces:
                         description: (Attributes) Trace settings for the Worker. (see
                           below for nested schema)
@@ -3030,7 +3203,7 @@ spec:
                             type: number
                           persist:
                             description: |-
-                              (Boolean) Whether log persistence is enabled for the Worker.
+                              (Boolean) Whether Agents observability data is persisted for the Worker.
                               Whether trace persistence is enabled for the Worker.
                             type: boolean
                           propagationPolicy:
@@ -3066,19 +3239,18 @@ spec:
                       type: object
                     type: array
                   placement:
-                    description: (Attributes) Configuration for Smart Placement. Specify
-                      mode='smart' for Smart Placement, or one of region/hostname/host.
+                    description: level region, hostname and host are not supported.
                       (see below for nested schema)
                     properties:
                       host:
                         description: |-
-                          (String) TCP host and port for targeted placement.
-                          TCP host and port for targeted placement.
+                          (String) TCP host:port for targeted placement.
+                          Not supported: setting it fails validation. Use mode='targeted' and target = [{ host = "db.example.com:5432" }] instead.
                         type: string
                       hostname:
                         description: |-
                           (String) HTTP hostname for targeted placement.
-                          HTTP hostname for targeted placement.
+                          Not supported: setting it fails validation. Use mode='targeted' and target = [{ hostname = "api.example.com" }] instead.
                         type: string
                       lastAnalyzedAt:
                         description: |-
@@ -3087,17 +3259,14 @@ spec:
                         type: string
                       mode:
                         description: |-
-                          (String) Apply Durable Object code updates immediately.
-                          Available values: "immediate", "deferred".
-                          Enables [Smart Placement](https://developers.cloudflare.com/workers/configuration/smart-placement).
-
-                          Targeted placement mode.
+                          (String) Use "smart" for Smart Placement or "targeted" with a single target.
+                          Placement mode. "smart" enables [Smart Placement](https://developers.cloudflare.com/workers/configuration/smart-placement). "targeted" runs the Worker near the one entry in target, which is required.
                           Available values: "smart", "targeted".
                         type: string
                       region:
                         description: |-
-                          (String) Cloud region for targeted placement in format 'provider:region'.
-                          Cloud region for targeted placement in format 'provider:region'.
+                          (String) Use placement.target[].region with mode "targeted".
+                          Not supported: setting it fails validation. Use mode='targeted' and target = [{ region = "aws:us-east-1" }] instead.
                         type: string
                       status:
                         description: |-
@@ -3108,13 +3277,13 @@ spec:
                         type: string
                       target:
                         description: (Attributes List) Array of placement targets
-                          (currently limited to single target). (see below for nested
-                          schema)
+                          (currently limited to single target). Requires mode='targeted'.
+                          (see below for nested schema)
                         items:
                           properties:
                             host:
                               description: |-
-                                (String) TCP host and port for targeted placement.
+                                (String) TCP host:port for targeted placement.
                                 TCP host:port for targeted placement.
                               type: string
                             hostname:
@@ -3124,7 +3293,7 @@ spec:
                               type: string
                             region:
                               description: |-
-                                (String) Cloud region for targeted placement in format 'provider:region'.
+                                east-1".
                                 Cloud region in format 'provider:region'.
                               type: string
                           type: object

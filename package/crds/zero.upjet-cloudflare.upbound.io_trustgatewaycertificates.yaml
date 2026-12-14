@@ -35,7 +35,7 @@ spec:
     schema:
       openAPIV3Schema:
         description: TrustGatewayCertificate is the Schema for the TrustGatewayCertificates
-          API.
+          API. Accepted Permissions Zero Trust ReadZero Trust Write
         properties:
           apiVersion:
             description: |-
@@ -84,10 +84,15 @@ spec:
                       only field and does not appear in the API response. Monitor binding_status for the activation status. Once a certificate is activated, you may use the certificate to intercept traffic
                       Whether to activate the certificate on Cloudflare's edge. When true, the certificate will be activated. When false, the certificate will be deactivated at the edge. Monitor `binding_status` for the activation status. Once a certificate is activated, you may use the certificate to intercept traffic
                     type: boolean
+                  region:
+                    description: |-
+                      use the /activate and /deactivate endpoints to manage certificate lifecycle.
+                      Pin the generated certificate authority's key material to one of the account's selected Data Localization Suite regions. **Important**: This field is only settable during certificate creation. Certificates become immutable after creation - use the `/activate` and `/deactivate` endpoints to manage certificate lifecycle.
+                    type: string
                   validityPeriodDays:
                     description: |-
-                      10,950 days / ~30 years). Defaults to 1,825 days (5 years). Important: This field is only settable during the certificate creation.  Certificates becomes immutable after creation - use the /activate and /deactivate endpoints to manage certificate lifecycle.
-                      Sets the certificate validity period in days (range: 1-10,950 days / ~30 years). Defaults to 1,825 days (5 years). **Important**: This field is only settable during the certificate creation.  Certificates becomes immutable after creation - use the `/activate` and `/deactivate` endpoints to manage certificate lifecycle.
+                      10,950 days / ~30 years). Defaults to 1,825 days (5 years). Important: This field is only settable during the certificate creation. Certificates becomes immutable after creation - use the /activate and /deactivate endpoints to manage certificate lifecycle.
+                      Sets the certificate validity period in days (range: 1-10,950 days / ~30 years). Defaults to 1,825 days (5 years). **Important**: This field is only settable during the certificate creation. Certificates becomes immutable after creation - use the `/activate` and `/deactivate` endpoints to manage certificate lifecycle.
                     type: number
                 type: object
               initProvider:
@@ -113,10 +118,15 @@ spec:
                       only field and does not appear in the API response. Monitor binding_status for the activation status. Once a certificate is activated, you may use the certificate to intercept traffic
                       Whether to activate the certificate on Cloudflare's edge. When true, the certificate will be activated. When false, the certificate will be deactivated at the edge. Monitor `binding_status` for the activation status. Once a certificate is activated, you may use the certificate to intercept traffic
                     type: boolean
+                  region:
+                    description: |-
+                      use the /activate and /deactivate endpoints to manage certificate lifecycle.
+                      Pin the generated certificate authority's key material to one of the account's selected Data Localization Suite regions. **Important**: This field is only settable during certificate creation. Certificates become immutable after creation - use the `/activate` and `/deactivate` endpoints to manage certificate lifecycle.
+                    type: string
                   validityPeriodDays:
                     description: |-
-                      10,950 days / ~30 years). Defaults to 1,825 days (5 years). Important: This field is only settable during the certificate creation.  Certificates becomes immutable after creation - use the /activate and /deactivate endpoints to manage certificate lifecycle.
-                      Sets the certificate validity period in days (range: 1-10,950 days / ~30 years). Defaults to 1,825 days (5 years). **Important**: This field is only settable during the certificate creation.  Certificates becomes immutable after creation - use the `/activate` and `/deactivate` endpoints to manage certificate lifecycle.
+                      10,950 days / ~30 years). Defaults to 1,825 days (5 years). Important: This field is only settable during the certificate creation. Certificates becomes immutable after creation - use the /activate and /deactivate endpoints to manage certificate lifecycle.
+                      Sets the certificate validity period in days (range: 1-10,950 days / ~30 years). Defaults to 1,825 days (5 years). **Important**: This field is only settable during the certificate creation. Certificates becomes immutable after creation - use the `/activate` and `/deactivate` endpoints to manage certificate lifecycle.
                     type: number
                 type: object
               managementPolicies:
@@ -269,8 +279,8 @@ spec:
                     type: string
                   region:
                     description: |-
-                      only region the certificate authority's key material is pinned to. Omitted for certificates that were created without a region.
-                      Indicate the read-only region the certificate authority's key material is pinned to. Omitted for certificates that were created without a region.
+                      use the /activate and /deactivate endpoints to manage certificate lifecycle.
+                      Pin the generated certificate authority's key material to one of the account's selected Data Localization Suite regions. **Important**: This field is only settable during certificate creation. Certificates become immutable after creation - use the `/activate` and `/deactivate` endpoints to manage certificate lifecycle.
                     type: string
                   type:
                     description: |-
@@ -287,8 +297,8 @@ spec:
                     type: string
                   validityPeriodDays:
                     description: |-
-                      10,950 days / ~30 years). Defaults to 1,825 days (5 years). Important: This field is only settable during the certificate creation.  Certificates becomes immutable after creation - use the /activate and /deactivate endpoints to manage certificate lifecycle.
-                      Sets the certificate validity period in days (range: 1-10,950 days / ~30 years). Defaults to 1,825 days (5 years). **Important**: This field is only settable during the certificate creation.  Certificates becomes immutable after creation - use the `/activate` and `/deactivate` endpoints to manage certificate lifecycle.
+                      10,950 days / ~30 years). Defaults to 1,825 days (5 years). Important: This field is only settable during the certificate creation. Certificates becomes immutable after creation - use the /activate and /deactivate endpoints to manage certificate lifecycle.
+                      Sets the certificate validity period in days (range: 1-10,950 days / ~30 years). Defaults to 1,825 days (5 years). **Important**: This field is only settable during the certificate creation. Certificates becomes immutable after creation - use the `/activate` and `/deactivate` endpoints to manage certificate lifecycle.
                     type: number
                 type: object
               conditions:

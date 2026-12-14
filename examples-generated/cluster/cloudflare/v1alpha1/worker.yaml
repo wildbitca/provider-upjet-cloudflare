@@ -25,7 +25,7 @@ spec:
         headSamplingRate: 1
         invocationLogs: true
         persist: true
-      redact_query_string: true
+      redactQueryString: true
       traces:
         destinations:
         - string

@@ -166,6 +166,26 @@ spec:
                     description: (Attributes) Observability settings for the Worker.
                       (see below for nested schema)
                     properties:
+                      agents:
+                        description: (Attributes) Agents observability settings for
+                          the Worker. (see below for nested schema)
+                        properties:
+                          enabled:
+                            description: |-
+                              (Boolean) Whether observability is enabled for the Worker.
+                              Whether Agents observability is enabled for the Worker.
+                            type: boolean
+                          headSamplingRate:
+                            description: |-
+                              (Number) The sampling rate for observability. From 0 to 1 (1 = 100%, 0.1 = 10%).
+                              The sampling rate for Agents observability. From 0 to 1 (1 = 100%, 0.1 = 10%).
+                            type: number
+                          persist:
+                            description: |-
+                              (Boolean) Whether Agents observability data is persisted for the Worker.
+                              Whether Agents observability data is persisted for the Worker.
+                            type: boolean
+                        type: object
                       enabled:
                         description: |-
                           (Boolean) Whether observability is enabled for the Worker.
@@ -214,10 +234,15 @@ spec:
                             type: boolean
                           persist:
                             description: |-
-                              (Boolean) Whether log persistence is enabled for the Worker.
+                              (Boolean) Whether Agents observability data is persisted for the Worker.
                               Whether log persistence is enabled for the Worker.
                             type: boolean
                         type: object
+                      redactQueryString:
+                        description: |-
+                          (Boolean) Whether query strings are removed from request URLs in logs and traces.
+                          Whether query strings are removed from request URLs in logs and traces.
+                        type: boolean
                       traces:
                         description: (Attributes) Trace settings for the Worker. (see
                           below for nested schema)
@@ -241,7 +266,7 @@ spec:
                             type: number
                           persist:
                             description: |-
-                              (Boolean) Whether log persistence is enabled for the Worker.
+                              (Boolean) Whether Agents observability data is persisted for the Worker.
                               Whether trace persistence is enabled for the Worker.
                             type: boolean
                           propagationPolicy:
@@ -315,6 +340,26 @@ spec:
                         description: (Attributes) Observability settings for the Worker.
                           (see below for nested schema)
                         properties:
+                          agents:
+                            description: (Attributes) Agents observability settings
+                              for the Worker. (see below for nested schema)
+                            properties:
+                              enabled:
+                                description: |-
+                                  (Boolean) Whether observability is enabled for the Worker.
+                                  Whether Agents observability is enabled for the Worker.
+                                type: boolean
+                              headSamplingRate:
+                                description: |-
+                                  (Number) The sampling rate for observability. From 0 to 1 (1 = 100%, 0.1 = 10%).
+                                  The sampling rate for Agents observability. From 0 to 1 (1 = 100%, 0.1 = 10%).
+                                type: number
+                              persist:
+                                description: |-
+                                  (Boolean) Whether Agents observability data is persisted for the Worker.
+                                  Whether Agents observability data is persisted for the Worker.
+                                type: boolean
+                            type: object
                           enabled:
                             description: |-
                               (Boolean) Whether observability is enabled for the Worker.
@@ -363,7 +408,7 @@ spec:
                                 type: boolean
                               persist:
                                 description: |-
-                                  (Boolean) Whether log persistence is enabled for the Worker.
+                                  (Boolean) Whether Agents observability data is persisted for the Worker.
                                   Whether log persistence is enabled for the Worker.
                                 type: boolean
                             type: object
@@ -395,7 +440,7 @@ spec:
                                 type: number
                               persist:
                                 description: |-
-                                  (Boolean) Whether log persistence is enabled for the Worker.
+                                  (Boolean) Whether Agents observability data is persisted for the Worker.
                                   Whether trace persistence is enabled for the Worker.
                                 type: boolean
                               propagationPolicy:
@@ -624,6 +669,26 @@ spec:
                     description: (Attributes) Observability settings for the Worker.
                       (see below for nested schema)
                     properties:
+                      agents:
+                        description: (Attributes) Agents observability settings for
+                          the Worker. (see below for nested schema)
+                        properties:
+                          enabled:
+                            description: |-
+                              (Boolean) Whether observability is enabled for the Worker.
+                              Whether Agents observability is enabled for the Worker.
+                            type: boolean
+                          headSamplingRate:
+                            description: |-
+                              (Number) The sampling rate for observability. From 0 to 1 (1 = 100%, 0.1 = 10%).
+                              The sampling rate for Agents observability. From 0 to 1 (1 = 100%, 0.1 = 10%).
+                            type: number
+                          persist:
+                            description: |-
+                              (Boolean) Whether Agents observability data is persisted for the Worker.
+                              Whether Agents observability data is persisted for the Worker.
+                            type: boolean
+                        type: object
                       enabled:
                         description: |-
                           (Boolean) Whether observability is enabled for the Worker.
@@ -672,10 +737,15 @@ spec:
                             type: boolean
                           persist:
                             description: |-
-                              (Boolean) Whether log persistence is enabled for the Worker.
+                              (Boolean) Whether Agents observability data is persisted for the Worker.
                               Whether log persistence is enabled for the Worker.
                             type: boolean
                         type: object
+                      redactQueryString:
+                        description: |-
+                          (Boolean) Whether query strings are removed from request URLs in logs and traces.
+                          Whether query strings are removed from request URLs in logs and traces.
+                        type: boolean
                       traces:
                         description: (Attributes) Trace settings for the Worker. (see
                           below for nested schema)
@@ -699,7 +769,7 @@ spec:
                             type: number
                           persist:
                             description: |-
-                              (Boolean) Whether log persistence is enabled for the Worker.
+                              (Boolean) Whether Agents observability data is persisted for the Worker.
                               Whether trace persistence is enabled for the Worker.
                             type: boolean
                           propagationPolicy:
@@ -773,6 +843,26 @@ spec:
                         description: (Attributes) Observability settings for the Worker.
                           (see below for nested schema)
                         properties:
+                          agents:
+                            description: (Attributes) Agents observability settings
+                              for the Worker. (see below for nested schema)
+                            properties:
+                              enabled:
+                                description: |-
+                                  (Boolean) Whether observability is enabled for the Worker.
+                                  Whether Agents observability is enabled for the Worker.
+                                type: boolean
+                              headSamplingRate:
+                                description: |-
+                                  (Number) The sampling rate for observability. From 0 to 1 (1 = 100%, 0.1 = 10%).
+                                  The sampling rate for Agents observability. From 0 to 1 (1 = 100%, 0.1 = 10%).
+                                type: number
+                              persist:
+                                description: |-
+                                  (Boolean) Whether Agents observability data is persisted for the Worker.
+                                  Whether Agents observability data is persisted for the Worker.
+                                type: boolean
+                            type: object
                           enabled:
                             description: |-
                               (Boolean) Whether observability is enabled for the Worker.
@@ -821,7 +911,7 @@ spec:
                                 type: boolean
                               persist:
                                 description: |-
-                                  (Boolean) Whether log persistence is enabled for the Worker.
+                                  (Boolean) Whether Agents observability data is persisted for the Worker.
                                   Whether log persistence is enabled for the Worker.
                                 type: boolean
                             type: object
@@ -853,7 +943,7 @@ spec:
                                 type: number
                               persist:
                                 description: |-
-                                  (Boolean) Whether log persistence is enabled for the Worker.
+                                  (Boolean) Whether Agents observability data is persisted for the Worker.
                                   Whether trace persistence is enabled for the Worker.
                                 type: boolean
                               propagationPolicy:
@@ -1070,6 +1160,26 @@ spec:
                     description: (Attributes) Observability settings for the Worker.
                       (see below for nested schema)
                     properties:
+                      agents:
+                        description: (Attributes) Agents observability settings for
+                          the Worker. (see below for nested schema)
+                        properties:
+                          enabled:
+                            description: |-
+                              (Boolean) Whether observability is enabled for the Worker.
+                              Whether Agents observability is enabled for the Worker.
+                            type: boolean
+                          headSamplingRate:
+                            description: |-
+                              (Number) The sampling rate for observability. From 0 to 1 (1 = 100%, 0.1 = 10%).
+                              The sampling rate for Agents observability. From 0 to 1 (1 = 100%, 0.1 = 10%).
+                            type: number
+                          persist:
+                            description: |-
+                              (Boolean) Whether Agents observability data is persisted for the Worker.
+                              Whether Agents observability data is persisted for the Worker.
+                            type: boolean
+                        type: object
                       enabled:
                         description: |-
                           (Boolean) Whether observability is enabled for the Worker.
@@ -1118,10 +1228,15 @@ spec:
                             type: boolean
                           persist:
                             description: |-
-                              (Boolean) Whether log persistence is enabled for the Worker.
+                              (Boolean) Whether Agents observability data is persisted for the Worker.
                               Whether log persistence is enabled for the Worker.
                             type: boolean
                         type: object
+                      redactQueryString:
+                        description: |-
+                          (Boolean) Whether query strings are removed from request URLs in logs and traces.
+                          Whether query strings are removed from request URLs in logs and traces.
+                        type: boolean
                       traces:
                         description: (Attributes) Trace settings for the Worker. (see
                           below for nested schema)
@@ -1145,7 +1260,7 @@ spec:
                             type: number
                           persist:
                             description: |-
-                              (Boolean) Whether log persistence is enabled for the Worker.
+                              (Boolean) Whether Agents observability data is persisted for the Worker.
                               Whether trace persistence is enabled for the Worker.
                             type: boolean
                           propagationPolicy:
@@ -1219,6 +1334,26 @@ spec:
                         description: (Attributes) Observability settings for the Worker.
                           (see below for nested schema)
                         properties:
+                          agents:
+                            description: (Attributes) Agents observability settings
+                              for the Worker. (see below for nested schema)
+                            properties:
+                              enabled:
+                                description: |-
+                                  (Boolean) Whether observability is enabled for the Worker.
+                                  Whether Agents observability is enabled for the Worker.
+                                type: boolean
+                              headSamplingRate:
+                                description: |-
+                                  (Number) The sampling rate for observability. From 0 to 1 (1 = 100%, 0.1 = 10%).
+                                  The sampling rate for Agents observability. From 0 to 1 (1 = 100%, 0.1 = 10%).
+                                type: number
+                              persist:
+                                description: |-
+                                  (Boolean) Whether Agents observability data is persisted for the Worker.
+                                  Whether Agents observability data is persisted for the Worker.
+                                type: boolean
+                            type: object
                           enabled:
                             description: |-
                               (Boolean) Whether observability is enabled for the Worker.
@@ -1267,7 +1402,7 @@ spec:
                                 type: boolean
                               persist:
                                 description: |-
-                                  (Boolean) Whether log persistence is enabled for the Worker.
+                                  (Boolean) Whether Agents observability data is persisted for the Worker.
                                   Whether log persistence is enabled for the Worker.
                                 type: boolean
                             type: object
@@ -1299,7 +1434,7 @@ spec:
                                 type: number
                               persist:
                                 description: |-
-                                  (Boolean) Whether log persistence is enabled for the Worker.
+                                  (Boolean) Whether Agents observability data is persisted for the Worker.
                                   Whether trace persistence is enabled for the Worker.
                                 type: boolean
                               propagationPolicy:

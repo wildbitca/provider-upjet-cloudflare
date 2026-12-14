@@ -35,9 +35,11 @@ spec:
     schema:
       openAPIV3Schema:
         description: 'TrustOrganization is the Schema for the TrustOrganizations API.
-          Accepted Permissions Access: Organizations, Identity Providers, and Groups
+          Accepted Permissions Access: Organizations ReadAccess: Organizations RevokeAccess:
+          Organizations WriteAccess: Organizations, Identity Providers, and Groups
           ReadAccess: Organizations, Identity Providers, and Groups RevokeAccess:
-          Organizations, Identity Providers, and Groups Write'
+          Organizations, Identity Providers, and Groups WriteZero Trust ReadZero Trust
+          Write'
         properties:
           apiVersion:
             description: |-

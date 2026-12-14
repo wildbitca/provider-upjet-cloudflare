@@ -36,7 +36,7 @@ type ConsumersObservation struct {
 	// For `type: worker`: Name of a Worker
 	ScriptName *string `json:"scriptName,omitempty" tf:"script_name,omitempty"`
 
-	// (Attributes) (see below for nested schema)
+	// (Attributes) Optional delivery and message retention settings for the new queue. (see below for nested schema)
 	Settings *SettingsObservation `json:"settings,omitempty" tf:"settings,omitempty"`
 
 	// (String) Available values: "worker", "http_pull".
@@ -79,7 +79,7 @@ type QueueInitParameters struct {
 	// (String)
 	QueueName *string `json:"queueName,omitempty" tf:"queue_name,omitempty"`
 
-	// (Attributes) (see below for nested schema)
+	// (Attributes) Optional delivery and message retention settings for the new queue. (see below for nested schema)
 	Settings *QueueSettingsInitParameters `json:"settings,omitempty" tf:"settings,omitempty"`
 }
 
@@ -120,7 +120,7 @@ type QueueObservation struct {
 	// (String)
 	QueueName *string `json:"queueName,omitempty" tf:"queue_name,omitempty"`
 
-	// (Attributes) (see below for nested schema)
+	// (Attributes) Optional delivery and message retention settings for the new queue. (see below for nested schema)
 	Settings *QueueSettingsObservation `json:"settings,omitempty" tf:"settings,omitempty"`
 }
 
@@ -140,7 +140,7 @@ type QueueParameters struct {
 	// +kubebuilder:validation:Optional
 	QueueName *string `json:"queueName,omitempty" tf:"queue_name,omitempty"`
 
-	// (Attributes) (see below for nested schema)
+	// (Attributes) Optional delivery and message retention settings for the new queue. (see below for nested schema)
 	// +kubebuilder:validation:Optional
 	Settings *QueueSettingsParameters `json:"settings,omitempty" tf:"settings,omitempty"`
 }
@@ -253,7 +253,7 @@ type QueueStatus struct {
 // +kubebuilder:subresource:status
 // +kubebuilder:storageversion
 
-// Queue is the Schema for the Queues API. Accepted Permissions Queues ReadQueues WriteWorkers Scripts ReadWorkers Scripts Write
+// Queue is the Schema for the Queues API. Accepted Permissions Queues Metadata ReadQueues ReadQueues WriteWorkers AdminWorkers Content Read-OnlyWorkers EditorWorkers Metadata Read-OnlyWorkers Scripts ReadWorkers Scripts Write
 // +kubebuilder:printcolumn:name="SYNCED",type="string",JSONPath=".status.conditions[?(@.type=='Synced')].status"
 // +kubebuilder:printcolumn:name="READY",type="string",JSONPath=".status.conditions[?(@.type=='Ready')].status"
 // +kubebuilder:printcolumn:name="EXTERNAL-NAME",type="string",JSONPath=".metadata.annotations.crossplane\\.io/external-name"

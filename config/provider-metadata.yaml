@@ -40,7 +40,7 @@ resources:
             - $ terraform import cloudflare_access_rule.example '<{accounts|zones}/{account_id|zone_id}>/<rule_id>'
     cloudflare_account:
         subCategory: ""
-        description: 'Accepted Permissions Account Firewall Access Rules ReadAccount Firewall Access Rules WriteAccount Settings ReadAccount Settings WriteBilling ReadBilling WriteDDoS Botnet Feed ReadDDoS Botnet Feed WriteDDoS Protection ReadDDoS Protection WriteDNS Firewall ReadDNS Firewall WriteDNS View ReadDNS View WriteLoad Balancers Account ReadLoad Balancers Account WriteLoad Balancing: Monitors and Pools ReadLoad Balancing: Monitors and Pools WriteSCIM ProvisioningTrust and Safety ReadTrust and Safety WriteWorkers KV Storage ReadWorkers KV Storage WriteWorkers R2 Storage ReadWorkers R2 Storage WriteWorkers Scripts ReadWorkers Scripts WriteWorkers Tail ReadZero Trust: PII Read'
+        description: 'Accepted Permissions AI Search Index EngineAccount Abuse Protection PII ReadAccount Firewall Access Rules ReadAccount Firewall Access Rules WriteAccount Security Center Insights ReadAccount Security Center Insights WriteAccount Security Insights Partner Integrations ReadAccount Security Insights Partner Integrations WriteAccount Settings ReadAccount Settings WriteAuto Rag Write Run EngineBilling ReadBilling WriteDDoS Botnet Feed ReadDDoS Botnet Feed WriteDDoS Protection ReadDDoS Protection WriteDNS Firewall ReadDNS Firewall WriteDNS View ReadDNS View WriteLoad Balancers Account ReadLoad Balancers Account WriteLoad Balancing: Monitors and Pools ReadLoad Balancing: Monitors and Pools WriteObservability ReadObservability WriteSCIM ProvisioningTrust and Safety ReadTrust and Safety WriteWorkers AdminWorkers Content Read-OnlyWorkers EditorWorkers KV Storage ReadWorkers KV Storage WriteWorkers Metadata Read-OnlyWorkers R2 Storage Metadata ReadWorkers R2 Storage ReadWorkers R2 Storage WriteWorkers Scripts ReadWorkers Scripts WriteWorkers Tail ReadZero Trust: PII Read'
         name: cloudflare_account
         title: cloudflare_account Resource - Cloudflare
         examples:
@@ -215,7 +215,7 @@ resources:
                   "rate_plan": {
                     "currency": "USD",
                     "externally_managed": false,
-                    "id": "free",
+                    "id": "business",
                     "is_contract": false,
                     "public_name": "Business Plan",
                     "scope": "zone",
@@ -372,7 +372,7 @@ resources:
             - $ terraform import cloudflare_address_map.example '<account_id>/<address_map_id>'
     cloudflare_ai_gateway:
         subCategory: ""
-        description: Accepted Permissions AI Gateway ReadAI Gateway Write
+        description: Accepted Permissions AI Gateway Metadata ReadAI Gateway ReadAI Gateway WriteAI Search Index EngineAuto Rag Write Run Engine
         name: cloudflare_ai_gateway
         title: cloudflare_ai_gateway Resource - Cloudflare
         examples:
@@ -434,6 +434,7 @@ resources:
                   "log_management_strategy": "STOP_INSERTING",
                   "logpush": true,
                   "logpush_public_key": "xxxxxxxxxxxxxxxx",
+                  "multiprovider_enabled": true,
                   "otel": [
                     {
                       "authorization": "authorization",
@@ -516,6 +517,7 @@ resources:
             guardrails: (Attributes) (see below for nested schema)
             headers: (Map of String)
             id: (String) Unique identifier of the AI Gateway within the account.
+            internal_id: (String) Identifier of the AI Gateway that never changes and is never reused, even after the gateway is deleted. Accepted in place of the gateway ID in any gateway path.
             is_default: (Boolean)
             limit: (Number)
             limit_type: '(String) Available values: "cost".'
@@ -528,6 +530,7 @@ resources:
             mode: '(String) Available values: "filter".'
             model: (Attributes) (see below for nested schema)
             modified_at: (String)
+            multiprovider_enabled: (Boolean) Lets requests to a model use every provider that serves it. When off, a model uses only the providers it launched with, so a provider added later receives none of its traffic. A request that names providers (the cf-aig-allowed-providers header or routing.allowedProviders) can still use any of them. Model aliases (custom/) are not restricted.
             otel: (Attributes List) (see below for nested schema)
             p1: '(String) Available values: "FLAG", "BLOCK".'
             payload: (String)
@@ -574,7 +577,7 @@ resources:
             - $ terraform import cloudflare_ai_gateway.example '<account_id>/<id>'
     cloudflare_ai_gateway_dynamic_routing:
         subCategory: ""
-        description: Accepted Permissions AI Gateway ReadAI Gateway Write
+        description: Accepted Permissions AI Gateway Metadata ReadAI Gateway ReadAI Gateway WriteAI Search Index EngineAuto Rag Write Run Engine
         name: cloudflare_ai_gateway_dynamic_routing
         title: cloudflare_ai_gateway_dynamic_routing Resource - Cloudflare
         examples:
@@ -635,6 +638,7 @@ resources:
             - $ terraform import cloudflare_ai_gateway_dynamic_routing.example '<account_id>/<gateway_id>/<id>'
     cloudflare_ai_search_instance Resource - Cloudflare:
         subCategory: ""
+        description: Accepted Permissions AI Search Metadata ReadAI Search ReadAI Search WriteAuto Rag ReadAuto Rag Write
         name: cloudflare_ai_search_instance Resource - Cloudflare
         title: cloudflare_ai_search_instance Resource - Cloudflare
         argumentDocs:
@@ -643,6 +647,9 @@ resources:
             aisearch_model: (String) A Workers AI model ID or an AI Gateway model ID compatible with the OpenAI Chat Completions API. An empty string uses the configured or default model.
             authorized_hosts: (List of String)
             boost_by: (Attributes List) Metadata fields to boost search results by. Each entry specifies a metadata field and an optional direction. Direction defaults to 'asc' for numeric/datetime fields and 'exists' for text/boolean fields. Fields must match 'timestamp' or a defined custom_metadata field. (see below for nested schema)
+            browser_rendering_wait_until: |-
+                (String) Page load event Browser Rendering waits for before capturing content. Defaults to networkidle2 when omitted. Use load or domcontentloaded for pages that keep network connections open and never reach network idle. Ignored when use_browser_rendering is false.
+                Available values: "load", "domcontentloaded", "networkidle0", "networkidle2".
             cache: (Boolean)
             cache_threshold: '(String) Available values: "super_strict_match", "close_enough", "flexible_friend", "anything_goes".'
             cache_ttl: |-
@@ -659,6 +666,7 @@ resources:
             created_from_emdash_plugin: (Attributes) (see below for nested schema)
             custom_domains: (List of String) Custom domain hostnames that alias this public endpoint. GET and create responses return the current set; on update (PUT) this field is only echoed back when supplied in the request body, otherwise it is null (omit it to leave domains unchanged).
             custom_metadata: (Attributes List) (see below for nested schema)
+            d1: (Attributes) D1 source configuration. Required when creating a d1 instance and ignored for other types. For d1, include_items and exclude_items match each row's item key, <id>.md; a submitted source_params replaces both lists (an omitted list is cleared), so omit source_params to keep them. (see below for nested schema)
             data_type: '(String) Available values: "text", "number", "boolean", "datetime".'
             default_domain_enabled: (Boolean) When false, the instance is reachable only via a registered custom domain and the default <public_endpoint_id>.search.ai.cloudflare.com host returns 404. Requires at least one custom domain. Defaults to true. public_endpoint_params is replaced wholesale on update, so resend default_domain_enabled on every update to keep the default host off — omitting it resets to true.
             depth: (Number) Maximum link-follow depth from the seed URL.
@@ -675,6 +683,7 @@ resources:
             exclude_items: '(List of String) List of path patterns to exclude. Uses micromatch glob syntax: * matches within a path segment, ** matches across path segments (e.g., /admin/** matches /admin/users and /admin/settings/advanced). Most accounts have a limit of 10 rules; contact support to raise it.'
             field: (String) Metadata field name to boost by. Use 'timestamp' for document freshness, or any custom_metadata field. Numeric and datetime fields support all four directions (asc, desc, exists, not_exists); text/boolean fields only support exists/not_exists.
             field_name: (String)
+            file_summary: '(Boolean) Generates a per-file summary, topics, and keywords during indexing for text files and media transcripts of at least three chunks. The summary and keywords are stored as the item''s context metadata (a context you set is kept), and the topics are added to chunk context headers where they fit. Best effort: a file whose summary fails is indexed without one. The model calls are billed to your account through the instance''s AI Gateway. Changing this triggers a full re-index. Defaults to false.'
             fusion_method: '(String) Available values: "max", "rrf".'
             hybrid_search_enabled: (Boolean, Deprecated) Deprecated — use index_method instead. Defaults to true for new instances; set false to create a vector-only instance.
             id: (String) AI Search instance ID. Lowercase alphanumeric, hyphens, and underscores.
@@ -690,7 +699,7 @@ resources:
                 (String) Controls which documents become candidates for BM25 scoring. 'and' restricts candidates to documents containing all query terms; 'or' includes any document containing at least one term and ranks results according to BM25 relevance. When omitted on an update, the existing stored value stays unchanged; when never set, search falls back to 'and'.
                 Available values: "and", "or".
             keyword_tokenizer: |-
-                (String) Tokenizer used for keyword search indexing. porter provides word-level tokenization with Porter stemming (good for natural language queries). trigram enables character-level substring matching (good for partial matches, code, identifiers). Changing this triggers a full re-index. Defaults to porter.
+                (String) Tokenizer used for keyword search indexing. porter provides word-level tokenization with Porter stemming (good for natural language queries). trigram enables character-level substring matching (good for partial matches, code, identifiers). Changing this rebuilds the keyword index and triggers a full re-index. Defaults to porter on create; on update, omitting it keeps the current tokenizer.
                 Available values: "porter", "trigram".
             last_activity: (String)
             limit: (Number) Maximum number of pages to crawl (1-100000).
@@ -711,6 +720,7 @@ resources:
             prefix: (String)
             public_endpoint_id: (String)
             public_endpoint_params: (Attributes) (see below for nested schema)
+            query: (String) Read-only SELECT query run against the D1 database. It must return an id column that uniquely identifies each row. Columns named title and content set the document title and body, and up to 5 meta_* columns become filterable custom metadata; any other column is indexed as a labelled field. Every sync reads the full result, up to 100,000 rows, with the instance's token, and those reads count against your D1 usage. Leading and trailing whitespace is trimmed before the query is stored.
             r2_jurisdiction: (String)
             rate_limit: (Attributes) (see below for nested schema)
             requests: (Number)
@@ -722,23 +732,26 @@ resources:
             score_threshold: (Number) Minimum similarity score a chunk must reach to be returned. Defaults to 0.4.
             search_endpoint: (Attributes) (see below for nested schema)
             selector: '(String) CSS selector to extract content from pages matching the path pattern. Disallowed characters: ;, `, $, {, }, . Must target a single element; if multiple elements match, the crawler ignores the selector and uses the full page.'
-            source: (String)
+            source: (String) The R2 bucket name for r2, the website URL for web-crawler, or the D1 database ID (UUID) for d1. A d1 instance also requires token_id, and the token needs D1 Read permission. The d1 database cannot be changed after creation.
             source_params: (Attributes) (see below for nested schema)
             specific_sitemaps: (List of String) List of specific sitemap URLs to use for crawling. Only valid when parse_type is 'sitemap'.
             status: (String)
-            summarization: (Boolean)
-            summarization_model: (String)
+            summarization: (Boolean, Deprecated) Deprecated and ignored during indexing and search; changing it still re-indexes existing files on the next sync. Use indexing_options.file_summary instead.
+            summarization_model: (String, Deprecated) Deprecated and ignored during indexing and search; changing it still re-indexes existing files on the next sync. Use indexing_options.file_summary instead.
             sync_interval: |-
                 (Number) Interval between automatic syncs, in seconds. Allowed values: 900 (15min), 1800 (30min), 3600 (1h), 7200 (2h), 14400 (4h), 21600 (6h), 43200 (12h), 86400 (24h). Defaults to 86400 (24h).
                 Available values: 900, 1800, 3600, 7200, 14400, 21600, 43200, 86400.
             system_prompt_aisearch: (String)
-            system_prompt_index_summarization: (String)
+            system_prompt_index_summarization: (String, Deprecated) Deprecated and has no effect. Use indexing_options.file_summary instead.
             system_prompt_rewrite_query: (String)
             technique: '(String) Available values: "fixed", "sliding".'
+            template: |-
+                (String) How each row is rendered into the indexed document: labelled renders the title, the labelled fields, then the content; content_only renders the title and content (labelled fields only when there is no content); key_value renders every column as name: value; json renders every column as a JSON object.
+                Available values: "labelled", "content_only", "key_value", "json".
             token_id: (String)
             type: |-
-                (String) Source type. When omitted or null with a non-blank source, HTTP(S) URLs infer web-crawler and existing R2 bucket names infer r2. A missing or blank source without a type uses managed upload-only storage.
-                Available values: "r2", "web-crawler".
+                (String) Source type. When omitted or null with a non-blank source, HTTP(S) URLs infer web-crawler and existing R2 bucket names infer r2. A missing or blank source without a type uses managed upload-only storage. d1 is never inferred; it indexes the rows returned by source_params.d1.query.
+                Available values: "r2", "web-crawler", "d1".
             use_browser_rendering: (Boolean)
             use_ocr: (Boolean) Enables OCR ingestion for PDFs and images. Changing this triggers a full re-index. Defaults to false.
             vector: (Boolean) Enable vector (embedding) storage backend.
@@ -749,6 +762,7 @@ resources:
             - $ terraform import cloudflare_ai_search_instance.example '<account_id>/<id>'
     cloudflare_ai_search_namespace Resource - Cloudflare:
         subCategory: ""
+        description: Accepted Permissions AI Search Metadata ReadAI Search ReadAI Search WriteAuto Rag ReadAuto Rag Write
         name: cloudflare_ai_search_namespace Resource - Cloudflare
         title: cloudflare_ai_search_namespace Resource - Cloudflare
         argumentDocs:
@@ -775,6 +789,7 @@ resources:
         importStatements: []
     cloudflare_ai_search_token Resource - Cloudflare:
         subCategory: ""
+        description: Accepted Permissions AI Search Metadata ReadAI Search ReadAI Search WriteAuto Rag ReadAuto Rag Write
         name: cloudflare_ai_search_token Resource - Cloudflare
         title: cloudflare_ai_search_token Resource - Cloudflare
         argumentDocs:
@@ -1175,7 +1190,7 @@ resources:
             - $ terraform import cloudflare_api_token.example '<token_id>'
     cloudflare_argo_smart_routing:
         subCategory: ""
-        description: Accepted Permissions Zone Settings ReadZone Settings Write
+        description: Accepted Permissions Workers AdminWorkers Content Read-OnlyWorkers EditorWorkers Metadata Read-OnlyWorkers Routes ReadWorkers Routes WriteZone Settings ReadZone Settings Write
         name: cloudflare_argo_smart_routing
         title: cloudflare_argo_smart_routing Resource - Cloudflare
         examples:
@@ -1475,7 +1490,7 @@ resources:
             - $ terraform import cloudflare_byo_ip_prefix.example '<account_id>/<prefix_id>'
     cloudflare_calls_sfu_app:
         subCategory: ""
-        description: Accepted Permissions Calls ReadCalls Write
+        description: Accepted Permissions Calls ReadCalls WriteRealtimeRealtime AdminRealtime Read
         name: cloudflare_calls_sfu_app
         title: cloudflare_calls_sfu_app Resource - Cloudflare
         examples:
@@ -1496,7 +1511,7 @@ resources:
         importStatements: []
     cloudflare_calls_turn_app:
         subCategory: ""
-        description: Accepted Permissions Calls ReadCalls Write
+        description: Accepted Permissions Calls ReadCalls WriteRealtimeRealtime AdminRealtime Read
         name: cloudflare_calls_turn_app
         title: cloudflare_calls_turn_app Resource - Cloudflare
         examples:
@@ -1811,6 +1826,7 @@ resources:
             - $ terraform import cloudflare_cloudforce_one_request_priority.example '<account_id>/<priority_id>'
     cloudflare_connectivity_directory_service:
         subCategory: ""
+        description: Accepted Permissions Connectivity Directory AdminConnectivity Directory BindConnectivity Directory Read
         name: cloudflare_connectivity_directory_service
         title: cloudflare_connectivity_directory_service Resource - Cloudflare
         examples:
@@ -2121,6 +2137,7 @@ resources:
             - $ terraform import cloudflare_custom_origin_trust_store.example '<zone_id>/<custom_origin_trust_store_id>'
     cloudflare_custom_page_asset:
         subCategory: ""
+        description: Accepted Permissions Account Custom Asset ReadAccount Custom Asset WriteAccount Custom Error Rules ReadAccount Custom Error Rules WriteAccount Custom Pages ReadAccount Custom Pages Write
         name: cloudflare_custom_page_asset
         title: cloudflare_custom_page_asset Resource - Cloudflare
         examples:
@@ -2246,7 +2263,7 @@ resources:
             - $ terraform import cloudflare_custom_ssl.example '<zone_id>/<custom_certificate_id>'
     cloudflare_d1_database:
         subCategory: ""
-        description: Accepted Permissions D1 ReadD1 Write
+        description: Accepted Permissions AI Search Index EngineD1 Metadata ReadD1 ReadD1 Write
         name: cloudflare_d1_database
         title: cloudflare_d1_database Resource - Cloudflare
         examples:
@@ -2717,10 +2734,10 @@ resources:
             actions: (Attributes List) List actions patterns. (see below for nested schema)
             enabled: (Boolean) Routing rule status.
             field: |-
-                (String) Field for type matcher.
+                (String) Field for type matcher. Required for literal matchers, and must be to.
                 Available values: "to".
             id: (String) Routing rule identifier.
-            matchers: (Attributes List) Matching patterns to forward to your actions. (see below for nested schema)
+            matchers: (Attributes List) Matching patterns to forward to your actions. Creating or updating a rule requires exactly one matcher. (see below for nested schema)
             name: (String) Routing rule name.
             owner_worker_tag: |-
                 (String) Public tag (script_tag) of the Worker that owns this rule. Required when
@@ -2975,6 +2992,7 @@ resources:
             - $ terraform import cloudflare_email_security_trusted_domains.example '<account_id>/<trusted_domain_id>'
     cloudflare_email_sending_subdomain:
         subCategory: ""
+        description: Accepted Permissions Email Sending ReadEmail Sending Write
         name: cloudflare_email_sending_subdomain
         title: cloudflare_email_sending_subdomain Resource - Cloudflare
         examples:
@@ -3200,7 +3218,7 @@ resources:
             updated_at: (String)
             updated_by: (String)
             value: (String) Value to compare against the context attribute. Must be an array for in and not_in; numeric and ISO-8601 datetime strings are accepted by the ordering operators.
-            variations: (Map of String) Map of variation name to value. All values must be the same type (boolean, string, number, or JSON object/array). Each serialized value must be 10KB or smaller.
+            variations: (Dynamic) Map of variation name to value. All values share the same type (boolean, string, number, or JSON object/array), and each serialized value stays within 10KB.
         importStatements:
             - $ terraform import cloudflare_flagship_flag.example '<account_id>/<app_id>/<flag_key>'
     cloudflare_google_tag_gateway:
@@ -3222,7 +3240,7 @@ resources:
         argumentDocs:
             enabled: (Boolean) Enables or disables Google Tag Gateway for this zone.
             endpoint: (String) Specifies the endpoint path for proxying Google Tag Manager requests. Use an absolute path starting with '/', with no nested paths and alphanumeric characters only (e.g. /metrics).
-            hide_original_ip: (Boolean) Hides the original client IP address from Google when enabled.
+            hide_original_ip: '(Boolean, Deprecated) Deprecated. This value is stored but has no effect on traffic. Optional in requests: if omitted, the previously stored value is kept. Responses always include it.'
             id: (String) Identifier.
             measurement_id: (String) Specify the Google Tag Manager container or measurement ID (e.g. GTM-XXXXXXX or G-XXXXXXXXXX).
             set_up_tag: (Boolean) Set up the associated Google Tag on the zone automatically when enabled.
@@ -3451,7 +3469,7 @@ resources:
             - $ terraform import cloudflare_image.example '<account_id>/<image_id>'
     cloudflare_image_variant:
         subCategory: ""
-        description: Accepted Permissions Images ReadImages Write
+        description: Accepted Permissions Images Metadata ReadImages ReadImages Write
         name: cloudflare_image_variant
         title: cloudflare_image_variant Resource - Cloudflare
         examples:
@@ -3485,7 +3503,7 @@ resources:
             - $ terraform import cloudflare_image_variant.example '<account_id>/<variant_id>'
     cloudflare_keyless_certificate:
         subCategory: ""
-        description: 'Accepted Permissions Access: Apps and Policies ReadAccess: Apps and Policies RevokeAccess: Apps and Policies WriteAccess: Mutual TLS Certificates WriteAccess: Organizations, Identity Providers, and Groups WriteAnalytics ReadApps WriteCache PurgeDNS ReadDNS WriteFirewall Services ReadFirewall Services WriteLoad Balancers ReadLoad Balancers WriteLogs ReadLogs WritePage Rules ReadPage Rules WriteSSL and Certificates ReadSSL and Certificates WriteStream ReadStream WriteTrust and Safety ReadTrust and Safety WriteWorkers Routes ReadWorkers Routes WriteWorkers Scripts ReadWorkers Scripts WriteZaraz AdminZaraz EditZaraz ReadZero Trust: PII ReadZone ReadZone Settings ReadZone Settings WriteZone Write'
+        description: 'Accepted Permissions Access: Apps ReadAccess: Apps RevokeAccess: Apps WriteAccess: Apps and Policies ReadAccess: Apps and Policies RevokeAccess: Apps and Policies WriteAccess: Mutual TLS Certificates WriteAccess: Organizations, Identity Providers, and Groups WriteAccess: Policies ReadAccess: Policies WriteAccount Abuse Protection PII ReadAnalytics ReadApps WriteCache PurgeDNS ReadDNS WriteFirewall Services ReadFirewall Services WriteLoad Balancers ReadLoad Balancers WriteLogs ReadLogs WriteObservability ReadObservability WritePage Rules ReadPage Rules WritePrecursor ReadPrecursor WriteRegistrar Domains AdminRegistrar Domains ReadRegistrar Sandbox Domains AdminRegistrar Sandbox Domains ReadSSL and Certificates ReadSSL and Certificates WriteStream ReadStream WriteTrust and Safety ReadTrust and Safety WriteWorkers AdminWorkers Content Read-OnlyWorkers EditorWorkers Metadata Read-OnlyWorkers Routes ReadWorkers Routes WriteWorkers Scripts ReadWorkers Scripts WriteZaraz AdminZaraz EditZaraz ReadZero Trust: PII ReadZone ReadZone Security Center Insights ReadZone Security Center Insights WriteZone Security Insights Partner Assets ReadZone Settings ReadZone Settings WriteZone Write'
         name: cloudflare_keyless_certificate
         title: cloudflare_keyless_certificate Resource - Cloudflare
         examples:
@@ -4009,6 +4027,7 @@ resources:
             - $ terraform import cloudflare_load_balancer_monitor.example '<account_id>/<monitor_id>'
     cloudflare_load_balancer_monitor_group:
         subCategory: ""
+        description: 'Accepted Permissions Load Balancing: Monitors and Pools ReadLoad Balancing: Monitors and Pools Write'
         name: cloudflare_load_balancer_monitor_group
         title: cloudflare_load_balancer_monitor_group Resource - Cloudflare
         examples:
@@ -4216,7 +4235,7 @@ resources:
             - $ terraform import cloudflare_log_explorer_dataset.example '<{accounts|zones}/{account_id|zone_id}>/<dataset_id>'
     cloudflare_logpull_retention:
         subCategory: ""
-        description: Accepted Permissions Logs ReadLogs Write
+        description: Accepted Permissions Logs ReadLogs WriteObservability ReadObservability Write
         name: cloudflare_logpull_retention
         title: cloudflare_logpull_retention Resource - Cloudflare
         examples:
@@ -4284,6 +4303,7 @@ resources:
                 (String) Name of the dataset. A list of supported datasets can be found on the Developer Docs.
                 Available values: "access_requests", "account_abuse_protection_events", "ai_gateway_events", "audit_logs", "audit_logs_v2", "biso_user_actions", "casb_findings", "device_posture_results", "dex_application_tests", "dex_device_state_events", "dlp_forensic_copies", "dns_firewall_logs", "dns_logs", "email_security_alerts", "email_security_post_delivery_events", "firewall_events", "gateway_dns", "gateway_http", "gateway_network", "http_requests", "ipsec_logs", "magic_bgp_logs", "magic_ids_detections", "mcp_portal_logs", "mnm_flow_logs", "nel_reports", "network_analytics_logs", "page_shield_events", "sinkhole_http_logs", "spectrum_events", "ssh_logs", "turnstile_events", "warp_config_changes", "warp_toggle_changes", "websocket_analytics", "workers_trace_events", "zaraz_events", "zero_trust_network_sessions".
             destination_conf: (String, Sensitive) Uniquely identifies a resource (such as an s3 bucket) where data. will be pushed. Additional configuration parameters supported by the destination may be included.
+            destination_name: (String) Sanitized destination descriptor with credentials removed.
             enabled: (Boolean) Flag that indicates if the job is enabled.
             error_message: '(String) If not null, the job is currently failing. Failures are usually. repetitive (example: no permissions to write to destination bucket). Only the last failure is recorded. On successful execution of a job the error_message and last_error are set to null.'
             field_delimiter: (String) String to join fields. This field be ignored when record_template is set.
@@ -4989,7 +5009,7 @@ resources:
             - $ terraform import cloudflare_magic_wan_static_route.example '<account_id>/<route_id>'
     cloudflare_managed_transforms:
         subCategory: ""
-        description: Accepted Permissions Account Rulesets ReadAccount Rulesets WriteAccount WAF ReadAccount WAF WriteBot Management ReadBot Management WriteCache Settings ReadCache Settings WriteConfig Settings ReadConfig Settings WriteCustom Errors ReadCustom Errors WriteDynamic URL Redirects ReadDynamic URL Redirects WriteHTTP DDoS Managed Ruleset ReadHTTP DDoS Managed Ruleset WriteL4 DDoS Managed Ruleset ReadL4 DDoS Managed Ruleset WriteLogs ReadLogs WriteMagic Firewall ReadMagic Firewall WriteManaged headers ReadManaged headers WriteMass URL Redirects ReadMass URL Redirects WriteOrigin ReadOrigin WriteResponse Compression ReadResponse Compression WriteSanitize ReadSanitize WriteSelect Configuration ReadSelect Configuration WriteTransform Rules ReadTransform Rules WriteZone Transform Rules ReadZone Transform Rules WriteZone WAF ReadZone WAF Write
+        description: Accepted Permissions Account Custom Error Rules ReadAccount Custom Error Rules WriteAccount Custom Pages ReadAccount Custom Pages WriteAccount Rulesets ReadAccount Rulesets WriteAccount WAF ReadAccount WAF WriteBot Management ReadBot Management WriteCache Settings ReadCache Settings WriteConfig Settings ReadConfig Settings WriteCustom Errors ReadCustom Errors WriteCustom Pages ReadCustom Pages WriteDynamic URL Redirects ReadDynamic URL Redirects WriteHTTP DDoS Managed Ruleset ReadHTTP DDoS Managed Ruleset WriteL4 DDoS Managed Ruleset ReadL4 DDoS Managed Ruleset WriteLogs ReadLogs WriteMagic Firewall ReadMagic Firewall WriteManaged headers ReadManaged headers WriteMass URL Redirects ReadMass URL Redirects WriteOrigin ReadOrigin WriteResponse Compression ReadResponse Compression WriteSanitize ReadSanitize WriteSelect Configuration ReadSelect Configuration WriteTransform Rules ReadTransform Rules WriteZone Transform Rules ReadZone Transform Rules WriteZone WAF ReadZone WAF Write
         name: cloudflare_managed_transforms
         title: cloudflare_managed_transforms Resource - Cloudflare
         examples:
@@ -5143,7 +5163,7 @@ resources:
             - $ terraform import cloudflare_nel_setting.example '<zone_id>'
     cloudflare_notification_policy:
         subCategory: ""
-        description: 'Accepted Permissions Account Settings ReadAccount Settings WriteNotifications ReadNotifications WriteZero Trust: PII Read'
+        description: 'Accepted Permissions Account Settings ReadAccount Settings WriteNotifications ReadNotifications WriteObservability ReadObservability WriteZero Trust: PII Read'
         name: cloudflare_notification_policy
         title: cloudflare_notification_policy Resource - Cloudflare
         examples:
@@ -5174,8 +5194,23 @@ resources:
                     "alert_trigger_preferences": [
                       "string"
                     ],
+                    "alert_trigger_preferences_long_window": [
+                      "4h"
+                    ],
+                    "alert_trigger_preferences_minimum_threshold": [
+                      "string"
+                    ],
+                    "alert_trigger_preferences_operator": [
+                      "\u003e"
+                    ],
+                    "alert_trigger_preferences_short_window": [
+                      "5m"
+                    ],
                     "alert_trigger_preferences_value": [
                       "string"
+                    ],
+                    "check_id": [
+                      "699d9864-2c56-4d2e-855e-9661899b7252"
                     ],
                     "enabled": [
                       "string"
@@ -5191,6 +5226,9 @@ resources:
                     ],
                     "event_type": [
                       "string"
+                    ],
+                    "execution_interval": [
+                      "5m"
                     ],
                     "group_by": [
                       "string"
@@ -5240,6 +5278,9 @@ resources:
                     "protocol": [
                       "string"
                     ],
+                    "query_id": [
+                      "string"
+                    ],
                     "query_tag": [
                       "string"
                     ],
@@ -5255,6 +5296,9 @@ resources:
                     "slo": [
                       "99.9"
                     ],
+                    "source": [
+                      "sql_api"
+                    ],
                     "status": [
                       "string"
                     ],
@@ -5269,6 +5313,9 @@ resources:
                     ],
                     "token_id": [
                       "x"
+                    ],
+                    "total_spend_dollars": [
+                      "100"
                     ],
                     "traffic_exclusions": [
                       "security_events"
@@ -5317,10 +5364,15 @@ resources:
             airport_code: (List of String) Used for configuring maintenance_event_notification
             alert_interval: (String) Optional specification of how often to re-alert from the same incident, not support on all alert types.
             alert_trigger_preferences: (List of String) Usage depends on specific alert type
+            alert_trigger_preferences_long_window: (List of String) Usage depends on specific alert type. Takes at most one value, a duration such as 4h. custom_analytics requires it when alert_trigger_preferences is slo, zscore_spike, zscore_drop or zscore_spike_and_drop. There it must be at most 24h, and for the z-score types at least six times alert_trigger_preferences_short_window.
+            alert_trigger_preferences_minimum_threshold: (List of String) Usage depends on specific alert type. Takes at most one value, a number as a string.
+            alert_trigger_preferences_operator: (List of String) Used for configuring custom_analytics, which requires it. Takes exactly one value, the operator that compares the result with alert_trigger_preferences_value. It must be < unless alert_trigger_preferences is threshold.
+            alert_trigger_preferences_short_window: (List of String) Usage depends on specific alert type. Takes at most one value, a duration such as 5m. custom_analytics requires it, and it must be at least 1m there. queues_lag_alert requires it, at least 5m.
             alert_trigger_preferences_value: (List of String) Usage depends on specific alert type
             alert_type: |-
-                (String) Refers to which event will trigger a Notification dispatch. You can use the endpoint to get available alert types which then will give you a list of possible values.
-                Available values: "abuse_report_alert", "access_custom_certificate_expiration_type", "advanced_ddos_attack_l4_alert", "advanced_ddos_attack_l7_alert", "advanced_http_alert_error", "bgp_hijack_notification", "billing_usage_alert", "block_notification_block_removed", "block_notification_new_block", "block_notification_review_rejected", "bot_traffic_basic_alert", "brand_protection_alert", "brand_protection_digest", "clickhouse_alert_fw_anomaly", "clickhouse_alert_fw_ent_anomaly", "cloudforce_one_request_notification", "cni_maintenance_notification", "custom_analytics", "custom_bot_detection_alert", "custom_ssl_certificate_event_type", "dedicated_ssl_certificate_event_type", "device_connectivity_anomaly_alert", "dos_attack_l4", "dos_attack_l7", "expiring_service_token_alert", "failing_logpush_job_disabled_alert", "fbm_auto_advertisement", "fbm_dosd_attack", "fbm_volumetric_attack", "health_check_status_notification", "hostname_aop_custom_certificate_expiration_type", "http_alert_edge_error", "http_alert_origin_error", "image_notification", "image_resizing_notification", "incident_alert", "load_balancing_health_alert", "load_balancing_pool_enablement_alert", "logo_match_alert", "magic_tunnel_health_check_event", "magic_wan_tunnel_health", "maintenance_event_notification", "mtls_certificate_store_certificate_expiration_type", "pages_event_alert", "radar_notification", "real_origin_monitoring", "scriptmonitor_alert_new_code_change_detections", "scriptmonitor_alert_new_hosts", "scriptmonitor_alert_new_malicious_hosts", "scriptmonitor_alert_new_malicious_scripts", "scriptmonitor_alert_new_malicious_url", "scriptmonitor_alert_new_max_length_resource_url", "scriptmonitor_alert_new_resources", "secondary_dns_all_primaries_failing", "secondary_dns_primaries_failing", "secondary_dns_warning", "secondary_dns_zone_successfully_updated", "secondary_dns_zone_validation_warning", "security_insights_alert", "sentinel_alert", "stream_live_notifications", "synthetic_test_latency_alert", "synthetic_test_low_availability_alert", "traffic_anomalies_alert", "tunnel_health_event", "tunnel_update_event", "universal_ssl_event_type", "web_analytics_metrics_update", "zone_aop_custom_certificate_expiration_type".
+                (String) Refers to which event will trigger a Notification dispatch. You can use the endpoint to get available alert types which then will give you a list of possible values. This enum lists every alert type, not the ones a given account can create, since some types depend on entitlements or account type. To get the alert types an account can create, call GET /accounts/{account_id}/alerting/v3/available_alerts.
+                Available values: "abuse_report_alert", "access_custom_certificate_expiration_type", "advanced_ddos_attack_l4_alert", "advanced_ddos_attack_l7_alert", "advanced_http_alert_error", "attack_lifecycle", "bgp_advertisement_change", "bgp_hijack_notification", "billing_budget_alert", "billing_usage_alert", "block_notification_block_removed", "block_notification_new_block", "block_notification_review_rejected", "bot_traffic_basic_alert", "brand_protection_alert", "brand_protection_digest", "casb_weekly_digest", "clickhouse_alert_fw_anomaly", "clickhouse_alert_fw_ent_anomaly", "closed_port_scan_alert", "cloudforce_one_request_notification", "cmd_managed_defense_notification", "cni_maintenance_notification", "containers_security_alert", "custom_analytics", "custom_bot_detection_alert", "custom_ssl_certificate_event_type", "dedicated_ssl_certificate_event_type", "device_connectivity_anomaly_alert", "dex_device_connectivity_alert", "dex_synthetic_test_availability_alert", "dex_synthetic_test_latency_alert", "dos_attack_l4", "dos_attack_l7", "executive_communications", "expiring_service_token_alert", "failing_logpush_job_disabled_alert", "fbm_auto_advertisement", "fbm_dosd_attack", "fbm_volumetric_attack", "health_check_status_notification", "hostname_aop_custom_certificate_expiration_type", "http_alert_edge_error", "http_alert_origin_error", "image_notification", "image_resizing_notification", "incident_alert", "leaked_service_token_alert", "load_balancing_health_alert", "load_balancing_pool_enablement_alert", "log_explorer_ingest_rate_limit", "log_explorer_scheduled_query_results_alert", "logo_match_alert", "magic_endpoint_healthcheck_alert", "magic_tunnel_health_check_event", "magic_wan_tunnel_health", "maintenance_event_notification", "mtls_certificate_store_certificate_expiration_type", "open_port_scan_alert", "pages_event_alert", "radar_notification", "real_origin_monitoring", "scriptmonitor_alert_new_code_change_detections", "scriptmonitor_alert_new_hosts", "scriptmonitor_alert_new_malicious_hosts", "scriptmonitor_alert_new_malicious_scripts", "scriptmonitor_alert_new_malicious_url", "scriptmonitor_alert_new_max_length_resource_url", "scriptmonitor_alert_new_resources", "secondary_dns_all_primaries_failing", "secondary_dns_primaries_failing", "secondary_dns_warning", "secondary_dns_zone_successfully_updated", "secondary_dns_zone_validation_warning", "security_insights_alert", "sentinel_alert", "stakeout_credential_leak_alert", "stakeout_saved_query_daily_digest_alert", "stakeout_saved_query_immediate_alert", "stream_live_notifications", "synthetic_test_latency_alert", "synthetic_test_low_availability_alert", "traffic_anomalies_alert", "tunnel_health_event", "tunnel_update_event", "universal_ssl_event_type", "web_analytics_metrics_update", "workers_for_platforms_security_alert", "workers_observability_alert", "workers_observability_real_time_issue", "zone_aop_custom_certificate_expiration_type".
+            check_id: (List of String) Used for configuring magic_endpoint_healthcheck_alert. Takes one or more health check IDs, each a UUID. That alert type requires check_id together with alert_trigger_preferences set to slo, a numeric alert_trigger_preferences_value, and selectors set to failures.
             created: (String)
             description: (String) Optional description for the Notification policy.
             email: (Attributes Set) (see below for nested schema)
@@ -5329,6 +5381,7 @@ resources:
             event: (List of String) Used for configuring pages_event_alert
             event_source: (List of String) Used for configuring load_balancing_health_alert
             event_type: (List of String) Usage depends on specific alert type
+            execution_interval: (List of String) Used for configuring custom_analytics when source is sql_api. Other sources reject it. Takes at most one value, how often the query runs, as a duration in whole seconds such as 5m. It can't be shorter than the minimum for the query, which is 1m, or 10m for Log Explorer datasets. If it's omitted, the API sets it to that minimum. Removing it from the configuration while nothing else changes keeps the stored value.
             filters: (Attributes) Optional filters that allow you to be alerted only on a subset of events for that alert type based on some criteria. This is only available for select alert types. See alert type documentation for more details. (see below for nested schema)
             group_by: (List of String) Usage depends on specific alert type
             health_check_id: (List of String) Used for configuring health_check_status_notification
@@ -5351,16 +5404,19 @@ resources:
             product: (List of String) Used for configuring billing_usage_alert
             project_id: (List of String) Used for configuring pages_event_alert
             protocol: (List of String) Used for configuring advanced_ddos_attack_l4_alert
+            query_id: (List of String) Used for configuring stakeout_saved_query_daily_digest_alert and stakeout_saved_query_immediate_alert, which require it. Takes exactly one value, the saved query ID.
             query_tag: (List of String) Usage depends on specific alert type
             requests_per_second: (List of String) Used for configuring advanced_ddos_attack_l7_alert
             selectors: (List of String) Usage depends on specific alert type
             services: (List of String) Used for configuring clickhouse_alert_fw_ent_anomaly
             slo: (List of String) Usage depends on specific alert type
+            source: (List of String) Used for configuring custom_analytics, which requires it. Takes exactly one value, the dataset the alert queries.
             status: (List of String) Used for configuring health_check_status_notification
             target_hostname: (List of String) Used for configuring advanced_ddos_attack_l7_alert
             target_ip: (List of String) Used for configuring advanced_ddos_attack_l4_alert
             target_zone_name: (List of String) Used for configuring advanced_ddos_attack_l7_alert
             token_id: (List of String) Access service token IDs to include for expiring_service_token_alert. Omit this property to include all current and future service tokens.
+            total_spend_dollars: (List of String) Used for configuring billing_budget_alert. Takes exactly one value, the budget threshold in US dollars, as a string greater than zero.
             traffic_exclusions: (List of String) Used for configuring traffic_anomalies_alert
             tunnel_id: (List of String) Used for configuring tunnel_health_event
             tunnel_name: (List of String) Usage depends on specific alert type
@@ -5372,7 +5428,7 @@ resources:
             - $ terraform import cloudflare_notification_policy.example '<account_id>/<policy_id>'
     cloudflare_notification_policy_webhooks:
         subCategory: ""
-        description: 'Accepted Permissions Account Settings ReadAccount Settings WriteNotifications ReadNotifications WriteZero Trust: PII Read'
+        description: 'Accepted Permissions Account Settings ReadAccount Settings WriteNotifications ReadNotifications WriteObservability ReadObservability WriteZero Trust: PII Read'
         name: cloudflare_notification_policy_webhooks
         title: cloudflare_notification_policy_webhooks Resource - Cloudflare
         examples:
@@ -5687,7 +5743,7 @@ resources:
             - $ terraform import cloudflare_origin_tls_compliance_modes.example '<zone_id>'
     cloudflare_page_rule:
         subCategory: ""
-        description: 'Accepted Permissions Access: Apps and Policies ReadAccess: Apps and Policies RevokeAccess: Apps and Policies WriteAccess: Mutual TLS Certificates WriteAccess: Organizations, Identity Providers, and Groups WriteAnalytics ReadApps WriteCache PurgeDNS ReadDNS WriteFirewall Services ReadFirewall Services WriteLoad Balancers ReadLoad Balancers WriteLogs ReadLogs WritePage Rules ReadPage Rules WriteSSL and Certificates ReadSSL and Certificates WriteStream ReadStream WriteTrust and Safety ReadTrust and Safety WriteWorkers Routes ReadWorkers Routes WriteWorkers Scripts ReadWorkers Scripts WriteZaraz AdminZaraz EditZaraz ReadZero Trust: PII ReadZone ReadZone Settings ReadZone Settings WriteZone Write'
+        description: 'Accepted Permissions Access: Apps ReadAccess: Apps RevokeAccess: Apps WriteAccess: Apps and Policies ReadAccess: Apps and Policies RevokeAccess: Apps and Policies WriteAccess: Mutual TLS Certificates WriteAccess: Organizations, Identity Providers, and Groups WriteAccess: Policies ReadAccess: Policies WriteAccount Abuse Protection PII ReadAnalytics ReadApps WriteCache PurgeDNS ReadDNS WriteFirewall Services ReadFirewall Services WriteLoad Balancers ReadLoad Balancers WriteLogs ReadLogs WriteObservability ReadObservability WritePage Rules ReadPage Rules WritePrecursor ReadPrecursor WriteRegistrar Domains AdminRegistrar Domains ReadRegistrar Sandbox Domains AdminRegistrar Sandbox Domains ReadSSL and Certificates ReadSSL and Certificates WriteStream ReadStream WriteTrust and Safety ReadTrust and Safety WriteWorkers AdminWorkers Content Read-OnlyWorkers EditorWorkers Metadata Read-OnlyWorkers Routes ReadWorkers Routes WriteWorkers Scripts ReadWorkers Scripts WriteZaraz AdminZaraz EditZaraz ReadZero Trust: PII ReadZone ReadZone Security Center Insights ReadZone Security Center Insights WriteZone Security Insights Partner Assets ReadZone Settings ReadZone Settings WriteZone Write'
         name: cloudflare_page_rule
         title: cloudflare_page_rule Resource - Cloudflare
         examples:
@@ -5801,7 +5857,7 @@ resources:
             - $ terraform import cloudflare_page_shield_policy.example '<zone_id>/<policy_id>'
     cloudflare_pages_domain:
         subCategory: ""
-        description: Accepted Permissions Pages ReadPages Write
+        description: Accepted Permissions Pages Metadata ReadPages ReadPages Write
         name: cloudflare_pages_domain
         title: cloudflare_pages_domain Resource - Cloudflare
         examples:
@@ -5832,7 +5888,7 @@ resources:
             - $ terraform import cloudflare_pages_domain.example '<account_id>/<project_name>/<domain_name>'
     cloudflare_pages_project:
         subCategory: ""
-        description: Accepted Permissions Pages ReadPages Write
+        description: Accepted Permissions Pages Metadata ReadPages ReadPages Write
         name: cloudflare_pages_project
         title: cloudflare_pages_project Resource - Cloudflare
         examples:
@@ -6172,6 +6228,7 @@ resources:
             latest: (Number) Latest available version of the connection.
             modified_at: (String)
             name: (String) Specifies the name of the Pipeline.
+            outdated: (Boolean) Indicates that a stream or sink has a newer version than the one this pipeline uses. Update Pipeline Tables moves the pipeline to the latest versions.
             sql: (String) Specifies SQL for the Pipeline processing flow.
             status: (String) Indicates the current status of the Pipeline.
             tables: (Attributes List) List of streams and sinks used by this pipeline. (see below for nested schema)
@@ -6251,11 +6308,13 @@ resources:
             file_naming: (Attributes) Controls filename prefix/suffix and strategy. (see below for nested schema)
             file_size_bytes: (Number) Files will be rolled after reaching this number of bytes
             format: (Attributes) Defines the output data format of a sink. (see below for nested schema)
+            href: (String) Indicates the API URL of the pipeline.
             id: (String) Indicates a unique identifier for this sink.
             inactivity_seconds: (Number) Number of seconds of inactivity to wait before rolling over to a new file
             inferred: (Boolean)
             interval_seconds: (Number) Number of seconds to wait before rolling over to a new file
             jurisdiction: (String) Jurisdiction this bucket is hosted in
+            latest: (Number) Indicates the latest version of this sink.
             metadata_key: (String)
             modified_at: (String)
             name: (String) Defines the name of the Sink.
@@ -6282,6 +6341,8 @@ resources:
                 Available values: "r2", "r2_data_catalog", "basin_catalog".
             unit: '(String) Available values: "second", "millisecond", "microsecond", "nanosecond".'
             unstructured: (Boolean)
+            used_by: (Attributes List) Lists the pipelines that use this sink. Omitted when no pipeline uses it. (see below for nested schema)
+            version: (Number) Indicates the version of this sink.
         importStatements:
             - $ terraform import cloudflare_pipeline_sink.example '<account_id>/<sink_id>'
     cloudflare_pipeline_stream:
@@ -6358,6 +6419,7 @@ resources:
             - $ terraform import cloudflare_pipeline_stream.example '<account_id>/<stream_id>'
     cloudflare_precursor:
         subCategory: ""
+        description: Accepted Permissions Precursor ReadPrecursor Write
         name: cloudflare_precursor
         title: cloudflare_precursor Resource - Cloudflare
         examples:
@@ -6395,7 +6457,7 @@ resources:
             - $ terraform import cloudflare_precursor.example '<zone_id>/<cloudflare_version>'
     cloudflare_queue:
         subCategory: ""
-        description: Accepted Permissions Queues ReadQueues WriteWorkers Scripts ReadWorkers Scripts Write
+        description: Accepted Permissions Queues Metadata ReadQueues ReadQueues WriteWorkers AdminWorkers Content Read-OnlyWorkers EditorWorkers Metadata Read-OnlyWorkers Scripts ReadWorkers Scripts Write
         name: cloudflare_queue
         title: cloudflare_queue Resource - Cloudflare
         examples:
@@ -6404,7 +6466,11 @@ resources:
                 {
                   "account_id": "023e105f4ecef8ad9ca31a8372d0c353",
                   "jurisdiction": "eu",
-                  "queue_name": "example-queue"
+                  "queue_name": "example-queue",
+                  "settings": {
+                    "delivery_delay": 5,
+                    "message_retention_period": 3600
+                  }
                 }
         argumentDocs:
             account_id: (String) A Resource identifier.
@@ -6431,14 +6497,14 @@ resources:
             retry_delay: (Number) The number of seconds to delay before making the message available for another attempt.
             script: (String)
             script_name: '(String) For type: worker: Name of a Worker'
-            settings: (Attributes) (see below for nested schema)
+            settings: (Attributes) Optional delivery and message retention settings for the new queue. (see below for nested schema)
             type: '(String) Available values: "worker", "http_pull".'
             visibility_timeout_ms: (Number) The number of milliseconds that a message is exclusively leased. After the timeout, the message becomes available for another attempt.
         importStatements:
             - $ terraform import cloudflare_queue.example '<account_id>/<queue_id>'
     cloudflare_queue_consumer:
         subCategory: ""
-        description: Accepted Permissions Queues ReadQueues WriteWorkers Scripts ReadWorkers Scripts Write
+        description: Accepted Permissions Queues Metadata ReadQueues ReadQueues WriteWorkers AdminWorkers Content Read-OnlyWorkers EditorWorkers Metadata Read-OnlyWorkers Scripts ReadWorkers Scripts Write
         name: cloudflare_queue_consumer
         title: cloudflare_queue_consumer Resource - Cloudflare
         examples:
@@ -6465,7 +6531,7 @@ resources:
             created_on: (String)
             dead_letter_queue: (String)
             email: (Attributes List) (see below for nested schema)
-            id: (String) The email address.
+            id: (String) A Resource identifier.
             max_concurrency: (Number) Maximum number of concurrent consumers that may consume from this Queue. Set to null to automatically opt in to the platform's maximum (recommended).
             max_retries: (Number) The maximum number of retries
             max_wait_time_ms: (Number) The number of milliseconds to wait for a batch to fill up before attempting to deliver it
@@ -6478,10 +6544,11 @@ resources:
             type: '(String) Available values: "worker", "http_pull", "notification".'
             visibility_timeout_ms: (Number) The number of milliseconds that a message is exclusively leased. After the timeout, the message becomes available for another attempt.
             webhooks: (Attributes List) Webhook notification destinations. (see below for nested schema)
-        importStatements: []
+        importStatements:
+            - $ terraform import cloudflare_queue_consumer.example '<account_id>/<queue_id>/<consumer_id>'
     cloudflare_r2_bucket:
         subCategory: ""
-        description: Accepted Permissions Workers R2 Storage Write
+        description: Accepted Permissions Auto Rag Write Run EngineWorkers R2 Storage Write
         name: cloudflare_r2_bucket
         title: cloudflare_r2_bucket Resource - Cloudflare
         examples:
@@ -6496,6 +6563,7 @@ resources:
         argumentDocs:
             account_id: (String) Cloudflare account ID that owns the R2 resource.
             creation_date: (String) Creation timestamp.
+            force_destroy: (Boolean) Whether destroying the bucket first deletes every object in it. Without it, destroying a bucket that still has objects fails. The objects are deleted permanently, by an R2 job that empties the bucket. The setting is read from state, so set it to true and apply before you destroy the bucket. A bucket with event notification rules can't be emptied. Objects protected by bucket lock rules can't be deleted, and in-progress multipart uploads aren't aborted, so a bucket that has any of these still can't be deleted. This setting exists only in Terraform and isn't sent to the Cloudflare API. Defaults to false.
             id: (String) Name of the bucket.
             jurisdiction: |-
                 (String) Jurisdiction where objects in this bucket are guaranteed to be stored.
@@ -6555,7 +6623,7 @@ resources:
         importStatements: []
     cloudflare_r2_bucket_event_notification:
         subCategory: ""
-        description: Accepted Permissions Workers R2 Storage ReadWorkers R2 Storage Write
+        description: Accepted Permissions AI Search Index EngineAuto Rag Write Run EngineWorkers R2 Storage Metadata ReadWorkers R2 Storage ReadWorkers R2 Storage Write
         name: cloudflare_r2_bucket_event_notification
         title: cloudflare_r2_bucket_event_notification Resource - Cloudflare
         examples:
@@ -6685,7 +6753,7 @@ resources:
         importStatements: []
     cloudflare_r2_bucket_sippy:
         subCategory: ""
-        description: Accepted Permissions Workers R2 Storage Write
+        description: Accepted Permissions Auto Rag Write Run EngineWorkers R2 Storage Write
         name: cloudflare_r2_bucket_sippy
         title: cloudflare_r2_bucket_sippy Resource - Cloudflare
         examples:
@@ -6735,7 +6803,7 @@ resources:
         importStatements: []
     cloudflare_r2_custom_domain:
         subCategory: ""
-        description: Accepted Permissions Workers R2 Storage ReadWorkers R2 Storage Write
+        description: Accepted Permissions AI Search Index EngineAuto Rag Write Run EngineWorkers R2 Storage Metadata ReadWorkers R2 Storage ReadWorkers R2 Storage Write
         name: cloudflare_r2_custom_domain
         title: cloudflare_r2_custom_domain Resource - Cloudflare
         examples:
@@ -6771,10 +6839,16 @@ resources:
             status: (Attributes) (see below for nested schema)
             zone_id: (String) Zone ID of the custom domain.
             zone_name: (String) Zone that the custom domain resides in.
-        importStatements: []
+        importStatements:
+            - |-
+              # Import a domain on a bucket in the default jurisdiction
+              $ terraform import cloudflare_r2_custom_domain.example '<account_id>/<bucket_name>/<domain>'
+
+              # Import a domain on a bucket in another jurisdiction, such as eu or fedramp
+              $ terraform import cloudflare_r2_custom_domain.example '<account_id>/<bucket_name>/<domain>/<jurisdiction>'
     cloudflare_r2_data_catalog:
         subCategory: ""
-        description: Accepted Permissions Workers R2 Data Catalog ReadWorkers R2 Data Catalog Write
+        description: Accepted Permissions Workers R2 Data Catalog ReadWorkers R2 Data Catalog WriteWorkers R2 SQL Read
         name: cloudflare_r2_data_catalog
         title: cloudflare_r2_data_catalog Resource - Cloudflare
         examples:
@@ -6791,6 +6865,7 @@ resources:
             account_id: (String) Use this to identify the account.
             bucket: (String) Specifies the associated R2 bucket name.
             bucket_name: (String) Specifies the R2 bucket name.
+            catalog_uri: (String) Specifies the Iceberg REST catalog URI that clients use to connect to the catalog.
             compaction: (Attributes) Configures compaction for catalog maintenance. (see below for nested schema)
             credential: (Attributes) Contains request to store catalog credentials. (see below for nested schema)
             credential_status: |-
@@ -6919,7 +6994,7 @@ resources:
             - $ terraform import cloudflare_rate_limit.example '<zone_id>/<rate_limit_id>'
     cloudflare_regional_hostname:
         subCategory: ""
-        description: Accepted Permissions DNS ReadDNS Write
+        description: 'Accepted Permissions DLS: ReadDLS: WriteDNS ReadDNS Write'
         name: cloudflare_regional_hostname
         title: cloudflare_regional_hostname Resource - Cloudflare
         examples:
@@ -7308,6 +7383,74 @@ resources:
             value: (String, Sensitive) The value of the secret. Maximum 64 KiB (65,536 bytes). Note that this is 'write only' - no API response will provide this value, it is only used to create/modify secrets.
         importStatements:
             - $ terraform import cloudflare_secrets_store_secret.example '<account_id>/<store_id>/<secret_id>'
+    cloudflare_security_insights_configuration:
+        subCategory: ""
+        description: Account-level Security Insights configuration for enabling or disabling scheduled security scans.
+        name: cloudflare_security_insights_configuration
+        title: cloudflare_security_insights_configuration Resource - Cloudflare
+        examples:
+            - name: example_security_insights_configuration
+              manifest: |-
+                {
+                  "account_id": "023e105f4ecef8ad9ca31a8372d0c353",
+                  "scans_enabled": true
+                }
+        argumentDocs:
+            account_id: (String) Identifier.
+            id: (String) Identifier.
+            scans_enabled: (Boolean) Enable or disable scans for the account.
+        importStatements:
+            - $ terraform import cloudflare_security_insights_configuration.example '<account_id>'
+    cloudflare_security_txt:
+        subCategory: ""
+        description: Accepted Permissions Zone Settings ReadZone Settings Write Security.txt configuration for a zone, including vulnerability reporting contacts, disclosure policies, and other information published at /.well-known/security.txt when enabled.
+        name: cloudflare_security_txt
+        title: cloudflare_security_txt Resource - Cloudflare
+        examples:
+            - name: example_security_txt
+              manifest: |-
+                {
+                  "acknowledgments": [
+                    "https://example.com/hall-of-fame.html"
+                  ],
+                  "canonical": [
+                    "https://www.example.com/.well-known/security.txt"
+                  ],
+                  "contact": [
+                    "mailto:security@example.com",
+                    "tel:+1-201-555-0123",
+                    "https://example.com/security-contact.html"
+                  ],
+                  "enabled": true,
+                  "encryption": [
+                    "https://example.com/pgp-key.txt",
+                    "dns:5d2d37ab76d47d36._openpgpkey.example.com?type=OPENPGPKEY",
+                    "openpgp4fpr:5f2de5521c63a801ab59ccb603d49de44b29100f"
+                  ],
+                  "expires": "2027-12-31T23:59:59Z",
+                  "hiring": [
+                    "https://example.com/jobs.html"
+                  ],
+                  "policy": [
+                    "https://example.com/disclosure-policy.html"
+                  ],
+                  "preferred_languages": "en, es, fr",
+                  "zone_id": "023e105f4ecef8ad9ca31a8372d0c353"
+                }
+        argumentDocs:
+            acknowledgments: (List of String) Link(s) to a page where security researchers are recognised for their reports.
+            canonical: (List of String) Canonical URI where the security.txt file is located.
+            contact: (List of String) Methods that researchers should use for reporting vulnerabilities. Can be a URI for an email address, phone number, or URL.
+            enabled: (Boolean) Whether or not to serve the security.txt file in this zone. If false, security.txt requests will pass through to the origin server.
+            encryption: (List of String) URI(s) pointing to a location where an encryption key that researchers should use for encrypted communications can be retrieved. The key itself must not appear in this field.
+            expires: (String) RFC3339-formatted date and time string indicating the time that, after which, the contents of the security.txt file should be considered stale. It is recommended that this value is less than a year into the future.
+            hiring: (List of String) Link(s) to any security-related job positions.
+            id: (String) Identifier.
+            policy: (List of String) Link(s) to where a vulnerability disclosure policy is located.
+            preferred_languages: (String) Comma-separated list of natural languages that are preferred when submitting security reports. Language codes should be as defined in RFC5646.
+            zone_id: (String) Identifier.
+        importStatements:
+            - $ terraform import cloudflare_security_txt.example '<zone_id>'
     cloudflare_share:
         subCategory: ""
         description: Accepted Permissions Resource Sharing Read
@@ -7545,6 +7688,9 @@ resources:
                     "name": "ssh.example.com",
                     "type": "CNAME"
                   },
+                  "edge_alpn_protocols": [
+                    "h2"
+                  ],
                   "edge_ips": {
                     "connectivity": "all",
                     "type": "dynamic"
@@ -7576,6 +7722,9 @@ resources:
                 Available values: "all", "ipv4", "ipv6".
             created_on: (String) When the Application was created.
             dns: (Attributes) The name and type of DNS record for the Spectrum application. (see below for nested schema)
+            edge_alpn_protocols: |-
+                (List of String) ALPN protocol IDs the edge offers on client TLS connections, in preference order, for example ["h2"] for gRPC or ["postgresql"] for PostgreSQL direct TLS. When set, clients that offer none of these protocols, or no ALPN at all, are disconnected. Empty means no ALPN.
+                Notes: Requires tls "flexible", "full" or "strict", and is not available with traffic_type "ftp". IDs are case-sensitive and unique, each 1 to 255 bytes; the list encodes to at most 65535 bytes, counting each ID plus one length byte.
             edge_ips: (Attributes) The anycast edge IP configuration for the hostname of this application. (see below for nested schema)
             id: (String) App identifier.
             ip_firewall: |-
@@ -7589,7 +7738,7 @@ resources:
             origin_port: |-
                 (Dynamic) The destination port at the origin. Only specified in conjunction with origin_dns. May use an integer to specify a single origin port, for example 1000, or a string to specify a range of origin ports, for example "1000-2000".
                 Notes: If specifying a port range, the number of ports in the range must match the number of ports specified in the "protocol" field.
-            origin_worker_id: (String) Optional Worker script tag (worker ID) to use as the application's origin. Only supported for TCP applications with traffic_type "worker"; mutually exclusive with origin_direct, origin_dns, origin_port, proxy_protocol, and argo_smart_routing. tls may only be "off" or "flexible".
+            origin_worker_id: (String) Optional Worker script tag (worker ID) to use as the application's origin. Requires traffic_type "worker"; mutually exclusive with origin_direct, origin_dns, origin_port, proxy_protocol, and argo_smart_routing. For TCP applications, tls may be "off" or "flexible"; UDP applications require tls "off".
             origin_worker_name: (String) Name of the Worker origin. Omitted when the Worker is not found or its name cannot be resolved.
             origin_worker_status: |-
                 (String) Lookup status of the Worker origin. Unknown indicates that its name could not be resolved. Only returned for Worker origins.
@@ -7601,9 +7750,7 @@ resources:
             tls: |-
                 (String) The type of TLS termination associated with the application.
                 Available values: "off", "flexible", "full", "strict".
-            traffic_type: |-
-                (String) Determines how data travels from the edge to your origin. When set to "direct", Spectrum will send traffic directly to your origin, and the application's type is derived from the protocol. When set to "http" or "https", Spectrum will apply Cloudflare's HTTP/HTTPS features as it sends traffic to your origin, and the application type matches this property exactly. When set to "worker", traffic is sent to the Worker specified by origin_worker_id.
-                Available values: "direct", "http", "https", "worker".
+            traffic_type: (String) Determines how data travels from the edge to your origin. When set to "direct", Spectrum will send traffic directly to your origin, and the application's type is derived from the protocol. When set to "http" or "https", Spectrum will apply Cloudflare's HTTP/HTTPS features as it sends traffic to your origin, and the application type matches this property exactly. When set to "worker", traffic is sent to the Worker specified by origin_worker_id.
             ttl: (Number) The TTL of our resolution of your DNS record in seconds.
             type: |-
                 (String) The type of DNS record associated with the application.
@@ -7644,7 +7791,7 @@ resources:
             - $ terraform import cloudflare_sso_connector.example '<account_id>/<sso_connector_id>'
     cloudflare_stream:
         subCategory: ""
-        description: Accepted Permissions Stream ReadStream Write
+        description: Accepted Permissions AI Search Index EngineStream Metadata ReadStream ReadStream Write
         name: cloudflare_stream
         title: cloudflare_stream Resource - Cloudflare
         examples:
@@ -7660,10 +7807,14 @@ resources:
             clipped_from: (String) The unique identifier of the source video this video was clipped from.
             created: (String) The date and time the media item was created.
             creator: (String) A user-defined identifier for the media creator.
+            customer_code: (String) The account's unique customer code.
             dash: (String) DASH Media Presentation Description for the video.
             direct_user: (Boolean) Provisions a URL to let your end users upload videos directly to Cloudflare Stream without exposing your API token to clients.
             downloaded_from: (String) The source URL for a downloaded image. If the watermark profile was created via direct upload, this field is null.
             duration: (Number) The duration of the video in seconds. A value of -1 means the duration is unknown. The duration becomes available after the upload and before the video is ready.
+            encoding_mode: |-
+                (String) Specifies whether to generate a preview rendition before the standard encoding ladder. default generates only the standard encoding ladder. previewFirst generates a preview rendition first.
+                Available values: "default", "previewFirst".
             error_reason_code: (String) Specifies why the video failed to encode. This field is empty if the video is not in an error state. Preferred for programmatic use.
             error_reason_text: (String) Specifies why the video failed to encode using a human readable error message in English. This field is empty if the video is not in an error state.
             height: (Number) The video height in pixels. A value of -1 means the height is unknown. The value becomes available after the upload and before the video is ready.
@@ -7683,6 +7834,9 @@ resources:
             playback: (Attributes) (see below for nested schema)
             position: '(String) The location of the image. Valid positions are: upperRight, upperLeft, lowerLeft, lowerRight, and center. Note that center ignores the padding parameter.'
             preview: (String) The video's preview page URI. This field is omitted until encoding is complete.
+            preview_status: |-
+                (String) Reports the current status of preview generation. This value is null when encodingMode is default.
+                Available values: "pending", "ready", "error", "not-eligible-container", "not-eligible-video-codec", "not-eligible-audio-codec", "not-eligible-resolution", "not-eligible-bitrate", "not-eligible-gop", "not-eligible-pixel-format", "not-eligible-edit-list".
             public_details: (Attributes) Public details for the video including title, share link, channel link, and logo. (see below for nested schema)
             ready_to_stream: (Boolean) Indicates whether the video is playable. The field is empty if the video is not ready for viewing or the live stream is still in progress.
             ready_to_stream_at: (String) Indicates the time at which the video became playable. The field is empty if the video is not ready for viewing or the live stream is still in progress.
@@ -7706,7 +7860,7 @@ resources:
         importStatements: []
     cloudflare_stream_audio_track:
         subCategory: ""
-        description: Accepted Permissions Stream ReadStream Write
+        description: Accepted Permissions AI Search Index EngineStream Metadata ReadStream ReadStream Write
         name: cloudflare_stream_audio_track
         title: cloudflare_stream_audio_track Resource - Cloudflare
         examples:
@@ -7733,7 +7887,7 @@ resources:
         importStatements: []
     cloudflare_stream_caption_language:
         subCategory: ""
-        description: Accepted Permissions Stream ReadStream Write
+        description: Accepted Permissions AI Search Index EngineStream Metadata ReadStream ReadStream Write
         name: cloudflare_stream_caption_language
         title: cloudflare_stream_caption_language Resource - Cloudflare
         examples:
@@ -7757,7 +7911,7 @@ resources:
         importStatements: []
     cloudflare_stream_download:
         subCategory: ""
-        description: Accepted Permissions Stream ReadStream Write
+        description: Accepted Permissions AI Search Index EngineStream Metadata ReadStream ReadStream Write
         name: cloudflare_stream_download
         title: cloudflare_stream_download Resource - Cloudflare
         examples:
@@ -7780,7 +7934,7 @@ resources:
         importStatements: []
     cloudflare_stream_key:
         subCategory: ""
-        description: Accepted Permissions Stream ReadStream Write
+        description: Accepted Permissions Stream Metadata ReadStream ReadStream Write
         name: cloudflare_stream_key
         title: cloudflare_stream_key Resource - Cloudflare
         examples:
@@ -7797,10 +7951,10 @@ resources:
             key_id: (String) The unique identifier for the signing key.
             pem: (String, Sensitive) The signing key in PEM format.
         importStatements:
-            - $ terraform import cloudflare_stream_key.example '<account_id>'
+            - $ terraform import cloudflare_stream_key.example '<account_id>/<key_id>'
     cloudflare_stream_live_input:
         subCategory: ""
-        description: Accepted Permissions Stream ReadStream Write
+        description: Accepted Permissions Stream Metadata ReadStream ReadStream Write
         name: cloudflare_stream_live_input
         title: cloudflare_stream_live_input Resource - Cloudflare
         examples:
@@ -7862,7 +8016,7 @@ resources:
         importStatements: []
     cloudflare_stream_watermark:
         subCategory: ""
-        description: Accepted Permissions Stream ReadStream Write
+        description: Accepted Permissions Stream Metadata ReadStream ReadStream Write
         name: cloudflare_stream_watermark
         title: cloudflare_stream_watermark Resource - Cloudflare
         examples:
@@ -7895,7 +8049,7 @@ resources:
         importStatements: []
     cloudflare_stream_webhook:
         subCategory: ""
-        description: Accepted Permissions Stream ReadStream Write
+        description: Accepted Permissions Stream Metadata ReadStream ReadStream Write
         name: cloudflare_stream_webhook
         title: cloudflare_stream_webhook Resource - Cloudflare
         examples:
@@ -8111,15 +8265,8 @@ resources:
                 client-settable. Omitted from the response for widgets created
                 before this field existed.
                 Available values: "wrangler", "dashboard", "spin", "api", "unknown".
-            direction: |-
-                (String) Direction to order widgets.
-                Available values: "asc", "desc".
             domains: (List of String)
             ephemeral_id: (Boolean) Return the Ephemeral ID in /siteverify (ENT only).
-            filter: |-
-                (String) Filter widgets by field. The name field uses case-insensitive
-                substring matching; sitekey uses exact matching.
-                Format: field:value
             id: (String) Widget item identifier tag.
             last_modified_via: |-
                 (String) Origin of the most recent mutation (create, update, delete, or
@@ -8135,16 +8282,11 @@ resources:
                 set this to a meaningful string to make it easier to identify your
                 widget, and where it is used.
             offlabel: (Boolean) Do not show any Cloudflare branding on the widget (ENT only).
-            order: |-
-                (String) Field to order widgets by.
-                Available values: "id", "sitekey", "name", "created_on", "modified_on".
-            page: (Number) Page number of paginated results.
-            per_page: (Number) Number of items per page.
             region: |-
                 (String) Region where this widget can be used. This cannot be changed after creation.
                 Available values: "world", "china".
             secret: (String, Sensitive) Secret key for this widget.
-            sitekey: '- Filter by sitekey (e.g., filter=sitekey:0x4AAA)'
+            sitekey: (String) Widget item identifier tag.
         importStatements:
             - $ terraform import cloudflare_turnstile_widget.example '<account_id>/<sitekey>'
     cloudflare_universal_ssl_setting:
@@ -8167,7 +8309,7 @@ resources:
             - $ terraform import cloudflare_universal_ssl_setting.example '<zone_id>'
     cloudflare_url_normalization_settings:
         subCategory: ""
-        description: Accepted Permissions Account Rulesets ReadAccount Rulesets WriteAccount WAF ReadAccount WAF WriteBot Management ReadBot Management WriteCache Settings ReadCache Settings WriteConfig Settings ReadConfig Settings WriteCustom Errors ReadCustom Errors WriteDynamic URL Redirects ReadDynamic URL Redirects WriteHTTP DDoS Managed Ruleset ReadHTTP DDoS Managed Ruleset WriteL4 DDoS Managed Ruleset ReadL4 DDoS Managed Ruleset WriteLogs ReadLogs WriteMagic Firewall ReadMagic Firewall WriteManaged headers ReadManaged headers WriteMass URL Redirects ReadMass URL Redirects WriteOrigin ReadOrigin WriteResponse Compression ReadResponse Compression WriteSanitize ReadSanitize WriteSelect Configuration ReadSelect Configuration WriteTransform Rules ReadTransform Rules WriteZone Transform Rules ReadZone Transform Rules WriteZone WAF ReadZone WAF Write
+        description: Accepted Permissions Account Custom Error Rules ReadAccount Custom Error Rules WriteAccount Custom Pages ReadAccount Custom Pages WriteAccount Rulesets ReadAccount Rulesets WriteAccount WAF ReadAccount WAF WriteBot Management ReadBot Management WriteCache Settings ReadCache Settings WriteConfig Settings ReadConfig Settings WriteCustom Errors ReadCustom Errors WriteCustom Pages ReadCustom Pages WriteDynamic URL Redirects ReadDynamic URL Redirects WriteHTTP DDoS Managed Ruleset ReadHTTP DDoS Managed Ruleset WriteL4 DDoS Managed Ruleset ReadL4 DDoS Managed Ruleset WriteLogs ReadLogs WriteMagic Firewall ReadMagic Firewall WriteManaged headers ReadManaged headers WriteMass URL Redirects ReadMass URL Redirects WriteOrigin ReadOrigin WriteResponse Compression ReadResponse Compression WriteSanitize ReadSanitize WriteSelect Configuration ReadSelect Configuration WriteTransform Rules ReadTransform Rules WriteZone Transform Rules ReadZone Transform Rules WriteZone WAF ReadZone WAF Write
         name: cloudflare_url_normalization_settings
         title: cloudflare_url_normalization_settings Resource - Cloudflare
         examples:
@@ -8408,6 +8550,22 @@ resources:
             zone_tag: (String) Cloudflare zone tag. The zone must belong to the account.
         importStatements:
             - $ terraform import cloudflare_vulnerability_scanner_target_environment.example '<account_id>/<target_environment_id>'
+    cloudflare_waf_payload_logging_key:
+        subCategory: ""
+        name: cloudflare_waf_payload_logging_key
+        title: cloudflare_waf_payload_logging_key Resource - Cloudflare
+        examples:
+            - name: example_waf_payload_logging_key
+              manifest: |-
+                {
+                  "public_key": "Ycig/Zr/pZmklmFUN99nr+taURlYItL91g+NcHGYpB8=",
+                  "zone_id": "zone_id"
+                }
+        argumentDocs:
+            account_id: (String) The Account ID to use for this endpoint. Mutually exclusive with the Zone ID.
+            public_key: (String) Defines the X25519 public key, as standard base64 of exactly 32 bytes, that encrypts matched payloads. Cloudflare stores only the public key; keep the private key to decrypt logged payloads.
+            zone_id: (String) The Zone ID to use for this endpoint. Mutually exclusive with the Account ID.
+        importStatements: []
     cloudflare_waiting_room:
         subCategory: ""
         description: Accepted Permissions Waiting Rooms ReadWaiting Rooms Write
@@ -8583,7 +8741,7 @@ resources:
             description: (String) The description of the rule.
             enabled: (Boolean) When set to true, the rule is enabled.
             expression: (String) Criteria defining when there is a match for the current rule.
-            id: (String) The ID of the rule.
+            id: (String) The ID of this resource.
             rules: (Attributes List) (see below for nested schema)
             waiting_room_id: (String)
             zone_id: (String) Identifier.
@@ -8717,6 +8875,11 @@ resources:
                   "logpush": true,
                   "name": "my-worker",
                   "observability": {
+                    "agents": {
+                      "enabled": true,
+                      "head_sampling_rate": 1,
+                      "persist": true
+                    },
                     "enabled": true,
                     "head_sampling_rate": 1,
                     "issues": {
@@ -8758,6 +8921,11 @@ resources:
                     },
                     "logpush": true,
                     "observability": {
+                      "agents": {
+                        "enabled": true,
+                        "head_sampling_rate": 1,
+                        "persist": true
+                      },
                       "enabled": true,
                       "head_sampling_rate": 1,
                       "issues": {
@@ -8808,6 +8976,7 @@ resources:
                 }
         argumentDocs:
             account_id: (String) Identifier.
+            agents: (Attributes) Agents observability settings for the Worker. (see below for nested schema)
             cache_options: (Attributes) Cache options used when creating new Previews. (see below for nested schema)
             certificate_id: (String) ID of the TLS certificate issued for the custom domain.
             cpu_ms: (Number) The amount of CPU time this Worker can use in milliseconds.
@@ -8839,7 +9008,7 @@ resources:
             namespace_id: (String) ID of the dispatch namespace.
             namespace_name: (String) Name of the dispatch namespace.
             observability: (Attributes) Observability settings for the Worker. (see below for nested schema)
-            persist: (Boolean) Whether log persistence is enabled for the Worker.
+            persist: (Boolean) Whether Agents observability data is persisted for the Worker.
             placement: (Attributes) Placement configuration used when creating new Previews. (see below for nested schema)
             preview_url_suffix: (String) Prepend a version or preview prefix to this host suffix to form the *.workers.dev preview URL the Worker would serve on once previews are enabled, e.g. https://<prefix>-my-worker.my-subdomain.workers.dev. Present whenever the account owns a workers.dev subdomain, regardless of whether previews_enabled is true, so presence does not imply preview URLs are currently live. Absent only when the account owns no workers.dev subdomain.
             previews_base_config: (Attributes) Template configuration used when creating new Previews for this Worker. (see below for nested schema)
@@ -9003,7 +9172,11 @@ resources:
             author_email: (String) Email of the user who created the version.
             author_id: (String) Identifier of the user who created the version.
             base_path: (String) The public URL path prefix under which assets are served. A null request value resets it to /; responses represent the root as /. All versions in a gradual deployment must use the same canonical value. To change it, first deploy the version containing the change at 100%.
-            bindings: '(Attributes List) List of bindings attached to a Worker. You can find more about bindings on our docs: https://developers.cloudflare.com/workers/configuration/multipart-upload-metadata/#bindings. (see below for nested schema)'
+            bindings: |-
+                (Attributes List) Bindings attached to the version, as an array of objects that
+                each name themselves. A create or patch request can send
+                bindings or env, and a read returns both. A request that
+                sends both fails with error 10021. (see below for nested schema)
             bucket_name: '(String) For type: r2_bucket: R2 bucket to bind to.'
             cache: |-
                 (Attributes) For type: worker: Cache override for this entrypoint. Overrides the Worker's
@@ -9212,7 +9385,7 @@ resources:
             - $ terraform import cloudflare_workers_cron_trigger.example '<account_id>/<script_name>'
     cloudflare_workers_custom_domain:
         subCategory: ""
-        description: Accepted Permissions Workers Scripts ReadWorkers Scripts Write
+        description: Accepted Permissions Workers AdminWorkers Content Read-OnlyWorkers EditorWorkers Metadata Read-OnlyWorkers Scripts ReadWorkers Scripts Write
         name: cloudflare_workers_custom_domain
         title: cloudflare_workers_custom_domain Resource - Cloudflare
         examples:
@@ -9289,7 +9462,7 @@ resources:
             - $ terraform import cloudflare_workers_deployment.example '<account_id>/<script_name>/<deployment_id>'
     cloudflare_workers_for_platforms_dispatch_namespace:
         subCategory: ""
-        description: Accepted Permissions Workers Scripts ReadWorkers Scripts WriteWorkers Tail Read
+        description: Accepted Permissions Workers AdminWorkers Content Read-OnlyWorkers EditorWorkers Metadata Read-OnlyWorkers Namespace AdminWorkers Scripts ReadWorkers Scripts WriteWorkers Tail Read
         name: cloudflare_workers_for_platforms_dispatch_namespace
         title: cloudflare_workers_for_platforms_dispatch_namespace Resource - Cloudflare
         examples:
@@ -9297,7 +9470,8 @@ resources:
               manifest: |-
                 {
                   "account_id": "023e105f4ecef8ad9ca31a8372d0c353",
-                  "name": "my-dispatch-namespace"
+                  "name": "my-dispatch-namespace",
+                  "trusted_workers": false
                 }
         argumentDocs:
             account_id: (String) Identifier.
@@ -9341,7 +9515,7 @@ resources:
             - $ terraform import cloudflare_workers_kv.example '<account_id>/<namespace_id>/<key_name>'
     cloudflare_workers_kv_namespace:
         subCategory: ""
-        description: Accepted Permissions Workers KV Storage ReadWorkers KV Storage Write
+        description: Accepted Permissions Workers KV Storage Metadata ReadWorkers KV Storage ReadWorkers KV Storage Write
         name: cloudflare_workers_kv_namespace
         title: cloudflare_workers_kv_namespace Resource - Cloudflare
         examples:
@@ -9368,7 +9542,7 @@ resources:
             - $ terraform import cloudflare_workers_kv_namespace.example '<account_id>/<namespace_id>'
     cloudflare_workers_route:
         subCategory: ""
-        description: Accepted Permissions Workers Routes ReadWorkers Routes Write
+        description: Accepted Permissions Workers Metadata Read-OnlyWorkers Routes ReadWorkers Routes Write
         name: cloudflare_workers_route
         title: cloudflare_workers_route Resource - Cloudflare
         examples:
@@ -9493,6 +9667,11 @@ resources:
                     ]
                   },
                   "observability": {
+                    "agents": {
+                      "enabled": true,
+                      "head_sampling_rate": 0.1,
+                      "persist": true
+                    },
                     "enabled": true,
                     "head_sampling_rate": 0.1,
                     "issues": {
@@ -9542,6 +9721,7 @@ resources:
                 }
         argumentDocs:
             account_id: (String) Identifier.
+            agents: (Attributes) Agents observability settings for the Worker. (see below for nested schema)
             algorithm: (String) Algorithm-specific key parameters. Learn more.
             allowed_destination_addresses: (List of String) List of allowed destination addresses.
             allowed_sender_addresses: (List of String) List of allowed sender addresses.
@@ -9604,8 +9784,8 @@ resources:
             has_modules: (Boolean) Whether a Worker contains modules.
             head_sampling_rate: (Number) The sampling rate for incoming requests. From 0 to 1 (1 = 100%, 0.1 = 10%). Default is 1.
             headers: (String) The contents of a _headers file (used to attach custom headers on asset responses).
-            host: (String) TCP host and port for targeted placement.
-            hostname: (String) HTTP hostname for targeted placement.
+            host: '(String) Not supported: setting it fails validation. Use mode=''targeted'' and target = [{ host = "db.example.com:5432" }] instead.'
+            hostname: '(String) Not supported: setting it fails validation. Use mode=''targeted'' and target = [{ hostname = "api.example.com" }] instead.'
             html_handling: |-
                 (String) Determines the redirects and rewrites of requests for HTML content.
                 Available values: "auto-trailing-slash", "force-trailing-slash", "drop-trailing-slash", "none".
@@ -9657,20 +9837,21 @@ resources:
             outbound: (Attributes) Outbound worker. (see below for nested schema)
             package_dependencies: (Attributes List) The list of npm packages that were installed and used when this Worker was built. (see below for nested schema)
             package_json_version: (String) The version constraint as written in package.json.
-            params: (List of String) Pass information from the Dispatch Worker to the Outbound Worker through the parameters.
+            params: (Attributes List) Pass information from the Dispatch Worker to the Outbound Worker through the parameters. (see below for nested schema)
             part: (String) The name of the file containing the data content. Only accepted for service worker syntax Workers.
             period: (Number) The rate limit period in seconds.
-            persist: (Boolean) Whether log persistence is enabled for the Worker.
+            persist: (Boolean) Whether Agents observability data is persisted for the Worker.
             pipeline: (String) Name of the Pipeline to bind to.
-            placement: (Attributes) Configuration for Smart Placement. Specify mode='smart' for Smart Placement, or one of region/hostname/host. (see below for nested schema)
+            placement: (Attributes) Configuration for Smart Placement. Specify mode='smart' for Smart Placement, or mode='targeted' with one target for targeted placement. The top-level region, hostname and host are not supported. (see below for nested schema)
             placement_mode: '(String, Deprecated) Available values: "smart", "targeted".'
             placement_status: '(String, Deprecated) Available values: "SUCCESS", "UNSUPPORTED_APPLICATION", "INSUFFICIENT_INVOCATIONS".'
             propagation_policy: |-
                 (String) Controls how inbound trace context (traceparent/tracestate) headers on incoming requests are handled. "authenticated" (default) honors inbound trace context only when accompanied by a valid trace auth token. "accept" unconditionally accepts inbound trace context. Requires the trace propagation feature to be enabled.
                 Available values: "authenticated", "accept".
             queue_name: (String) Name of the Queue to bind to.
+            redact_query_string: (Boolean) Whether query strings are removed from request URLs in logs and traces.
             redirects: (String) The contents of a _redirects file (used to apply redirects or proxy paths ahead of asset serving).
-            region: (String) Cloud region for targeted placement in format 'provider:region'.
+            region: '(String) Not supported: setting it fails validation. Use mode=''targeted'' and target = [{ region = "aws:us-east-1" }] instead.'
             renamed_classes: (Attributes List) A list of classes with Durable Object namespaces that were renamed. (see below for nested schema)
             retry: (Attributes) Retry policy for calls made to the Durable Object through this binding. Omitted or null properties use the runtime defaults. These limits are upper bounds and do not enable retries for otherwise ineligible calls. (see below for nested schema)
             run_worker_first: (Dynamic) When a boolean true, requests will always invoke the Worker script. Otherwise, attempt to serve an asset matching the request, falling back to the Worker script. When a list of strings, contains path rules to control routing to either the Worker or assets. Glob (*) and negative (!) rules are supported. Rules must start with either '/' or '!/'. At least one non-negative rule must be provided, and negative rules have higher precedence than non-negative rules.
@@ -9689,7 +9870,7 @@ resources:
             stream: (String) ID of a K2 stream owned by the account deploying the Worker.
             subrequests: (Number) The number of subrequests this Worker can make per request.
             tail_consumers: (Attributes Set) List of Workers that will consume logs from the attached Worker. (see below for nested schema)
-            target: (Attributes List) Array of placement targets (currently limited to single target). (see below for nested schema)
+            target: (Attributes List) Array of placement targets (currently limited to single target). Requires mode='targeted'. (see below for nested schema)
             text: (String, Sensitive) The text value to use.
             timeout_ms: (Number) Retry timeout in milliseconds, measured from the start of the call. No retry starts after it expires, and a retry still running when it expires is cancelled. This is not a request timeout; it does not limit the initial request, which is still subject to any timeouts set by your Worker. Defaults to 10000.
             to: (String)
@@ -9698,7 +9879,7 @@ resources:
             tunnel_id: (String) UUID of the Cloudflare Tunnel to bind to. Mutually exclusive with network_id.
             type: |-
                 (String) The kind of resource that the binding provides.
-                Available values: "ai", "ai_search", "ai_search_namespace", "messaging", "analytics_engine", "artifacts", "assets", "browser", "d1", "data_blob", "dispatch_namespace", "durable_object_namespace", "hyperdrive", "inherit", "images", "json", "kv_namespace", "media", "mtls_certificate", "plain_text", "pipelines", "k2", "queue", "ratelimit", "r2_bucket", "secret_text", "send_email", "service", "text_blob", "vectorize", "version_metadata", "secrets_store_secret", "flagship", "secret_key", "workflow", "wasm_module", "vpc_service", "vpc_network".
+                Available values: "ai", "ai_search", "ai_search_namespace", "messaging", "analytics_engine", "artifacts", "assets", "browser", "d1", "data_blob", "dispatch_namespace", "durable_object_namespace", "hyperdrive", "inherit", "images", "json", "kv_namespace", "media", "mtls_certificate", "plain_text", "pipelines", "k2", "queue", "ratelimit", "r2_bucket", "secret_text", "send_email", "service", "text_blob", "vectorize", "version_metadata", "secrets_store_secret", "flagship", "secret_key", "workflow", "wasm_module", "vpc_service", "vpc_network", "worker_loader".
             usage_model: |-
                 (String) Usage model for the Worker invocations.
                 Available values: "standard", "bundled", "unbound".
@@ -9735,7 +9916,7 @@ resources:
             - $ terraform import cloudflare_workers_script_subdomain.example '<account_id>/<script_name>'
     cloudflare_workflow:
         subCategory: ""
-        description: Accepted Permissions Workers Scripts ReadWorkers Scripts WriteWorkers Tail Read
+        description: Accepted Permissions Granular Workers Scripts ReadIndividual Workers AdminIndividual Workers Content Read-OnlyIndividual Workers EditorIndividual Workers Metadata Read-OnlyWorkers AdminWorkers Content Read-OnlyWorkers EditorWorkers Metadata Read-OnlyWorkers Scripts ReadWorkers Scripts WriteWorkers Tail Read
         name: cloudflare_workflow
         title: cloudflare_workflow Resource - Cloudflare
         examples:
@@ -9853,7 +10034,7 @@ resources:
             on_behalf: (Boolean) Use end-user OAuth credentials when connecting this server to the portal.
             secure_web_gateway: (Boolean) Route outbound MCP traffic through Zero Trust Secure Web Gateway.
             server_id: (String) Unique identifier for the MCP server.
-            servers: (Attributes Set) MCP servers attached to the portal and their portal-specific settings. (see below for nested schema)
+            servers: (Attributes List) MCP servers attached to the portal and their portal-specific settings. (see below for nested schema)
             updated_prompts: (Attributes List) Portal-specific prompt overrides. (see below for nested schema)
             updated_tools: (Attributes List) Portal-specific tool overrides. (see below for nested schema)
         importStatements:
@@ -9924,7 +10105,9 @@ resources:
             revocation_endpoint: (String)
             scope: (String)
             secure_web_gateway: (Boolean) Route outbound traffic to this MCP server through Zero Trust Secure Web Gateway.
-            status: (String)
+            status: |-
+                (String) Current sync state of the server
+                Available values: "waiting", "ready", "stale", "error".
             status_code: (Number) HTTP status code from the server
             token_endpoint: (String)
             token_endpoint_auth_method: (String)
@@ -10138,6 +10321,9 @@ resources:
             authorization_url: (String) URL used to generate the auth code used during token generation.
             auto_redirect_to_identity: (Boolean) When set to true, users skip the identity provider selection step during login. You must specify only one identity provider in allowed_idps.
             azure_ad: (Attributes) (see below for nested schema)
+            behavior: |-
+                (String) The behavior to apply to matching requests.
+                Available value: "public".
             bg_color: (String) The background color of the App Launcher page.
             button_color: (String) The background color of the log in button on the landing page.
             button_text_color: (String) The color of the text in the log in button on the landing page.
@@ -10231,8 +10417,10 @@ resources:
             okta: (Attributes) (see below for nested schema)
             operations: (Attributes) Whether or not this mapping applies to creates, updates, or deletes. (see below for nested schema)
             options_preflight_bypass: (Boolean) Allows options preflight requests to bypass Access authentication and go directly to the origin. Cannot turn on if cors_headers is set.
+            overrides: (Attributes List) Rules that override how Access handles requests to this destination. Each rule can make a matching path public, bypassing Access authentication. Overrides are supported for public destinations and Worker destinations. (see below for nested schema)
             password: (String, Sensitive) Password used to authenticate with the remote SCIM service.
             path_cookie_attribute: (Boolean) Enables cookie paths to scope an application's JWT to the application path. If disabled, the JWT will scope to the hostname by default
+            path_pattern: (String) The request path pattern to match. Wildcards (*) are supported, but each path segment may have at most one wildcard. Unlike the uri in public destinations, override path patterns do not implicitly cover subpaths; to do that, use a wildcard.
             policies: (Attributes List) The policies that Access applies to the application, in ascending order of precedence. Items can reference existing policies or create new policies exclusive to the application. (see below for nested schema)
             port: (Number) The port that the targets use for the chosen communication protocol. A port cannot be assigned to multiple protocols.
             port_range: (String) The port range of the destination. Can be a single port or a range of ports. When omitted, all ports will match.
@@ -10308,7 +10496,7 @@ resources:
             - $ terraform import cloudflare_zero_trust_access_application.example '<{accounts|zones}/{account_id|zone_id}>/<app_id>'
     cloudflare_zero_trust_access_custom_page:
         subCategory: ""
-        description: 'Accepted Permissions Access: Custom Pages ReadAccess: Custom Pages Write'
+        description: 'Accepted Permissions Access: Custom Pages ReadAccess: Custom Pages WriteZero Trust ReadZero Trust Write'
         name: cloudflare_zero_trust_access_custom_page
         title: cloudflare_zero_trust_access_custom_page Resource - Cloudflare
         examples:
@@ -10339,7 +10527,7 @@ resources:
             - $ terraform import cloudflare_zero_trust_access_custom_page.example '<account_id>/<custom_page_id>'
     cloudflare_zero_trust_access_group:
         subCategory: ""
-        description: 'Accepted Permissions Access: Organizations, Identity Providers, and Groups ReadAccess: Organizations, Identity Providers, and Groups Write'
+        description: 'Accepted Permissions Access: Groups ReadAccess: Groups WriteAccess: Organizations, Identity Providers, and Groups ReadAccess: Organizations, Identity Providers, and Groups WriteZero Trust ReadZero Trust Write'
         name: cloudflare_zero_trust_access_group
         title: cloudflare_zero_trust_access_group Resource - Cloudflare
         examples:
@@ -10421,7 +10609,7 @@ resources:
             - $ terraform import cloudflare_zero_trust_access_group.example '<{accounts|zones}/{account_id|zone_id}>/<group_id>'
     cloudflare_zero_trust_access_identity_provider:
         subCategory: ""
-        description: 'Accepted Permissions Access: Organizations, Identity Providers, and Groups ReadAccess: Organizations, Identity Providers, and Groups Write'
+        description: 'Accepted Permissions Access: Identity Providers ReadAccess: Identity Providers WriteAccess: Organizations, Identity Providers, and Groups ReadAccess: Organizations, Identity Providers, and Groups WriteIndividual Access Identity Provider AdminIndividual Access Identity Provider ReadZero Trust ReadZero Trust Write'
         name: cloudflare_zero_trust_access_identity_provider
         title: cloudflare_zero_trust_access_identity_provider Resource - Cloudflare
         examples:
@@ -10484,7 +10672,7 @@ resources:
             identity_update_behavior: |-
                 (String) Indicates how a SCIM event updates a user identity used for policy evaluation. Use "automatic" to automatically update a user's identity and augment it with fields from the SCIM user resource. Use "reauth" to force re-authentication on group membership updates, user identity update will only occur after successful re-authentication. With "reauth" identities will not contain fields from the SCIM user resource. With "no_action" identities will not be changed by SCIM updates in any way and users will not be prompted to reauthenticate.
                 Available values: "automatic", "reauth", "no_action".
-            idp_public_certs: (List of String) X509 certificate to verify the signature in the SAML authentication response
+            idp_public_certs: (List of String) X509 certificate to verify the signature in the SAML authentication response. Mutually exclusive with metadata_url.
             is_current: (Boolean) Indicates whether this is the currently active certificate
             issuer_url: (String) The issuer URL from the Duo Generic OIDC Relying Party metadata.
             login_page_auto_prompt: (Boolean) When enabled, the Access login page automatically prompts the user to authenticate with a passkey.
@@ -10493,6 +10681,7 @@ resources:
                 When the constructed SSO URL would exceed this length, the RelayState
                 is stored server-side and a short nonce is passed to the IdP instead.
                 Set this if your IdP enforces a URL length limit.
+            metadata_url: (String) HTTPS URL of the IdP's SAML metadata document from which Access reads the signing certificates used to verify SAML authentication responses. Mutually exclusive with idp_public_certs.
             name: (String) The name of the identity provider, shown to users on the login page.
             not_after: (String) Certificate expiration date. Certificates are automatically rotated 30 days before expiration.
             okta_account: (String) Your okta account url
@@ -10535,6 +10724,7 @@ resources:
             - $ terraform import cloudflare_zero_trust_access_identity_provider.example '<{accounts|zones}/{account_id|zone_id}>/<identity_provider_id>'
     cloudflare_zero_trust_access_infrastructure_target:
         subCategory: ""
+        description: Accepted Permissions Zero Trust ReadZero Trust Write
         name: cloudflare_zero_trust_access_infrastructure_target
         title: cloudflare_zero_trust_access_infrastructure_target Resource - Cloudflare
         examples:
@@ -10579,7 +10769,7 @@ resources:
             - $ terraform import cloudflare_zero_trust_access_infrastructure_target.example '<account_id>/<target_id>'
     cloudflare_zero_trust_access_key_configuration:
         subCategory: ""
-        description: 'Accepted Permissions Access: Organizations, Identity Providers, and Groups ReadAccess: Organizations, Identity Providers, and Groups Write'
+        description: 'Accepted Permissions Access: Keys ReadAccess: Keys WriteAccess: Organizations, Identity Providers, and Groups ReadAccess: Organizations, Identity Providers, and Groups WriteZero Trust ReadZero Trust Write'
         name: cloudflare_zero_trust_access_key_configuration
         title: cloudflare_zero_trust_access_key_configuration Resource - Cloudflare
         examples:
@@ -10599,7 +10789,7 @@ resources:
             - $ terraform import cloudflare_zero_trust_access_key_configuration.example '<account_id>'
     cloudflare_zero_trust_access_mtls_certificate:
         subCategory: ""
-        description: 'Accepted Permissions Access: Mutual TLS Certificates ReadAccess: Mutual TLS Certificates Write'
+        description: 'Accepted Permissions Access: Mutual TLS Certificates ReadAccess: Mutual TLS Certificates WriteZero Trust ReadZero Trust Write'
         name: cloudflare_zero_trust_access_mtls_certificate
         title: cloudflare_zero_trust_access_mtls_certificate Resource - Cloudflare
         examples:
@@ -10626,7 +10816,7 @@ resources:
             - $ terraform import cloudflare_zero_trust_access_mtls_certificate.example '<{accounts|zones}/{account_id|zone_id}>/<certificate_id>'
     cloudflare_zero_trust_access_mtls_hostname_settings:
         subCategory: ""
-        description: 'Accepted Permissions Access: Mutual TLS Certificates ReadAccess: Mutual TLS Certificates Write'
+        description: 'Accepted Permissions Access: Mutual TLS Certificates ReadAccess: Mutual TLS Certificates WriteZero Trust ReadZero Trust Write'
         name: cloudflare_zero_trust_access_mtls_hostname_settings
         title: cloudflare_zero_trust_access_mtls_hostname_settings Resource - Cloudflare
         examples:
@@ -10653,7 +10843,7 @@ resources:
             - $ terraform import cloudflare_zero_trust_access_mtls_hostname_settings.example '<{accounts|zones}/{account_id|zone_id}>'
     cloudflare_zero_trust_access_policy:
         subCategory: ""
-        description: 'Accepted Permissions Access: Apps and Policies ReadAccess: Apps and Policies Write'
+        description: 'Accepted Permissions Access: Apps and Policies ReadAccess: Apps and Policies WriteAccess: Policies ReadAccess: Policies WriteIndividual Access Policy AdminIndividual Access Policy ReadZero Trust ReadZero Trust Write'
         name: cloudflare_zero_trust_access_policy
         title: cloudflare_zero_trust_access_policy Resource - Cloudflare
         examples:
@@ -10801,7 +10991,7 @@ resources:
             - $ terraform import cloudflare_zero_trust_access_policy.example '<account_id>/<policy_id>'
     cloudflare_zero_trust_access_service_token:
         subCategory: ""
-        description: 'Accepted Permissions Access: Service Tokens ReadAccess: Service Tokens Write'
+        description: 'Accepted Permissions Access: Service Tokens ReadAccess: Service Tokens WriteIndividual Access Service Token AdminIndividual Access Service Token ReadZero Trust ReadZero Trust Write'
         name: cloudflare_zero_trust_access_service_token
         title: cloudflare_zero_trust_access_service_token Resource - Cloudflare
         examples:
@@ -10838,7 +11028,7 @@ resources:
             - $ terraform import cloudflare_zero_trust_access_service_token.example '<{accounts|zones}/{account_id|zone_id}>/<service_token_id>'
     cloudflare_zero_trust_access_short_lived_certificate:
         subCategory: ""
-        description: 'Accepted Permissions Access: Apps and Policies ReadAccess: Apps and Policies Write'
+        description: 'Accepted Permissions Access: Apps ReadAccess: Apps WriteAccess: Apps and Policies ReadAccess: Apps and Policies WriteIndividual Access App AdminIndividual Access App ReadZero Trust ReadZero Trust Write'
         name: cloudflare_zero_trust_access_short_lived_certificate
         title: cloudflare_zero_trust_access_short_lived_certificate Resource - Cloudflare
         examples:
@@ -10859,6 +11049,7 @@ resources:
             - $ terraform import cloudflare_zero_trust_access_short_lived_certificate.example '<{accounts|zones}/{account_id|zone_id}>/<app_id>'
     cloudflare_zero_trust_access_tag:
         subCategory: ""
+        description: 'Accepted Permissions Access: Apps and Policies ReadAccess: Apps and Policies WriteAccess: Tags ReadAccess: Tags WriteZero Trust ReadZero Trust Write'
         name: cloudflare_zero_trust_access_tag
         title: cloudflare_zero_trust_access_tag Resource - Cloudflare
         examples:
@@ -10876,7 +11067,7 @@ resources:
             - $ terraform import cloudflare_zero_trust_access_tag.example '<account_id>/<tag_name>'
     cloudflare_zero_trust_casb_finding_type:
         subCategory: ""
-        description: Accepted Permissions Zero Trust ReadZero Trust Write
+        description: Accepted Permissions CASB ReadCASB WriteZero Trust ReadZero Trust Write
         name: cloudflare_zero_trust_casb_finding_type
         title: cloudflare_zero_trust_casb_finding_type Resource - Cloudflare
         examples:
@@ -11025,20 +11216,20 @@ resources:
                 }
         argumentDocs:
             account_id: (String) Cloudflare account identifier.
-            admin_api_key: (String, Sensitive, Write-only) OpenAI Admin API key with api.management.read access. This value is write-only and is never persisted to Terraform state.
+            admin_api_key: (String, Sensitive) OpenAI Admin API key with api.management.read access. This value is write-only and is never persisted to Terraform state.
             administrator_email: (String) A Google Workspace super administrator email address.
             anthropic: (Attributes) Anthropic integration configuration. (see below for nested schema)
             anthropic_admin_api_key: (Attributes) Authenticate with an Anthropic Admin API key. (see below for nested schema)
             anthropic_compliance_api_key: (Attributes) Authenticate with an Anthropic Compliance API key. (see below for nested schema)
             anthropic_workspace_api_key: (Attributes) Authenticate with an Anthropic Workspace API key. (see below for nested schema)
-            api_key: (String, Sensitive, Write-only) Anthropic Admin API key. This value is write-only and is never persisted to Terraform state.
+            api_key: (String, Sensitive) Anthropic Admin API key. This value is write-only and is never persisted to Terraform state.
             aws: (Attributes) AWS integration configuration. (see below for nested schema)
             aws_iam_role: (Attributes) Authenticate by delegating to a cross-account IAM role. (see below for nested schema)
             box: (Attributes) Box integration configuration. (see below for nested schema)
             box_server_authentication: (Attributes) Authenticate with Box server authentication. Before creating the integration, add the Cloudflare CASB application in Box Admin Console > Integrations > Platform Apps Manager > Server Authentication Apps using client ID puaghckpy0578r8p6f3g0rf860unup4r. (see below for nested schema)
             chatgpt_compliance_api_key: (Attributes) Authenticate with an OpenAI Compliance API key. Requires an Enterprise plan. (see below for nested schema)
             chatgpt_standard_api_key: (Attributes) Authenticate with an OpenAI Admin API key. (see below for nested schema)
-            compliance_api_key: (String, Sensitive, Write-only) Anthropic Compliance API key. This value is write-only and is never persisted to Terraform state.
+            compliance_api_key: (String, Sensitive) Anthropic Compliance API key. This value is write-only and is never persisted to Terraform state.
             dlp_profiles: (Set of String) DLP profile IDs to associate with the integration.
             enterprise_id: (String) Box Enterprise ID from Admin Console > Accounts & Billing.
             external_id: (String) External ID required when assuming the IAM role.
@@ -11052,11 +11243,11 @@ resources:
             organization_id: (String) OpenAI Organization ID.
             paused: (Boolean) Whether the integration is paused.
             permissions: (Set of String) Permission scopes granted to the integration.
-            project_api_key: (String, Sensitive, Write-only) OpenAI Project API key, used for DLP. This value is write-only and is never persisted to Terraform state.
+            project_api_key: (String, Sensitive) OpenAI Project API key, used for DLP. This value is write-only and is never persisted to Terraform state.
             project_id: (String) OpenAI Project ID, used for DLP.
             role_arn: (String) ARN of the cross-account IAM role Cloudflare will assume.
             secrets_digest: (String) Secure digest of the confidential arguments. Managed by the provider.
-            service_account_key_json: (String, Sensitive, Write-only) Contents of a Google service account JSON key file. This value is write-only and is never persisted to Terraform state.
+            service_account_key_json: (String, Sensitive) Contents of a Google service account JSON key file. This value is write-only and is never persisted to Terraform state.
             tenant_id: (String) Organization ID. Auto-extracted from the key if not provided.
             use_cases: (Set of String) Use cases to enroll the integration in.
             workspace_id: (String) OpenAI Workspace ID for compliance data.
@@ -11066,7 +11257,7 @@ resources:
               $ terraform import cloudflare_zero_trust_casb_integration.example '<account_id>/<id>'
     cloudflare_zero_trust_casb_policy:
         subCategory: ""
-        description: Accepted Permissions Zero Trust ReadZero Trust Write
+        description: Accepted Permissions CASB ReadCASB WriteZero Trust ReadZero Trust Write
         name: cloudflare_zero_trust_casb_policy
         title: cloudflare_zero_trust_casb_policy Resource - Cloudflare
         examples:
@@ -11126,7 +11317,7 @@ resources:
             - $ terraform import cloudflare_zero_trust_casb_policy.example '<account_id>/<policy_id>'
     cloudflare_zero_trust_casb_webhook:
         subCategory: ""
-        description: Accepted Permissions Zero Trust ReadZero Trust Write
+        description: Accepted Permissions CASB ReadCASB WriteZero Trust ReadZero Trust Write
         name: cloudflare_zero_trust_casb_webhook
         title: cloudflare_zero_trust_casb_webhook Resource - Cloudflare
         examples:
@@ -11517,6 +11708,16 @@ resources:
                   "allow_mode_switch": true,
                   "allow_updates": true,
                   "allowed_to_leave": true,
+                  "always_exclude": [
+                    {
+                      "foo": "bar"
+                    }
+                  ],
+                  "always_include": [
+                    {
+                      "foo": "bar"
+                    }
+                  ],
                   "auto_connect": 0,
                   "browser_extension_config": {
                     "proxy_control": "unlocked",
@@ -11533,6 +11734,7 @@ resources:
                     }
                   ],
                   "enable_device_credential_authentication": false,
+                  "enable_netbt": false,
                   "enabled": true,
                   "exclude": [
                     {
@@ -11541,6 +11743,15 @@ resources:
                     }
                   ],
                   "exclude_office_ips": true,
+                  "fallback_domains": [
+                    {
+                      "description": "Domain bypass for local development",
+                      "dns_server": [
+                        "1.1.1.1"
+                      ],
+                      "suffix": "example.com"
+                    }
+                  ],
                   "global_acceleration": {
                     "allow_manual_override": true,
                     "api_endpoints": [
@@ -11573,6 +11784,9 @@ resources:
                     "mode": "proxy",
                     "port": 3000
                   },
+                  "speed_test_settings": {
+                    "foo": "bar"
+                  },
                   "support_url": "https://1.1.1.1/help",
                   "switch_locked": true,
                   "tunnel_protocol": "wireguard",
@@ -11592,6 +11806,8 @@ resources:
             allow_updates: (Boolean) Whether to receive update notifications when a new version of the client is available.
             allowed: (List of String) List of virtual network IDs the device is allowed to access. When virtual_networks is set, at least one entry is required.
             allowed_to_leave: (Boolean) Whether to allow devices to leave the organization.
+            always_exclude: (List of Map of String, Deprecated) Deprecated and unused. This field is ignored by the server.
+            always_include: (List of Map of String, Deprecated) Deprecated and unused. This field is ignored by the server.
             api_endpoints: (List of String) IP:port entries for the API endpoints.
             auto_connect: (Number) The amount of time in seconds to reconnect after having been disabled.
             autoswitch: (Boolean) Automatically switch Global Acceleration regions based on device location. Defaults to false when not provided.
@@ -11603,6 +11819,7 @@ resources:
             dns_search_suffixes: (Attributes List) List of DNS search suffixes to apply to clients. Suffixes are evaluated in order. Use an empty array to clear. (see below for nested schema)
             dns_server: (List of String) A list of IP addresses to handle domain resolution.
             enable_device_credential_authentication: (Boolean) Determines whether the WARP client can silently reauthenticate the user with device credentials (Microsoft Entra) instead of prompting for browser-based reauthentication.
+            enable_netbt: (Boolean) Determines whether NetBIOS over TCP/IP (NetBT) is enabled on the WARP tunnel interface. (Windows only). NetBT is disabled by default for security reasons.
             enabled: (Boolean) Whether the policy will be applied to matching devices.
             exclude: (Attributes List) List of routes excluded in the WARP client's tunnel. Both 'exclude' and 'include' cannot be set in the same request. (see below for nested schema)
             exclude_office_ips: (Boolean) Whether to add Microsoft IPs to Split Tunnel exclusions.
@@ -11612,8 +11829,8 @@ resources:
             host: (String) The domain name to exclude from the tunnel. If host is present, address must not be present.
             id: (String) The ID of this resource.
             include: (Attributes List) List of routes included in the WARP client's tunnel. Both 'exclude' and 'include' cannot be set in the same request. (see below for nested schema)
-            lan_allow_minutes: (Number) The amount of time in minutes a user is allowed access to their LAN. A value of 0 will allow LAN access until the next WARP reconnection, such as a reboot or a laptop waking from sleep. Note that this field is omitted from the response if null or unset.
-            lan_allow_subnet_size: (Number) The size of the subnet for the local access network. Note that this field is omitted from the response if null or unset.
+            lan_allow_minutes: (Number) The amount of time in minutes a user is allowed access to their LAN. A value of 0 will allow LAN access until the next WARP reconnection, such as a reboot or a laptop waking from sleep. Set to null to unset.
+            lan_allow_subnet_size: (Number) The size of the subnet for the local access network. Set to null to unset.
             masque_endpoints: (List of String) IP:port entries for the MASQUE tunnel endpoints. Either wireguard_endpoints or masque_endpoints must be provided.
             match: '(String) The wirefilter expression to match devices. Available values: "identity.email", "identity.groups.id", "identity.groups.name", "identity.groups.email", "identity.service_token_uuid", "identity.saml_attributes", "network", "os.name", "os.version", "device.tags".'
             mode: (String) The mode to run the WARP client under.
@@ -11622,7 +11839,7 @@ resources:
             port: (Number) The port number when used with proxy mode.
             precedence: (Number) The precedence of the policy. Lower values indicate higher precedence. Policies will be evaluated in ascending order of this field.
             profile_type: |-
-                (String) The client type to which the device settings profile applies. This field is set when the profile is created and cannot be changed.
+                (String) The client type to which the device settings profile applies. This field is set when the profile is created, cannot be changed, and is ignored on updates.
                 Available values: "warp", "browser_extension".
             proxy_control: |-
                 (String) Whether the user may disable the browser extension proxy.
@@ -11631,6 +11848,7 @@ resources:
             register_interface_ip_with_dns: (Boolean) Determines if the operating system will register WARP's local interface IP with your on-premises DNS server.
             sccm_vpn_boundary_support: (Boolean) Determines whether the WARP client indicates to SCCM that it is inside a VPN boundary. (Windows only).
             service_mode_v2: (Attributes) (see below for nested schema)
+            speed_test_settings: (Map of String, Deprecated) Deprecated and unused. This field is ignored by the server.
             suffix: (String) The DNS search suffix to append when resolving short hostnames.
             support_url: (String) The URL to launch when the Send Feedback button is clicked.
             switch_locked: (Boolean) Whether to allow the user to turn off the WARP switch and disconnect the client.
@@ -11664,8 +11882,8 @@ resources:
                 }
         argumentDocs:
             account_id: (String)
-            description: (String) A description of the fallback domain, displayed in the client UI.
-            dns_server: (List of String) A list of IP addresses to handle domain resolution.
+            description: (String) A description of the fallback domain, displayed in the client UI. Null is treated as an empty description.
+            dns_server: (List of String) A list of IP addresses to handle domain resolution. Null is treated as an empty list.
             domains: (Attributes Set) (see below for nested schema)
             id: (String) The ID of this resource.
             policy_id: (String)
@@ -11685,8 +11903,19 @@ resources:
                   "allow_mode_switch": true,
                   "allow_updates": true,
                   "allowed_to_leave": true,
+                  "always_exclude": [
+                    {
+                      "foo": "bar"
+                    }
+                  ],
+                  "always_include": [
+                    {
+                      "foo": "bar"
+                    }
+                  ],
                   "auto_connect": 0,
                   "captive_portal": 180,
+                  "description": "Policy for test teams.",
                   "disable_auto_fallback": true,
                   "dns_search_suffixes": [
                     {
@@ -11695,6 +11924,7 @@ resources:
                     }
                   ],
                   "enable_device_credential_authentication": false,
+                  "enable_netbt": false,
                   "exclude": [
                     {
                       "address": "192.0.2.0/24",
@@ -11730,6 +11960,9 @@ resources:
                     "mode": "proxy",
                     "port": 3000
                   },
+                  "speed_test_settings": {
+                    "foo": "bar"
+                  },
                   "support_url": "https://1.1.1.1/help",
                   "switch_locked": true,
                   "tunnel_protocol": "wireguard",
@@ -11749,16 +11982,19 @@ resources:
             allow_updates: (Boolean) Whether to receive update notifications when a new version of the client is available.
             allowed: (List of String) List of virtual network IDs the device is allowed to access. When virtual_networks is set, at least one entry is required.
             allowed_to_leave: (Boolean) Whether to allow devices to leave the organization.
+            always_exclude: (List of Map of String, Deprecated) Deprecated and unused. This field is ignored by the server.
+            always_include: (List of Map of String, Deprecated) Deprecated and unused. This field is ignored by the server.
             api_endpoints: (List of String) IP:port entries for the API endpoints.
             auto_connect: (Number) The amount of time in seconds to reconnect after having been disabled.
             autoswitch: (Boolean) Automatically switch Global Acceleration regions based on device location. Defaults to false when not provided.
             captive_portal: (Number) Turn on the captive portal after the specified amount of time.
             default: (Boolean) Whether the policy will be applied to matching devices.
-            description: (String) A description of the DNS search suffix.
+            description: (String) A description of the profile. Set to null to unset.
             disable_auto_fallback: (Boolean) If the dns_server field of a fallback domain is not present, the client will fall back to a best guess of the default/system DNS resolvers unless this policy option is set to true.
             dns_search_suffixes: (Attributes List) List of DNS search suffixes to apply to clients. Suffixes are evaluated in order. Use an empty array to clear. (see below for nested schema)
             dns_server: (List of String) A list of IP addresses to handle domain resolution.
             enable_device_credential_authentication: (Boolean) Determines whether the WARP client can silently reauthenticate the user with device credentials (Microsoft Entra) instead of prompting for browser-based reauthentication.
+            enable_netbt: (Boolean) Determines whether NetBIOS over TCP/IP (NetBT) is enabled on the WARP tunnel interface. (Windows only). NetBT is disabled by default for security reasons.
             enabled: (Boolean) Whether the policy will be applied to matching devices.
             exclude: (Attributes List) List of routes excluded in the WARP client's tunnel. Both 'exclude' and 'include' cannot be set in the same request. (see below for nested schema)
             exclude_office_ips: (Boolean) Whether to add Microsoft IPs to Split Tunnel exclusions.
@@ -11768,24 +12004,25 @@ resources:
             host: (String) The domain name to exclude from the tunnel. If host is present, address must not be present.
             id: (String) The ID of this resource.
             include: (Attributes List) List of routes included in the WARP client's tunnel. Both 'exclude' and 'include' cannot be set in the same request. (see below for nested schema)
-            lan_allow_minutes: (Number) The amount of time in minutes a user is allowed access to their LAN. A value of 0 will allow LAN access until the next WARP reconnection, such as a reboot or a laptop waking from sleep. Note that this field is omitted from the response if null or unset.
-            lan_allow_subnet_size: (Number) The size of the subnet for the local access network. Note that this field is omitted from the response if null or unset.
+            lan_allow_minutes: (Number) The amount of time in minutes a user is allowed access to their LAN. A value of 0 will allow LAN access until the next WARP reconnection, such as a reboot or a laptop waking from sleep. Set to null to unset.
+            lan_allow_subnet_size: (Number) The size of the subnet for the local access network. Set to null to unset.
             masque_endpoints: (List of String) IP:port entries for the MASQUE tunnel endpoints. Either wireguard_endpoints or masque_endpoints must be provided.
             mode: (String) The mode to run the WARP client under.
             policy_id: (String)
             port: (Number) The port number when used with proxy mode.
             profile_type: |-
-                (String) The client type to which the device settings profile applies. This field is set when the profile is created and cannot be changed.
+                (String) The client type to which the device settings profile applies. This field is set when the profile is created, cannot be changed, and is ignored on updates.
                 Available values: "warp", "browser_extension".
             register_interface_ip_with_dns: (Boolean) Determines if the operating system will register WARP's local interface IP with your on-premises DNS server.
             sccm_vpn_boundary_support: (Boolean) Determines whether the WARP client indicates to SCCM that it is inside a VPN boundary. (Windows only).
             service_mode_v2: (Attributes) (see below for nested schema)
+            speed_test_settings: (Map of String, Deprecated) Deprecated and unused. This field is ignored by the server.
             suffix: (String) The DNS search suffix to append when resolving short hostnames.
             support_url: (String) The URL to launch when the Send Feedback button is clicked.
             switch_locked: (Boolean) Whether to allow the user to turn off the WARP switch and disconnect the client.
             tunnel_protocol: (String) Determines which tunnel protocol to use.
             uninstall_protection: (Boolean) Determines whether uninstalling the WARP client requires an override code. (Windows only).
-            virtual_networks: (Attributes) Virtual network access settings for the device. (see below for nested schema)
+            virtual_networks: (Attributes) Virtual network access settings for the device. Both allowed and default are required when configuring virtual_networks for the first time; either may be omitted when updating an existing configuration. (see below for nested schema)
             wireguard_endpoints: (List of String) IP:port entries for the WireGuard tunnel endpoints. Either wireguard_endpoints or masque_endpoints must be provided.
         importStatements:
             - $ terraform import cloudflare_zero_trust_device_default_profile.example '<account_id>'
@@ -11827,8 +12064,8 @@ resources:
                 }
         argumentDocs:
             account_id: (String)
-            description: (String) A description of the fallback domain, displayed in the client UI.
-            dns_server: (List of String) A list of IP addresses to handle domain resolution.
+            description: (String) A description of the fallback domain, displayed in the client UI. Null is treated as an empty description.
+            dns_server: (List of String) A list of IP addresses to handle domain resolution. Null is treated as an empty list.
             domains: (Attributes Set) (see below for nested schema)
             id: (String) The ID of this resource.
             suffix: (String) The domain suffix to match when resolving locally.
@@ -11836,6 +12073,7 @@ resources:
             - $ terraform import cloudflare_zero_trust_device_default_profile_local_domain_fallback.example '<account_id>'
     cloudflare_zero_trust_device_deployment_groups:
         subCategory: ""
+        description: Accepted Permissions Zero Trust ReadZero Trust Write
         name: cloudflare_zero_trust_device_deployment_groups
         title: cloudflare_zero_trust_device_deployment_groups Resource - Cloudflare
         examples:
@@ -12003,7 +12241,7 @@ resources:
             cn: (String) Common Name that is protected by the certificate.
             compliance_status: |-
                 (String) Compliance Status.
-                Available values: "compliant", "noncompliant", "unknown", "notapplicable", "ingraceperiod", "error".
+                Available values: "compliant", "noncompliant", "unknown", "notapplicable", "ingraceperiod", "error", "conflict", "configmanager".
             connection_id: (String) Posture Integration ID.
             count_operator: |-
                 (String) Count Operator.
@@ -12097,9 +12335,11 @@ resources:
             external_emergency_signal_url: (String) The HTTPS URL from which to fetch the emergency disconnect signal. Must use HTTPS and have an IPv4 or IPv6 address as the host.
             gateway_proxy_enabled: (Boolean) Enable gateway proxy filtering on TCP.
             gateway_udp_proxy_enabled: (Boolean) Enable gateway proxy filtering on UDP.
+            id: (String) The ID of this resource.
             root_certificate_installation_enabled: (Boolean) Enable installation of cloudflare managed root certificate.
             use_zt_virtual_ip: (Boolean) Enable using CGNAT virtual IPv4.
-        importStatements: []
+        importStatements:
+            - $ terraform import cloudflare_zero_trust_device_settings.example '<account_id>'
     cloudflare_zero_trust_device_subnet:
         subCategory: ""
         description: Accepted Permissions Cloudflare One Networks ReadCloudflare One Networks Write
@@ -12901,6 +13141,7 @@ resources:
             - $ terraform import cloudflare_zero_trust_dns_location.example '<account_id>/<location_id>'
     cloudflare_zero_trust_gateway_certificate:
         subCategory: ""
+        description: Accepted Permissions Zero Trust ReadZero Trust Write
         name: cloudflare_zero_trust_gateway_certificate
         title: cloudflare_zero_trust_gateway_certificate Resource - Cloudflare
         examples:
@@ -12908,6 +13149,7 @@ resources:
               manifest: |-
                 {
                   "account_id": "699d98642c564d2e855e9661899b7252",
+                  "region": "wnam",
                   "validity_period_days": 1826
                 }
         argumentDocs:
@@ -12924,17 +13166,18 @@ resources:
             in_use: (Boolean) Indicate whether Gateway TLS interception uses this certificate (read-only). You cannot set this value directly. To configure interception, use the Gateway configuration setting named certificate (read-only).
             issuer_org: (String) Indicate the organization that issued the certificate (read-only).
             issuer_raw: (String) Provide the entire issuer field of the certificate (read-only).
-            region: (String) Indicate the read-only region the certificate authority's key material is pinned to. Omitted for certificates that were created without a region.
+            region: '(String) Pin the generated certificate authority''s key material to one of the account''s selected Data Localization Suite regions. Important: This field is only settable during certificate creation. Certificates become immutable after creation - use the /activate and /deactivate endpoints to manage certificate lifecycle.'
             type: |-
                 (String) Indicate the read-only certificate type, BYO-PKI (custom) or Gateway-managed.
                 Available values: "custom", "gateway_managed".
             updated_at: (String)
             uploaded_on: (String)
-            validity_period_days: '(Number) Sets the certificate validity period in days (range: 1-10,950 days / ~30 years). Defaults to 1,825 days (5 years). Important: This field is only settable during the certificate creation.  Certificates becomes immutable after creation - use the /activate and /deactivate endpoints to manage certificate lifecycle.'
+            validity_period_days: '(Number) Sets the certificate validity period in days (range: 1-10,950 days / ~30 years). Defaults to 1,825 days (5 years). Important: This field is only settable during the certificate creation. Certificates becomes immutable after creation - use the /activate and /deactivate endpoints to manage certificate lifecycle.'
         importStatements:
             - $ terraform import cloudflare_zero_trust_gateway_certificate.example '<account_id>/<certificate_id>'
     cloudflare_zero_trust_gateway_logging:
         subCategory: ""
+        description: Accepted Permissions Zero Trust ReadZero Trust Write
         name: cloudflare_zero_trust_gateway_logging
         title: cloudflare_zero_trust_gateway_logging Resource - Cloudflare
         examples:
@@ -12999,6 +13242,7 @@ resources:
             - $ terraform import cloudflare_zero_trust_gateway_pacfile.example '<account_id>/<pacfile_id>'
     cloudflare_zero_trust_gateway_policy:
         subCategory: ""
+        description: Accepted Permissions Zero Trust ReadZero Trust Write
         name: cloudflare_zero_trust_gateway_policy
         title: cloudflare_zero_trust_gateway_policy Resource - Cloudflare
         examples:
@@ -13182,9 +13426,9 @@ resources:
             egress: (Attributes) Configure how Gateway Proxy traffic egresses. You can enable this setting for rules with Egress actions and filters, or omit it to indicate local egress via WARP IPs. Settable only for egress rules. (see below for nested schema)
             enabled: (Boolean) Specify whether the rule is enabled.
             enforce: (Boolean) Enable session enforcement.
-            expiration: (Attributes) Defines the expiration time stamp and default duration of a DNS policy. Takes precedence over the policy's schedule configuration, if any. This  does not apply to HTTP or network policies. Settable only for dns rules. (see below for nested schema)
+            expiration: (Attributes) Defines the expiration time stamp and default duration of a DNS policy. Takes precedence over the policy's schedule configuration, if any. This does not apply to HTTP or network policies. Settable only for dns rules. (see below for nested schema)
             expired: (Boolean) Indicates whether the policy is expired.
-            expires_at: (String) Show the timestamp when the policy expires and stops applying.  The value must follow RFC 3339 and include a UTC offset.  The system accepts non-zero offsets but converts them to the equivalent UTC+00:00  value and returns timestamps with a trailing Z. Expiration policies ignore client  timezones and expire globally at the specified expires_at time.
+            expires_at: (String) Show the timestamp when the policy expires and stops applying. The value must follow RFC 3339 and include a UTC offset. The system accepts non-zero offsets but converts them to the equivalent UTC+00:00 value and returns timestamps with a trailing Z. Expiration policies ignore client timezones and expire globally at the specified expires_at time.
             fallback: |-
                 (String) Specify the fallback behavior to apply when the internal DNS response code differs from 'NOERROR' or when the response data contains only CNAME records for 'A' or 'AAAA' queries.
                 Available values: "none", "public_dns".
@@ -13259,6 +13503,7 @@ resources:
             - $ terraform import cloudflare_zero_trust_gateway_policy.example '<account_id>/<rule_id>'
     cloudflare_zero_trust_gateway_proxy_endpoint:
         subCategory: ""
+        description: Accepted Permissions Zero Trust ReadZero Trust Write
         name: cloudflare_zero_trust_gateway_proxy_endpoint
         title: cloudflare_zero_trust_gateway_proxy_endpoint Resource - Cloudflare
         examples:
@@ -13284,6 +13529,7 @@ resources:
             - $ terraform import cloudflare_zero_trust_gateway_proxy_endpoint.example '<account_id>/<proxy_endpoint_id>'
     cloudflare_zero_trust_gateway_settings:
         subCategory: ""
+        description: Accepted Permissions Zero Trust ReadZero Trust Write
         name: cloudflare_zero_trust_gateway_settings
         title: cloudflare_zero_trust_gateway_settings Resource - Cloudflare
         examples:
@@ -13350,6 +13596,16 @@ resources:
                     "protocol_detection": {
                       "enabled": true
                     },
+                    "regions": {
+                      "wnam": {
+                        "certificate": {
+                          "id": "d1b364c5-1311-466e-a194-f0e943e0799f"
+                        },
+                        "tls_decrypt": {
+                          "enabled": true
+                        }
+                      }
+                    },
                     "sandbox": {
                       "enabled": true,
                       "fallback_action": "allow"
@@ -13402,6 +13658,7 @@ resources:
             notification_settings: (Attributes) Configure the message the user's device shows during an antivirus scan. (see below for nested schema)
             protocol_detection: (Attributes) Specify whether to detect protocols from the initial bytes of client traffic. (see below for nested schema)
             read_only: (Boolean) Indicate that this setting was shared via the Orgs API and read only for the current account.
+            regions: (Attributes Map) Specify per-region TLS interception and certificate settings for Gateway, keyed by Data Localization Suite region key. Relies on the Zero Trust account region setting  (GET/PUT /accounts/{account_id}/zerotrust/region) - the account must select a region before Gateway applies these settings for it. (see below for nested schema)
             sandbox: (Attributes) Specify whether to enable the sandbox. (see below for nested schema)
             settings: (Attributes) Specify account settings. (see below for nested schema)
             source_account: (String) Indicate the account tag of the account that shared this setting.
@@ -13417,6 +13674,7 @@ resources:
             - $ terraform import cloudflare_zero_trust_gateway_settings.example '<account_id>'
     cloudflare_zero_trust_list:
         subCategory: ""
+        description: Accepted Permissions Zero Trust ReadZero Trust Write
         name: cloudflare_zero_trust_list
         title: cloudflare_zero_trust_list Resource - Cloudflare
         examples:
@@ -13479,7 +13737,7 @@ resources:
             - $ terraform import cloudflare_zero_trust_network_hostname_route.example '<account_id>/<hostname_route_id>'
     cloudflare_zero_trust_organization:
         subCategory: ""
-        description: 'Accepted Permissions Access: Organizations, Identity Providers, and Groups ReadAccess: Organizations, Identity Providers, and Groups RevokeAccess: Organizations, Identity Providers, and Groups Write'
+        description: 'Accepted Permissions Access: Organizations ReadAccess: Organizations RevokeAccess: Organizations WriteAccess: Organizations, Identity Providers, and Groups ReadAccess: Organizations, Identity Providers, and Groups RevokeAccess: Organizations, Identity Providers, and Groups WriteZero Trust ReadZero Trust Write'
         name: cloudflare_zero_trust_organization
         title: cloudflare_zero_trust_organization Resource - Cloudflare
         examples:
@@ -13597,7 +13855,7 @@ resources:
             - $ terraform import cloudflare_zero_trust_organization.example '<account_id>'
     cloudflare_zero_trust_organization_trust_settings:
         subCategory: ""
-        description: 'Accepted Permissions Access: Organizations, Identity Providers, and Groups ReadAccess: Organizations, Identity Providers, and Groups RevokeAccess: Organizations, Identity Providers, and Groups Write'
+        description: 'Accepted Permissions Access: Organizations ReadAccess: Organizations RevokeAccess: Organizations WriteAccess: Organizations, Identity Providers, and Groups ReadAccess: Organizations, Identity Providers, and Groups RevokeAccess: Organizations, Identity Providers, and Groups WriteZero Trust ReadZero Trust Write'
         name: cloudflare_zero_trust_organization_trust_settings
         title: cloudflare_zero_trust_organization_trust_settings Resource - Cloudflare
         examples:
@@ -13678,19 +13936,23 @@ resources:
             - name: example_zero_trust_risk_behavior
               manifest: |-
                 {
-                  "account_id": "account_id",
+                  "account_id": "0ee7ea44703746e777422a5a11d797b9",
                   "behaviors": {
                     "foo": {
                       "enabled": true,
+                      "points": 50,
                       "risk_level": "info"
                     }
                   }
                 }
         argumentDocs:
             account_id: (String)
-            behaviors: (Attributes Map) (see below for nested schema)
-            enabled: (Boolean)
-            risk_level: '(String) Available values: "info", "low", "medium", "high".'
+            behaviors: (Attributes Map) Settings for each behavior to update, keyed by behavior ID. (see below for nested schema)
+            enabled: (Boolean) Whether the behavior counts toward the risk score.
+            points: (Number) Risk score points of the behavior. A null value is the same as an omitted value.
+            risk_level: |-
+                (String) Risk level of a behavior or an event.
+                Available values: "info", "low", "medium", "high".
         importStatements: []
     cloudflare_zero_trust_risk_scoring_integration:
         subCategory: ""
@@ -13722,7 +13984,7 @@ resources:
             - $ terraform import cloudflare_zero_trust_risk_scoring_integration.example '<account_id>/<integration_id>'
     cloudflare_zero_trust_tunnel_cloudflared:
         subCategory: ""
-        description: 'Accepted Permissions Cloudflare One Connector: cloudflared ReadCloudflare One Connector: cloudflared WriteCloudflare One Connectors ReadCloudflare One Connectors WriteCloudflare Tunnel ReadCloudflare Tunnel Write'
+        description: 'Accepted Permissions Cloudflare One Connector: cloudflared ReadCloudflare One Connector: cloudflared WriteCloudflare One Connectors ReadCloudflare One Connectors WriteCloudflare Tunnel ReadCloudflare Tunnel WriteConnectivity Directory AdminConnectivity Directory BindConnectivity Directory Read'
         name: cloudflare_zero_trust_tunnel_cloudflared
         title: cloudflare_zero_trust_tunnel_cloudflared Resource - Cloudflare
         examples:
@@ -13766,7 +14028,7 @@ resources:
             - $ terraform import cloudflare_zero_trust_tunnel_cloudflared.example '<account_id>/<tunnel_id>'
     cloudflare_zero_trust_tunnel_cloudflared_config:
         subCategory: ""
-        description: 'Accepted Permissions Cloudflare One Connector: cloudflared ReadCloudflare One Connector: cloudflared WriteCloudflare One Connectors ReadCloudflare One Connectors WriteCloudflare Tunnel ReadCloudflare Tunnel Write'
+        description: 'Accepted Permissions Cloudflare One Connector: cloudflared ReadCloudflare One Connector: cloudflared WriteCloudflare One Connectors ReadCloudflare One Connectors WriteCloudflare Tunnel ReadCloudflare Tunnel WriteConnectivity Directory AdminConnectivity Directory BindConnectivity Directory Read'
         name: cloudflare_zero_trust_tunnel_cloudflared_config
         title: cloudflare_zero_trust_tunnel_cloudflared_config Resource - Cloudflare
         examples:
@@ -13994,7 +14256,7 @@ resources:
             - $ terraform import cloudflare_zero_trust_tunnel_warp_connector_config.example '<account_id>/<tunnel_id>'
     cloudflare_zone:
         subCategory: ""
-        description: 'Accepted Permissions Access: Apps and Policies ReadAccess: Apps and Policies RevokeAccess: Apps and Policies WriteAccess: Mutual TLS Certificates WriteAccess: Organizations, Identity Providers, and Groups WriteAnalytics ReadApps WriteCache PurgeDNS ReadDNS WriteFirewall Services ReadFirewall Services WriteLoad Balancers ReadLoad Balancers WriteLogs ReadLogs WritePage Rules ReadPage Rules WriteSSL and Certificates ReadSSL and Certificates WriteStream ReadStream WriteTrust and Safety ReadTrust and Safety WriteWorkers Routes ReadWorkers Routes WriteWorkers Scripts ReadWorkers Scripts WriteZaraz AdminZaraz EditZaraz ReadZero Trust: PII ReadZone DNS EditZone ReadZone Settings ReadZone Settings WriteZone WriteZone Zone Edit'
+        description: 'Accepted Permissions Access: Apps ReadAccess: Apps RevokeAccess: Apps WriteAccess: Apps and Policies ReadAccess: Apps and Policies RevokeAccess: Apps and Policies WriteAccess: Mutual TLS Certificates WriteAccess: Organizations, Identity Providers, and Groups WriteAccess: Policies ReadAccess: Policies WriteAccount Abuse Protection PII ReadAnalytics ReadApps WriteCache PurgeDNS ReadDNS WriteFirewall Services ReadFirewall Services WriteLoad Balancers ReadLoad Balancers WriteLogs ReadLogs WriteObservability ReadObservability WritePage Rules ReadPage Rules WritePrecursor ReadPrecursor WriteRegistrar Domains AdminRegistrar Domains ReadRegistrar Sandbox Domains AdminRegistrar Sandbox Domains ReadSSL and Certificates ReadSSL and Certificates WriteStream ReadStream WriteTrust and Safety ReadTrust and Safety WriteWorkers AdminWorkers Content Read-OnlyWorkers EditorWorkers Metadata Read-OnlyWorkers Routes ReadWorkers Routes WriteWorkers Scripts ReadWorkers Scripts WriteZaraz AdminZaraz EditZaraz ReadZero Trust: PII ReadZone DNS EditZone ReadZone Security Center Insights ReadZone Security Center Insights WriteZone Security Insights Partner Assets ReadZone Settings ReadZone Settings WriteZone WriteZone Zone Edit'
         name: cloudflare_zone
         title: cloudflare_zone Resource - Cloudflare
         examples:
@@ -14288,7 +14550,7 @@ resources:
             - $ terraform import cloudflare_zone_dnssec.example '<zone_id>'
     cloudflare_zone_hold:
         subCategory: ""
-        description: 'Accepted Permissions Access: Apps and Policies ReadAccess: Apps and Policies RevokeAccess: Apps and Policies WriteAccess: Mutual TLS Certificates WriteAccess: Organizations, Identity Providers, and Groups WriteAnalytics ReadApps WriteCache PurgeDNS ReadDNS WriteFirewall Services ReadFirewall Services WriteLoad Balancers ReadLoad Balancers WriteLogs ReadLogs WritePage Rules ReadPage Rules WriteSSL and Certificates ReadSSL and Certificates WriteStream ReadStream WriteTrust and Safety ReadTrust and Safety WriteWorkers Routes ReadWorkers Routes WriteWorkers Scripts ReadWorkers Scripts WriteZaraz AdminZaraz EditZaraz ReadZero Trust: PII ReadZone ReadZone Settings ReadZone Settings WriteZone Write'
+        description: 'Accepted Permissions Access: Apps ReadAccess: Apps RevokeAccess: Apps WriteAccess: Apps and Policies ReadAccess: Apps and Policies RevokeAccess: Apps and Policies WriteAccess: Mutual TLS Certificates WriteAccess: Organizations, Identity Providers, and Groups WriteAccess: Policies ReadAccess: Policies WriteAccount Abuse Protection PII ReadAnalytics ReadApps WriteCache PurgeDNS ReadDNS WriteFirewall Services ReadFirewall Services WriteLoad Balancers ReadLoad Balancers WriteLogs ReadLogs WriteObservability ReadObservability WritePage Rules ReadPage Rules WritePrecursor ReadPrecursor WriteRegistrar Domains AdminRegistrar Domains ReadRegistrar Sandbox Domains AdminRegistrar Sandbox Domains ReadSSL and Certificates ReadSSL and Certificates WriteStream ReadStream WriteTrust and Safety ReadTrust and Safety WriteWorkers AdminWorkers Content Read-OnlyWorkers EditorWorkers Metadata Read-OnlyWorkers Routes ReadWorkers Routes WriteWorkers Scripts ReadWorkers Scripts WriteZaraz AdminZaraz EditZaraz ReadZero Trust: PII ReadZone ReadZone Security Center Insights ReadZone Security Center Insights WriteZone Security Insights Partner Assets ReadZone Settings ReadZone Settings WriteZone Write'
         name: cloudflare_zone_hold
         title: cloudflare_zone_hold Resource - Cloudflare
         examples:
@@ -14353,10 +14615,40 @@ resources:
             - $ terraform import cloudflare_zone_lockdown.example '<zone_id>/<lock_downs_id>'
     cloudflare_zone_setting:
         subCategory: ""
-        description: Accepted Permissions Zone Settings ReadZone Settings Write
+        description: Accepted Permissions Workers AdminWorkers Content Read-OnlyWorkers EditorWorkers Metadata Read-OnlyWorkers Routes ReadWorkers Routes WriteZone Settings ReadZone Settings Write
         name: cloudflare_zone_setting
         title: cloudflare_zone_setting Resource - Cloudflare
         examples:
+            - name: tls_1_3
+              manifest: |-
+                {
+                  "setting_id": "tls_1_3",
+                  "value": "zrt",
+                  "zone_id": "${var.zone_id}"
+                }
+              references:
+                zone_id: var.zone_id
+            - name: tls_1_3
+              manifest: |-
+                {
+                  "setting_id": "tls_1_3",
+                  "value": "zrt",
+                  "zone_id": "${var.zone_id}"
+                }
+              references:
+                zone_id: var.zone_id
+            - name: zero_rtt
+              manifest: |-
+                {
+                  "depends_on": [
+                    "${cloudflare_zone_setting.tls_1_3}"
+                  ],
+                  "setting_id": "0rtt",
+                  "value": "on",
+                  "zone_id": "${var.zone_id}"
+                }
+              references:
+                zone_id: var.zone_id
             - name: always_online
               manifest: |-
                 {
@@ -14459,11 +14751,11 @@ resources:
                   "value": 100,
                   "zone_id": "023e105f4ecef8ad9ca31a8372d0c353"
                 }
-            - name: zero_rtt
+            - name: tls_1_3_zero_rtt
               manifest: |-
                 {
-                  "setting_id": "0rtt",
-                  "value": "on",
+                  "setting_id": "tls_1_3",
+                  "value": "zrt",
                   "zone_id": "023e105f4ecef8ad9ca31a8372d0c353"
                 }
             - name: nel
@@ -14566,6 +14858,7 @@ resources:
               references:
                 zone_id: var.zone_id
         argumentDocs:
+            0rtt: setting, the dashboard or the API), a tls_1_3 resource set to "on" plans a change from "zrt" to "on". Applying it turns 0-RTT off.
             editable: '(Boolean) For id: 0rtt or id: advanced_ddos or id: always_online or id: always_use_https or id: automatic_https_rewrites or id: brotli or id: browser_cache_ttl or id: browser_check or id: cache_level or id: challenge_ttl or id: china_network_enabled or id: content_converter or id: ciphers or id: cname_flattening or id: development_mode or id: early_hints or id: edge_cache_ttl or id: email_obfuscation or id: h2_prioritization or id: hotlink_protection or id: http2 or id: http3 or id: image_resizing or id: ip_geolocation or id: ipv6 or id: max_upload or id: min_tls_version or id: mirage or id: nel or id: opportunistic_encryption or id: opportunistic_onion or id: orange_to_orange or id: origin_error_page_pass_thru or id: polish or id: prefetch_preload or id: pre_render or id: privacy_pass or id: proxy_read_timeout or id: pseudo_ipv4 or id: redirects_for_ai_training or id: replace_insecure_js or id: response_buffering or id: rocket_loader or id: automatic_platform_optimization or id: search_for_agents or id: security_header or id: security_level or id: server_side_exclude or id: sha1_support or id: sort_query_string_for_cache or id: ssl or id: tls_1_2_only or id: tls_1_3 or id: tls_client_auth or id: transformations or id: transformations_allowed_origins or id: true_client_ip_header or id: waf or id: webmcp_enabled or id: webmcp_mcp_url or id: webmcp_packs or id: webp or id: avif or id: websockets: Whether or not this setting can be modified for this zone (based on your Cloudflare plan level).'
             enabled: (Boolean) ssl-recommender enrollment setting.
             id: (String) Setting name
@@ -14574,6 +14867,7 @@ resources:
             time_remaining: |-
                 (Number) For id: development_mode: Value of the zone setting.
                 Notes: The interval (in seconds) from when development mode expires (positive integer) or last expired (negative integer) for the domain. If development mode has never been enabled, this value is false.
+            tls_1_3 = "on": 'turns 0-RTT off. A configuration with tls_1_3 = "on" and 0rtt = "on" never settles: each apply undoes the other resource, and the result depends on which one the API receives last.'
             value: (Dynamic) Current value of the zone setting.
             zone_id: (String) Identifier
         importStatements:
@@ -14591,7 +14885,7 @@ resources:
                   "rate_plan": {
                     "currency": "USD",
                     "externally_managed": false,
-                    "id": "free",
+                    "id": "business",
                     "is_contract": false,
                     "public_name": "Business Plan",
                     "scope": "zone",

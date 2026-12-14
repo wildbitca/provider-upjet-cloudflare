@@ -39,6 +39,12 @@ func Configure(p *ujconfig.Provider) {
 		}
 	})
 
+	// settings.regions is a map of objects. The generated late initializer
+	// copies it because Upjet's generic late initializer cannot.
+	p.AddResourceConfigurator("cloudflare_zero_trust_gateway_settings", func(r *ujconfig.Resource) {
+		r.LateInitializer.IgnoredFields = append(r.LateInitializer.IgnoredFields, "settings.regions")
+	})
+
 	p.AddResourceConfigurator("cloudflare_zero_trust_tunnel_cloudflared", func(r *ujconfig.Resource) {
 		r.Sensitive.AdditionalConnectionDetailsFn = tunnelConnectionDetails
 	})

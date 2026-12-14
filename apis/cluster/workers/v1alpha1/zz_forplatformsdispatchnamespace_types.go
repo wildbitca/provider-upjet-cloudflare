@@ -22,6 +22,10 @@ type ForPlatformsDispatchNamespaceInitParameters struct {
 	// (String) The name of the dispatch namespace.
 	// The name of the dispatch namespace.
 	Name *string `json:"name,omitempty" tf:"name,omitempty"`
+
+	// (Boolean) Whether the Workers in the namespace are executed in a "trusted" manner. When a Worker is trusted, it has access to the shared caches for the zone in the Cache API, and has access to the request.cf object on incoming Requests. When a Worker is untrusted, caches are not shared across the zone, and request.cf is undefined. By default, Workers in a namespace are "untrusted".
+	// Whether the Workers in the namespace are executed in a "trusted" manner. When a Worker is trusted, it has access to the shared caches for the zone in the Cache API, and has access to the `request.cf` object on incoming Requests. When a Worker is untrusted, caches are not shared across the zone, and `request.cf` is undefined. By default, Workers in a namespace are "untrusted".
+	TrustedWorkers *bool `json:"trustedWorkers,omitempty" tf:"trusted_workers,omitempty"`
 }
 
 type ForPlatformsDispatchNamespaceObservation struct {
@@ -81,6 +85,11 @@ type ForPlatformsDispatchNamespaceParameters struct {
 	// The name of the dispatch namespace.
 	// +kubebuilder:validation:Optional
 	Name *string `json:"name,omitempty" tf:"name,omitempty"`
+
+	// (Boolean) Whether the Workers in the namespace are executed in a "trusted" manner. When a Worker is trusted, it has access to the shared caches for the zone in the Cache API, and has access to the request.cf object on incoming Requests. When a Worker is untrusted, caches are not shared across the zone, and request.cf is undefined. By default, Workers in a namespace are "untrusted".
+	// Whether the Workers in the namespace are executed in a "trusted" manner. When a Worker is trusted, it has access to the shared caches for the zone in the Cache API, and has access to the `request.cf` object on incoming Requests. When a Worker is untrusted, caches are not shared across the zone, and `request.cf` is undefined. By default, Workers in a namespace are "untrusted".
+	// +kubebuilder:validation:Optional
+	TrustedWorkers *bool `json:"trustedWorkers,omitempty" tf:"trusted_workers,omitempty"`
 }
 
 // ForPlatformsDispatchNamespaceSpec defines the desired state of ForPlatformsDispatchNamespace
@@ -110,7 +119,7 @@ type ForPlatformsDispatchNamespaceStatus struct {
 // +kubebuilder:subresource:status
 // +kubebuilder:storageversion
 
-// ForPlatformsDispatchNamespace is the Schema for the ForPlatformsDispatchNamespaces API. Accepted Permissions Workers Scripts ReadWorkers Scripts WriteWorkers Tail Read
+// ForPlatformsDispatchNamespace is the Schema for the ForPlatformsDispatchNamespaces API. Accepted Permissions Workers AdminWorkers Content Read-OnlyWorkers EditorWorkers Metadata Read-OnlyWorkers Namespace AdminWorkers Scripts ReadWorkers Scripts WriteWorkers Tail Read
 // +kubebuilder:printcolumn:name="SYNCED",type="string",JSONPath=".status.conditions[?(@.type=='Synced')].status"
 // +kubebuilder:printcolumn:name="READY",type="string",JSONPath=".status.conditions[?(@.type=='Ready')].status"
 // +kubebuilder:printcolumn:name="EXTERNAL-NAME",type="string",JSONPath=".metadata.annotations.crossplane\\.io/external-name"

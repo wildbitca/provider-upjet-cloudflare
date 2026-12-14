@@ -35,7 +35,8 @@ spec:
     schema:
       openAPIV3Schema:
         description: CaptionLanguage is the Schema for the CaptionLanguages API. Accepted
-          Permissions Stream ReadStream Write
+          Permissions AI Search Index EngineStream Metadata ReadStream ReadStream
+          Write
         properties:
           apiVersion:
             description: |-
