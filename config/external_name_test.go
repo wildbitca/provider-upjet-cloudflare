@@ -318,6 +318,42 @@ func TestSecretsStoreExternalNames(t *testing.T) {
 	}
 }
 
+// A new provider pod rebuilds the Terraform state ID from the external name, so
+// "<zone_id>/<dns_record_id>" must yield the bare record ID in both scopes.
+func TestDNSRecordExternalName(t *testing.T) {
+	cases := map[string]struct {
+		externalName string
+		wantTFID     string
+		wantImportID string
+		wantErr      bool
+	}{
+		"bare record id":     {externalName: "rec-1", wantTFID: "rec-1", wantImportID: "zone-1/rec-1"},
+		"zone and record id": {externalName: "zone-1/rec-1", wantTFID: "rec-1", wantImportID: "zone-1/rec-1"},
+		"empty":              {},
+		"too many segments":  {externalName: "zone-1/zone-1/rec-1", wantErr: true},
+		"empty zone":         {externalName: "/rec-1", wantErr: true},
+		"empty record":       {externalName: "zone-1/", wantErr: true},
+	}
+	providers := map[string]*config.Provider{"cluster": GetProvider(), "namespaced": GetProviderNamespaced()}
+	params := map[string]interface{}{"zone_id": "zone-1"}
+
+	for scope, p := range providers {
+		cfg := p.Resources["cloudflare_dns_record"].ExternalName
+		for name, tc := range cases {
+			t.Run(scope+"/"+name, func(t *testing.T) {
+				gotID, err := cfg.GetIDFn(context.Background(), tc.externalName, params, nil)
+				if (err != nil) != tc.wantErr || gotID != tc.wantTFID {
+					t.Fatalf("GetIDFn() = (%q, %v), want (%q, error %t)", gotID, err, tc.wantTFID, tc.wantErr)
+				}
+				gotImp, err := cfg.GetImportIDFn(context.Background(), tc.externalName, params, nil)
+				if (err != nil) != tc.wantErr || gotImp != tc.wantImportID {
+					t.Fatalf("GetImportIDFn() = (%q, %v), want (%q, error %t)", gotImp, err, tc.wantImportID, tc.wantErr)
+				}
+			})
+		}
+	}
+}
+
 func TestMTLSHostnameSettingsExternalName(t *testing.T) {
 	cfg := ExternalNameConfigs["cloudflare_zero_trust_access_mtls_hostname_settings"]
 	const accountID, zoneID = "023e105f4ecef8ad9ca31a8372d0c353", testZoneID
