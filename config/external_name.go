@@ -330,7 +330,7 @@ var ExternalNameConfigs = map[string]config.ExternalName{
 	"cloudflare_custom_ssl":                                      config.IdentifierFromProvider,
 	"cloudflare_d1_database":                                     config.IdentifierFromProvider,
 	"cloudflare_dns_firewall":                                    config.IdentifierFromProvider,
-	"cloudflare_dns_record":                                      config.IdentifierFromProvider,
+	"cloudflare_dns_record":                                      scopedExternalName("zone_id"),
 	"cloudflare_dns_zone_transfers_acl":                          config.IdentifierFromProvider,
 	"cloudflare_dns_zone_transfers_incoming":                     config.IdentifierFromProvider,
 	"cloudflare_dns_zone_transfers_outgoing":                     config.IdentifierFromProvider,
