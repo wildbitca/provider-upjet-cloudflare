@@ -46,6 +46,7 @@ func GetProvider() *ujconfig.Provider {
 		ujconfig.WithIncludeList(ExternalNameConfigured()),
 		ujconfig.WithFeaturesPackage("internal/features"),
 		ujconfig.WithMainTemplate(hack.MainTemplate),
+		ujconfig.WithTerraformedTemplate(hack.TerraformedTemplate),
 		ujconfig.WithDefaultResourceOptions(
 			ExternalNameConfigurations(),
 		))
@@ -64,6 +65,7 @@ func GetProvider() *ujconfig.Provider {
 		configure(pc)
 	}
 
+	fixExamples(pc)
 	pc.ConfigureResources()
 	return pc
 }
@@ -75,6 +77,7 @@ func GetProviderNamespaced() *ujconfig.Provider {
 		ujconfig.WithIncludeList(ExternalNameConfigured()),
 		ujconfig.WithFeaturesPackage("internal/features"),
 		ujconfig.WithMainTemplate(hack.MainTemplate),
+		ujconfig.WithTerraformedTemplate(hack.TerraformedTemplate),
 		ujconfig.WithDefaultResourceOptions(
 			ExternalNameConfigurations(),
 		),
@@ -96,6 +99,7 @@ func GetProviderNamespaced() *ujconfig.Provider {
 		configure(pc)
 	}
 
+	fixExamples(pc)
 	pc.ConfigureResources()
 	return pc
 }

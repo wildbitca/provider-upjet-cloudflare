@@ -357,7 +357,7 @@ type InspectionInitParameters struct {
 
 	// hosted block page or a customer-provided URI.
 	// Available values: "", "customized_block_page", "redirect_uri".
-	// Define the proxy inspection mode.   1. static: Gateway applies static inspection to HTTP on TCP(80). With TLS decryption on, Gateway inspects HTTPS traffic on TCP(443) and UDP(443).   2. dynamic: Gateway applies protocol detection to inspect HTTP and HTTPS traffic on any port. TLS decryption must remain on to inspect HTTPS traffic.
+	// Define the proxy inspection mode. 1. static: Gateway applies static inspection to HTTP on TCP(80). With TLS decryption on, Gateway inspects HTTPS traffic on TCP(443) and UDP(443). 2. dynamic: Gateway applies protocol detection to inspect HTTP and HTTPS traffic on any port. TLS decryption must remain on to inspect HTTPS traffic.
 	// Available values: "static", "dynamic".
 	Mode *string `json:"mode,omitempty" tf:"mode,omitempty"`
 }
@@ -366,7 +366,7 @@ type InspectionObservation struct {
 
 	// hosted block page or a customer-provided URI.
 	// Available values: "", "customized_block_page", "redirect_uri".
-	// Define the proxy inspection mode.   1. static: Gateway applies static inspection to HTTP on TCP(80). With TLS decryption on, Gateway inspects HTTPS traffic on TCP(443) and UDP(443).   2. dynamic: Gateway applies protocol detection to inspect HTTP and HTTPS traffic on any port. TLS decryption must remain on to inspect HTTPS traffic.
+	// Define the proxy inspection mode. 1. static: Gateway applies static inspection to HTTP on TCP(80). With TLS decryption on, Gateway inspects HTTPS traffic on TCP(443) and UDP(443). 2. dynamic: Gateway applies protocol detection to inspect HTTP and HTTPS traffic on any port. TLS decryption must remain on to inspect HTTPS traffic.
 	// Available values: "static", "dynamic".
 	Mode *string `json:"mode,omitempty" tf:"mode,omitempty"`
 }
@@ -375,7 +375,7 @@ type InspectionParameters struct {
 
 	// hosted block page or a customer-provided URI.
 	// Available values: "", "customized_block_page", "redirect_uri".
-	// Define the proxy inspection mode.   1. static: Gateway applies static inspection to HTTP on TCP(80). With TLS decryption on, Gateway inspects HTTPS traffic on TCP(443) and UDP(443).   2. dynamic: Gateway applies protocol detection to inspect HTTP and HTTPS traffic on any port. TLS decryption must remain on to inspect HTTPS traffic.
+	// Define the proxy inspection mode. 1. static: Gateway applies static inspection to HTTP on TCP(80). With TLS decryption on, Gateway inspects HTTPS traffic on TCP(443) and UDP(443). 2. dynamic: Gateway applies protocol detection to inspect HTTP and HTTPS traffic on any port. TLS decryption must remain on to inspect HTTPS traffic.
 	// Available values: "static", "dynamic".
 	// +kubebuilder:validation:Optional
 	Mode *string `json:"mode,omitempty" tf:"mode,omitempty"`
@@ -401,6 +401,57 @@ type ProtocolDetectionParameters struct {
 	// Specify whether to detect protocols from the initial bytes of client traffic.
 	// +kubebuilder:validation:Optional
 	Enabled *bool `json:"enabled,omitempty" tf:"enabled,omitempty"`
+}
+
+type RegionsCertificateInitParameters struct {
+
+	// (String) Specify the Cloudflare account identifier.
+	// Specify the UUID of the certificate used for interception. Ensure the certificate is available at the edge(previously called 'active'). A nil UUID directs Cloudflare to use the Root CA.
+	ID *string `json:"id,omitempty" tf:"id,omitempty"`
+}
+
+type RegionsCertificateObservation struct {
+
+	// (String) Specify the Cloudflare account identifier.
+	// Specify the UUID of the certificate used for interception. Ensure the certificate is available at the edge(previously called 'active'). A nil UUID directs Cloudflare to use the Root CA.
+	ID *string `json:"id,omitempty" tf:"id,omitempty"`
+}
+
+type RegionsCertificateParameters struct {
+
+	// (String) Specify the Cloudflare account identifier.
+	// Specify the UUID of the certificate used for interception. Ensure the certificate is available at the edge(previously called 'active'). A nil UUID directs Cloudflare to use the Root CA.
+	// +kubebuilder:validation:Optional
+	ID *string `json:"id" tf:"id,omitempty"`
+}
+
+type RegionsInitParameters struct {
+
+	// (Attributes) Specify certificate settings for Gateway TLS interception. If unset, the Cloudflare Root CA handles interception. (see below for nested schema)
+	Certificate *RegionsCertificateInitParameters `json:"certificate,omitempty" tf:"certificate,omitempty"`
+
+	// (Attributes) Specify whether to inspect encrypted HTTP traffic. (see below for nested schema)
+	TLSDecrypt *TLSDecryptInitParameters `json:"tlsDecrypt,omitempty" tf:"tls_decrypt,omitempty"`
+}
+
+type RegionsObservation struct {
+
+	// (Attributes) Specify certificate settings for Gateway TLS interception. If unset, the Cloudflare Root CA handles interception. (see below for nested schema)
+	Certificate *RegionsCertificateObservation `json:"certificate,omitempty" tf:"certificate,omitempty"`
+
+	// (Attributes) Specify whether to inspect encrypted HTTP traffic. (see below for nested schema)
+	TLSDecrypt *TLSDecryptObservation `json:"tlsDecrypt,omitempty" tf:"tls_decrypt,omitempty"`
+}
+
+type RegionsParameters struct {
+
+	// (Attributes) Specify certificate settings for Gateway TLS interception. If unset, the Cloudflare Root CA handles interception. (see below for nested schema)
+	// +kubebuilder:validation:Optional
+	Certificate *RegionsCertificateParameters `json:"certificate,omitempty" tf:"certificate,omitempty"`
+
+	// (Attributes) Specify whether to inspect encrypted HTTP traffic. (see below for nested schema)
+	// +kubebuilder:validation:Optional
+	TLSDecrypt *TLSDecryptParameters `json:"tlsDecrypt,omitempty" tf:"tls_decrypt,omitempty"`
 }
 
 type SandboxInitParameters struct {
@@ -676,6 +727,28 @@ type SettingsCertificateParameters struct {
 	ID *string `json:"id" tf:"id,omitempty"`
 }
 
+type SettingsTLSDecryptInitParameters struct {
+
+	// (Boolean) Specify whether to log activity.
+	// Specify whether to inspect encrypted HTTP traffic.
+	Enabled *bool `json:"enabled,omitempty" tf:"enabled,omitempty"`
+}
+
+type SettingsTLSDecryptObservation struct {
+
+	// (Boolean) Specify whether to log activity.
+	// Specify whether to inspect encrypted HTTP traffic.
+	Enabled *bool `json:"enabled,omitempty" tf:"enabled,omitempty"`
+}
+
+type SettingsTLSDecryptParameters struct {
+
+	// (Boolean) Specify whether to log activity.
+	// Specify whether to inspect encrypted HTTP traffic.
+	// +kubebuilder:validation:Optional
+	Enabled *bool `json:"enabled,omitempty" tf:"enabled,omitempty"`
+}
+
 type TLSDecryptInitParameters struct {
 
 	// (Boolean) Specify whether to log activity.
@@ -781,11 +854,14 @@ type TrustGatewaySettingsSettingsInitParameters struct {
 	// (Attributes) Specify whether to detect protocols from the initial bytes of client traffic. (see below for nested schema)
 	ProtocolDetection *ProtocolDetectionInitParameters `json:"protocolDetection,omitempty" tf:"protocol_detection,omitempty"`
 
+	// region TLS interception and certificate settings for Gateway, keyed by Data Localization Suite region key. Relies on the Zero Trust account region setting  (GET/PUT /accounts/{account_id}/zerotrust/region) - the account must select a region before Gateway applies these settings for it. (see below for nested schema)
+	Regions map[string]RegionsInitParameters `json:"regions,omitempty" tf:"regions,omitempty"`
+
 	// (Attributes) Specify whether to enable the sandbox. (see below for nested schema)
 	Sandbox *SandboxInitParameters `json:"sandbox,omitempty" tf:"sandbox,omitempty"`
 
 	// (Attributes) Specify whether to inspect encrypted HTTP traffic. (see below for nested schema)
-	TLSDecrypt *TLSDecryptInitParameters `json:"tlsDecrypt,omitempty" tf:"tls_decrypt,omitempty"`
+	TLSDecrypt *SettingsTLSDecryptInitParameters `json:"tlsDecrypt,omitempty" tf:"tls_decrypt,omitempty"`
 }
 
 type TrustGatewaySettingsSettingsObservation struct {
@@ -830,11 +906,14 @@ type TrustGatewaySettingsSettingsObservation struct {
 	// (Attributes) Specify whether to detect protocols from the initial bytes of client traffic. (see below for nested schema)
 	ProtocolDetection *ProtocolDetectionObservation `json:"protocolDetection,omitempty" tf:"protocol_detection,omitempty"`
 
+	// region TLS interception and certificate settings for Gateway, keyed by Data Localization Suite region key. Relies on the Zero Trust account region setting  (GET/PUT /accounts/{account_id}/zerotrust/region) - the account must select a region before Gateway applies these settings for it. (see below for nested schema)
+	Regions map[string]RegionsObservation `json:"regions,omitempty" tf:"regions,omitempty"`
+
 	// (Attributes) Specify whether to enable the sandbox. (see below for nested schema)
 	Sandbox *SandboxObservation `json:"sandbox,omitempty" tf:"sandbox,omitempty"`
 
 	// (Attributes) Specify whether to inspect encrypted HTTP traffic. (see below for nested schema)
-	TLSDecrypt *TLSDecryptObservation `json:"tlsDecrypt,omitempty" tf:"tls_decrypt,omitempty"`
+	TLSDecrypt *SettingsTLSDecryptObservation `json:"tlsDecrypt,omitempty" tf:"tls_decrypt,omitempty"`
 }
 
 type TrustGatewaySettingsSettingsParameters struct {
@@ -892,13 +971,17 @@ type TrustGatewaySettingsSettingsParameters struct {
 	// +kubebuilder:validation:Optional
 	ProtocolDetection *ProtocolDetectionParameters `json:"protocolDetection,omitempty" tf:"protocol_detection,omitempty"`
 
+	// region TLS interception and certificate settings for Gateway, keyed by Data Localization Suite region key. Relies on the Zero Trust account region setting  (GET/PUT /accounts/{account_id}/zerotrust/region) - the account must select a region before Gateway applies these settings for it. (see below for nested schema)
+	// +kubebuilder:validation:Optional
+	Regions map[string]RegionsParameters `json:"regions,omitempty" tf:"regions,omitempty"`
+
 	// (Attributes) Specify whether to enable the sandbox. (see below for nested schema)
 	// +kubebuilder:validation:Optional
 	Sandbox *SandboxParameters `json:"sandbox,omitempty" tf:"sandbox,omitempty"`
 
 	// (Attributes) Specify whether to inspect encrypted HTTP traffic. (see below for nested schema)
 	// +kubebuilder:validation:Optional
-	TLSDecrypt *TLSDecryptParameters `json:"tlsDecrypt,omitempty" tf:"tls_decrypt,omitempty"`
+	TLSDecrypt *SettingsTLSDecryptParameters `json:"tlsDecrypt,omitempty" tf:"tls_decrypt,omitempty"`
 }
 
 // TrustGatewaySettingsSpec defines the desired state of TrustGatewaySettings
@@ -928,7 +1011,7 @@ type TrustGatewaySettingsStatus struct {
 // +kubebuilder:subresource:status
 // +kubebuilder:storageversion
 
-// TrustGatewaySettings is the Schema for the TrustGatewaySettingss API.
+// TrustGatewaySettings is the Schema for the TrustGatewaySettingss API. Accepted Permissions Zero Trust ReadZero Trust Write
 // +kubebuilder:printcolumn:name="SYNCED",type="string",JSONPath=".status.conditions[?(@.type=='Synced')].status"
 // +kubebuilder:printcolumn:name="READY",type="string",JSONPath=".status.conditions[?(@.type=='Ready')].status"
 // +kubebuilder:printcolumn:name="EXTERNAL-NAME",type="string",JSONPath=".metadata.annotations.crossplane\\.io/external-name"

@@ -118,9 +118,25 @@ func (tr *TrustGatewaySettings) LateInitialize(attrs []byte) (bool, error) {
 		return false, errors.Wrap(err, "failed to unmarshal Terraform state parameters for late-initialization")
 	}
 	opts := []resource.GenericLateInitializerOption{resource.WithZeroValueJSONOmitEmptyFilter(resource.CNameWildcard)}
+	opts = append(opts, resource.WithNameFilter("Settings.Regions"))
 
 	li := resource.NewGenericLateInitializer(opts...)
-	return li.LateInitialize(&tr.Spec.ForProvider, params)
+	changed, err := li.LateInitialize(&tr.Spec.ForProvider, params)
+	if err != nil || params.Settings == nil || len(params.Settings.Regions) == 0 {
+		return changed, err
+	}
+	if tr.Spec.ForProvider.Settings == nil {
+		tr.Spec.ForProvider.Settings = &TrustGatewaySettingsSettingsParameters{}
+	}
+	if tr.Spec.ForProvider.Settings.Regions != nil {
+		return changed, nil
+	}
+	tr.Spec.ForProvider.Settings.Regions = make(map[string]RegionsParameters, len(params.Settings.Regions))
+	for region, setting := range params.Settings.Regions {
+		tr.Spec.ForProvider.Settings.Regions[region] = *setting.DeepCopy()
+	}
+	return true, nil
+
 }
 
 // GetTerraformSchemaVersion returns the associated Terraform schema version

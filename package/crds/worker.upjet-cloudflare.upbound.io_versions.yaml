@@ -151,8 +151,11 @@ spec:
                         type: object
                     type: object
                   bindings:
-                    description: upload-metadata/#bindings. (see below for nested
-                      schema)
+                    description: |-
+                      (Attributes List) Bindings attached to the version, as an array of objects that
+                      each name themselves. A create or patch request can send
+                      bindings or env, and a read returns both. A request that
+                      sends both fails with error 10021. (see below for nested schema)
                     items:
                       properties:
                         algorithm:
@@ -1024,8 +1027,11 @@ spec:
                         type: object
                     type: object
                   bindings:
-                    description: upload-metadata/#bindings. (see below for nested
-                      schema)
+                    description: |-
+                      (Attributes List) Bindings attached to the version, as an array of objects that
+                      each name themselves. A create or patch request can send
+                      bindings or env, and a read returns both. A request that
+                      sends both fails with error 10021. (see below for nested schema)
                     items:
                       properties:
                         algorithm:
@@ -1985,8 +1991,11 @@ spec:
                       Identifier of the user who created the version.
                     type: string
                   bindings:
-                    description: upload-metadata/#bindings. (see below for nested
-                      schema)
+                    description: |-
+                      (Attributes List) Bindings attached to the version, as an array of objects that
+                      each name themselves. A create or patch request can send
+                      bindings or env, and a read returns both. A request that
+                      sends both fails with error 10021. (see below for nested schema)
                     items:
                       properties:
                         algorithm:

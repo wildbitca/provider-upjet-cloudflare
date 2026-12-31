@@ -616,7 +616,11 @@ spec:
                       Route outbound traffic to this MCP server through Zero Trust Secure Web Gateway.
                     type: boolean
                   status:
-                    description: (String)
+                    description: |-
+                      (String) Current sync state of the server
+                      Available values: "waiting", "ready", "stale", "error".
+                      Current sync state of the server
+                      Available values: "waiting", "ready", "stale", "error".
                     type: string
                   tools:
                     description: (List of Map of String)

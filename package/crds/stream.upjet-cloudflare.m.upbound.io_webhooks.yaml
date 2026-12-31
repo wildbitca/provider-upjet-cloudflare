@@ -35,7 +35,7 @@ spec:
     schema:
       openAPIV3Schema:
         description: Webhook is the Schema for the Webhooks API. Accepted Permissions
-          Stream ReadStream Write
+          Stream Metadata ReadStream ReadStream Write
         properties:
           apiVersion:
             description: |-

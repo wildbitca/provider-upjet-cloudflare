@@ -15,34 +15,56 @@ import (
 
 type BehaviorsInitParameters struct {
 
-	// (Boolean)
+	// (Boolean) Whether the behavior counts toward the risk score.
+	// Whether the behavior counts toward the risk score.
 	Enabled *bool `json:"enabled,omitempty" tf:"enabled,omitempty"`
 
-	// (String) Available values: "info", "low", "medium", "high".
+	// (Number) Risk score points of the behavior. A null value is the same as an omitted value.
+	// Risk score points of the behavior. A null value is the same as an omitted value.
+	Points *float64 `json:"points,omitempty" tf:"points,omitempty"`
+
+	// (String) Risk level of a behavior or an event.
+	// Available values: "info", "low", "medium", "high".
+	// Risk level of a behavior or an event.
 	// Available values: "info", "low", "medium", "high".
 	RiskLevel *string `json:"riskLevel,omitempty" tf:"risk_level,omitempty"`
 }
 
 type BehaviorsObservation struct {
 
-	// (Boolean)
+	// (Boolean) Whether the behavior counts toward the risk score.
+	// Whether the behavior counts toward the risk score.
 	Enabled *bool `json:"enabled,omitempty" tf:"enabled,omitempty"`
 
-	// (String) Available values: "info", "low", "medium", "high".
+	// (Number) Risk score points of the behavior. A null value is the same as an omitted value.
+	// Risk score points of the behavior. A null value is the same as an omitted value.
+	Points *float64 `json:"points,omitempty" tf:"points,omitempty"`
+
+	// (String) Risk level of a behavior or an event.
+	// Available values: "info", "low", "medium", "high".
+	// Risk level of a behavior or an event.
 	// Available values: "info", "low", "medium", "high".
 	RiskLevel *string `json:"riskLevel,omitempty" tf:"risk_level,omitempty"`
 }
 
 type BehaviorsParameters struct {
 
-	// (Boolean)
+	// (Boolean) Whether the behavior counts toward the risk score.
+	// Whether the behavior counts toward the risk score.
 	// +kubebuilder:validation:Optional
 	Enabled *bool `json:"enabled" tf:"enabled,omitempty"`
 
-	// (String) Available values: "info", "low", "medium", "high".
+	// (Number) Risk score points of the behavior. A null value is the same as an omitted value.
+	// Risk score points of the behavior. A null value is the same as an omitted value.
+	// +kubebuilder:validation:Optional
+	Points *float64 `json:"points,omitempty" tf:"points,omitempty"`
+
+	// (String) Risk level of a behavior or an event.
+	// Available values: "info", "low", "medium", "high".
+	// Risk level of a behavior or an event.
 	// Available values: "info", "low", "medium", "high".
 	// +kubebuilder:validation:Optional
-	RiskLevel *string `json:"riskLevel" tf:"risk_level,omitempty"`
+	RiskLevel *string `json:"riskLevel,omitempty" tf:"risk_level,omitempty"`
 }
 
 type TrustRiskBehaviorInitParameters struct {
@@ -50,7 +72,7 @@ type TrustRiskBehaviorInitParameters struct {
 	// (String)
 	AccountID *string `json:"accountId,omitempty" tf:"account_id,omitempty"`
 
-	// (Attributes Map) (see below for nested schema)
+	// (Attributes Map) Settings for each behavior to update, keyed by behavior ID. (see below for nested schema)
 	Behaviors map[string]BehaviorsInitParameters `json:"behaviors,omitempty" tf:"behaviors,omitempty"`
 }
 
@@ -59,7 +81,7 @@ type TrustRiskBehaviorObservation struct {
 	// (String)
 	AccountID *string `json:"accountId,omitempty" tf:"account_id,omitempty"`
 
-	// (Attributes Map) (see below for nested schema)
+	// (Attributes Map) Settings for each behavior to update, keyed by behavior ID. (see below for nested schema)
 	Behaviors map[string]BehaviorsObservation `json:"behaviors,omitempty" tf:"behaviors,omitempty"`
 
 	ID *string `json:"id,omitempty" tf:"id,omitempty"`
@@ -71,7 +93,7 @@ type TrustRiskBehaviorParameters struct {
 	// +kubebuilder:validation:Optional
 	AccountID *string `json:"accountId,omitempty" tf:"account_id,omitempty"`
 
-	// (Attributes Map) (see below for nested schema)
+	// (Attributes Map) Settings for each behavior to update, keyed by behavior ID. (see below for nested schema)
 	// +kubebuilder:validation:Optional
 	Behaviors map[string]BehaviorsParameters `json:"behaviors,omitempty" tf:"behaviors,omitempty"`
 }

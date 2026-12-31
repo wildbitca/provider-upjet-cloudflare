@@ -4,13 +4,13 @@ metadata:
   annotations:
     meta.upbound.io/example-id: zone/v1alpha1/setting
   labels:
-    testing.upbound.io/example-name: always_online
-  name: always-online
+    testing.upbound.io/example-name: tls_1_3
+  name: tls-1-3
   namespace: crossplane-system
 spec:
   forProvider:
-    settingId: always_online
-    value: "on"
+    settingId: tls_1_3
+    value: zrt
     zoneIdSelector:
       matchLabels:
         testing.upbound.io/example-name: example

@@ -207,6 +207,10 @@ type StreamObservation struct {
 	// A user-defined identifier for the media creator.
 	Creator *string `json:"creator,omitempty" tf:"creator,omitempty"`
 
+	// (String) The account's unique customer code.
+	// The account's unique customer code.
+	CustomerCode *string `json:"customerCode,omitempty" tf:"customer_code,omitempty"`
+
 	// (Boolean) Provisions a URL to let your end users upload videos directly to Cloudflare Stream without exposing your API token to clients.
 	// Provisions a URL to let your end users upload videos directly to Cloudflare Stream without exposing your API token to clients.
 	DirectUser *bool `json:"directUser,omitempty" tf:"direct_user,omitempty"`
@@ -214,6 +218,12 @@ type StreamObservation struct {
 	// 1 means the duration is unknown. The duration becomes available after the upload and before the video is ready.
 	// The duration of the video in seconds. A value of `-1` means the duration is unknown. The duration becomes available after the upload and before the video is ready.
 	Duration *float64 `json:"duration,omitempty" tf:"duration,omitempty"`
+
+	// (String) Specifies whether to generate a preview rendition before the standard encoding ladder. default generates only the standard encoding ladder. previewFirst generates a preview rendition first.
+	// Available values: "default", "previewFirst".
+	// Specifies whether to generate a preview rendition before the standard encoding ladder. `default` generates only the standard encoding ladder. `previewFirst` generates a preview rendition first.
+	// Available values: "default", "previewFirst".
+	EncodingMode *string `json:"encodingMode,omitempty" tf:"encoding_mode,omitempty"`
 
 	ID *string `json:"id,omitempty" tf:"id,omitempty"`
 
@@ -250,6 +260,11 @@ type StreamObservation struct {
 	// (String) The video's preview page URI. This field is omitted until encoding is complete.
 	// The video's preview page URI. This field is omitted until encoding is complete.
 	Preview *string `json:"preview,omitempty" tf:"preview,omitempty"`
+
+	// eligible-container", "not-eligible-video-codec", "not-eligible-audio-codec", "not-eligible-resolution", "not-eligible-bitrate", "not-eligible-gop", "not-eligible-pixel-format", "not-eligible-edit-list".
+	// Reports the current status of preview generation. This value is `null` when `encodingMode` is `default`.
+	// Available values: "pending", "ready", "error", "not-eligible-container", "not-eligible-video-codec", "not-eligible-audio-codec", "not-eligible-resolution", "not-eligible-bitrate", "not-eligible-gop", "not-eligible-pixel-format", "not-eligible-edit-list".
+	PreviewStatus *string `json:"previewStatus,omitempty" tf:"preview_status,omitempty"`
 
 	// (Attributes) Public details for the video including title, share link, channel link, and logo. (see below for nested schema)
 	PublicDetails *PublicDetailsObservation `json:"publicDetails,omitempty" tf:"public_details,omitempty"`
@@ -457,7 +472,7 @@ type StreamStatus struct {
 // +kubebuilder:subresource:status
 // +kubebuilder:storageversion
 
-// Stream is the Schema for the Streams API. Accepted Permissions Stream ReadStream Write
+// Stream is the Schema for the Streams API. Accepted Permissions AI Search Index EngineStream Metadata ReadStream ReadStream Write
 // +kubebuilder:printcolumn:name="SYNCED",type="string",JSONPath=".status.conditions[?(@.type=='Synced')].status"
 // +kubebuilder:printcolumn:name="READY",type="string",JSONPath=".status.conditions[?(@.type=='Ready')].status"
 // +kubebuilder:printcolumn:name="EXTERNAL-NAME",type="string",JSONPath=".metadata.annotations.crossplane\\.io/external-name"

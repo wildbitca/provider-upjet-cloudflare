@@ -35,7 +35,7 @@ spec:
     schema:
       openAPIV3Schema:
         description: TrustGatewaySettings is the Schema for the TrustGatewaySettingss
-          API.
+          API. Accepted Permissions Zero Trust ReadZero Trust Write
         properties:
           apiVersion:
             description: |-
@@ -323,7 +323,7 @@ spec:
                             description: |-
                               hosted block page or a customer-provided URI.
                               Available values: "", "customized_block_page", "redirect_uri".
-                              Define the proxy inspection mode.   1. static: Gateway applies static inspection to HTTP on TCP(80). With TLS decryption on, Gateway inspects HTTPS traffic on TCP(443) and UDP(443).   2. dynamic: Gateway applies protocol detection to inspect HTTP and HTTPS traffic on any port. TLS decryption must remain on to inspect HTTPS traffic.
+                              Define the proxy inspection mode. 1. static: Gateway applies static inspection to HTTP on TCP(80). With TLS decryption on, Gateway inspects HTTPS traffic on TCP(443) and UDP(443). 2. dynamic: Gateway applies protocol detection to inspect HTTP and HTTPS traffic on any port. TLS decryption must remain on to inspect HTTPS traffic.
                               Available values: "static", "dynamic".
                             type: string
                         type: object
@@ -342,6 +342,39 @@ spec:
                               (Boolean) Specify whether to log activity.
                               Specify whether to detect protocols from the initial bytes of client traffic.
                             type: boolean
+                        type: object
+                      regions:
+                        additionalProperties:
+                          properties:
+                            certificate:
+                              description: (Attributes) Specify certificate settings
+                                for Gateway TLS interception. If unset, the Cloudflare
+                                Root CA handles interception. (see below for nested
+                                schema)
+                              properties:
+                                id:
+                                  description: |-
+                                    (String) Specify the Cloudflare account identifier.
+                                    Specify the UUID of the certificate used for interception. Ensure the certificate is available at the edge(previously called 'active'). A nil UUID directs Cloudflare to use the Root CA.
+                                  type: string
+                              type: object
+                            tlsDecrypt:
+                              description: (Attributes) Specify whether to inspect
+                                encrypted HTTP traffic. (see below for nested schema)
+                              properties:
+                                enabled:
+                                  description: |-
+                                    (Boolean) Specify whether to log activity.
+                                    Specify whether to inspect encrypted HTTP traffic.
+                                  type: boolean
+                              type: object
+                          type: object
+                        description: region TLS interception and certificate settings
+                          for Gateway, keyed by Data Localization Suite region key.
+                          Relies on the Zero Trust account region setting  (GET/PUT
+                          /accounts/{account_id}/zerotrust/region) - the account must
+                          select a region before Gateway applies these settings for
+                          it. (see below for nested schema)
                         type: object
                       sandbox:
                         description: (Attributes) Specify whether to enable the sandbox.
@@ -635,7 +668,7 @@ spec:
                             description: |-
                               hosted block page or a customer-provided URI.
                               Available values: "", "customized_block_page", "redirect_uri".
-                              Define the proxy inspection mode.   1. static: Gateway applies static inspection to HTTP on TCP(80). With TLS decryption on, Gateway inspects HTTPS traffic on TCP(443) and UDP(443).   2. dynamic: Gateway applies protocol detection to inspect HTTP and HTTPS traffic on any port. TLS decryption must remain on to inspect HTTPS traffic.
+                              Define the proxy inspection mode. 1. static: Gateway applies static inspection to HTTP on TCP(80). With TLS decryption on, Gateway inspects HTTPS traffic on TCP(443) and UDP(443). 2. dynamic: Gateway applies protocol detection to inspect HTTP and HTTPS traffic on any port. TLS decryption must remain on to inspect HTTPS traffic.
                               Available values: "static", "dynamic".
                             type: string
                         type: object
@@ -654,6 +687,39 @@ spec:
                               (Boolean) Specify whether to log activity.
                               Specify whether to detect protocols from the initial bytes of client traffic.
                             type: boolean
+                        type: object
+                      regions:
+                        additionalProperties:
+                          properties:
+                            certificate:
+                              description: (Attributes) Specify certificate settings
+                                for Gateway TLS interception. If unset, the Cloudflare
+                                Root CA handles interception. (see below for nested
+                                schema)
+                              properties:
+                                id:
+                                  description: |-
+                                    (String) Specify the Cloudflare account identifier.
+                                    Specify the UUID of the certificate used for interception. Ensure the certificate is available at the edge(previously called 'active'). A nil UUID directs Cloudflare to use the Root CA.
+                                  type: string
+                              type: object
+                            tlsDecrypt:
+                              description: (Attributes) Specify whether to inspect
+                                encrypted HTTP traffic. (see below for nested schema)
+                              properties:
+                                enabled:
+                                  description: |-
+                                    (Boolean) Specify whether to log activity.
+                                    Specify whether to inspect encrypted HTTP traffic.
+                                  type: boolean
+                              type: object
+                          type: object
+                        description: region TLS interception and certificate settings
+                          for Gateway, keyed by Data Localization Suite region key.
+                          Relies on the Zero Trust account region setting  (GET/PUT
+                          /accounts/{account_id}/zerotrust/region) - the account must
+                          select a region before Gateway applies these settings for
+                          it. (see below for nested schema)
                         type: object
                       sandbox:
                         description: (Attributes) Specify whether to enable the sandbox.
@@ -1052,7 +1118,7 @@ spec:
                             description: |-
                               hosted block page or a customer-provided URI.
                               Available values: "", "customized_block_page", "redirect_uri".
-                              Define the proxy inspection mode.   1. static: Gateway applies static inspection to HTTP on TCP(80). With TLS decryption on, Gateway inspects HTTPS traffic on TCP(443) and UDP(443).   2. dynamic: Gateway applies protocol detection to inspect HTTP and HTTPS traffic on any port. TLS decryption must remain on to inspect HTTPS traffic.
+                              Define the proxy inspection mode. 1. static: Gateway applies static inspection to HTTP on TCP(80). With TLS decryption on, Gateway inspects HTTPS traffic on TCP(443) and UDP(443). 2. dynamic: Gateway applies protocol detection to inspect HTTP and HTTPS traffic on any port. TLS decryption must remain on to inspect HTTPS traffic.
                               Available values: "static", "dynamic".
                             type: string
                         type: object
@@ -1071,6 +1137,39 @@ spec:
                               (Boolean) Specify whether to log activity.
                               Specify whether to detect protocols from the initial bytes of client traffic.
                             type: boolean
+                        type: object
+                      regions:
+                        additionalProperties:
+                          properties:
+                            certificate:
+                              description: (Attributes) Specify certificate settings
+                                for Gateway TLS interception. If unset, the Cloudflare
+                                Root CA handles interception. (see below for nested
+                                schema)
+                              properties:
+                                id:
+                                  description: |-
+                                    (String) Specify the Cloudflare account identifier.
+                                    Specify the UUID of the certificate used for interception. Ensure the certificate is available at the edge(previously called 'active'). A nil UUID directs Cloudflare to use the Root CA.
+                                  type: string
+                              type: object
+                            tlsDecrypt:
+                              description: (Attributes) Specify whether to inspect
+                                encrypted HTTP traffic. (see below for nested schema)
+                              properties:
+                                enabled:
+                                  description: |-
+                                    (Boolean) Specify whether to log activity.
+                                    Specify whether to inspect encrypted HTTP traffic.
+                                  type: boolean
+                              type: object
+                          type: object
+                        description: region TLS interception and certificate settings
+                          for Gateway, keyed by Data Localization Suite region key.
+                          Relies on the Zero Trust account region setting  (GET/PUT
+                          /accounts/{account_id}/zerotrust/region) - the account must
+                          select a region before Gateway applies these settings for
+                          it. (see below for nested schema)
                         type: object
                       sandbox:
                         description: (Attributes) Specify whether to enable the sandbox.

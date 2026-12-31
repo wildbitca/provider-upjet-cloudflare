@@ -23,6 +23,12 @@ func Configure(p *config.Provider) {
 			}
 		})
 	}
+	// force_destroy (Terraform provider 5.30.0) only lives in Terraform state
+	// and is read from it on delete. Late-initializing it would copy true back
+	// after the spec drops it, so removing the opt-in could never revoke it.
+	p.AddResourceConfigurator("cloudflare_r2_bucket", func(r *config.Resource) {
+		r.LateInitializer.IgnoredFields = append(r.LateInitializer.IgnoredFields, "force_destroy")
+	})
 	// cloudflare_oauth_client gained full CRUD in cloudflare provider 5.22.0.
 	// It is an account-scoped OAuth application; home it in the account group
 	// with an explicit Kind so the "OAuth" identity is not lost (the default

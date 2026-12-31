@@ -815,6 +815,11 @@ func (in *BucketInitParameters) DeepCopyInto(out *BucketInitParameters) {
 		*out = new(v2.NamespacedSelector)
 		(*in).DeepCopyInto(*out)
 	}
+	if in.ForceDestroy != nil {
+		in, out := &in.ForceDestroy, &out.ForceDestroy
+		*out = new(bool)
+		**out = **in
+	}
 	if in.Jurisdiction != nil {
 		in, out := &in.Jurisdiction, &out.Jurisdiction
 		*out = new(string)
@@ -1548,6 +1553,11 @@ func (in *BucketObservation) DeepCopyInto(out *BucketObservation) {
 		*out = new(string)
 		**out = **in
 	}
+	if in.ForceDestroy != nil {
+		in, out := &in.ForceDestroy, &out.ForceDestroy
+		*out = new(bool)
+		**out = **in
+	}
 	if in.ID != nil {
 		in, out := &in.ID, &out.ID
 		*out = new(string)
@@ -1602,6 +1612,11 @@ func (in *BucketParameters) DeepCopyInto(out *BucketParameters) {
 		in, out := &in.AccountIDSelector, &out.AccountIDSelector
 		*out = new(v2.NamespacedSelector)
 		(*in).DeepCopyInto(*out)
+	}
+	if in.ForceDestroy != nil {
+		in, out := &in.ForceDestroy, &out.ForceDestroy
+		*out = new(bool)
+		**out = **in
 	}
 	if in.Jurisdiction != nil {
 		in, out := &in.Jurisdiction, &out.Jurisdiction

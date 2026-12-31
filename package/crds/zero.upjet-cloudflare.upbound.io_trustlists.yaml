@@ -34,7 +34,8 @@ spec:
     name: v1alpha1
     schema:
       openAPIV3Schema:
-        description: TrustList is the Schema for the TrustLists API.
+        description: TrustList is the Schema for the TrustLists API. Accepted Permissions
+          Zero Trust ReadZero Trust Write
         properties:
           apiVersion:
             description: |-

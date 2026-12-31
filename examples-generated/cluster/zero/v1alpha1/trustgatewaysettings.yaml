@@ -55,6 +55,12 @@ spec:
       maxTtlSecs: 3600
       protocolDetection:
         enabled: true
+      regions:
+        wnam:
+          certificate:
+            id: d1b364c5-1311-466e-a194-f0e943e0799f
+          tlsDecrypt:
+            enabled: true
       sandbox:
         enabled: true
         fallbackAction: allow

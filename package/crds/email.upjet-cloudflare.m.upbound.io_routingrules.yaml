@@ -87,14 +87,15 @@ spec:
                     type: boolean
                   matchers:
                     description: (Attributes List) Matching patterns to forward to
-                      your actions. (see below for nested schema)
+                      your actions. Creating or updating a rule requires exactly one
+                      matcher. (see below for nested schema)
                     items:
                       properties:
                         field:
                           description: |-
-                            (String) Field for type matcher.
+                            (String) Field for type matcher. Required for literal matchers, and must be to.
                             Available values: "to".
-                            Field for type matcher.
+                            Field for type matcher. Required for `literal` matchers, and must be `to`.
                             Available values: "to".
                           type: string
                         type:
@@ -184,14 +185,15 @@ spec:
                     type: boolean
                   matchers:
                     description: (Attributes List) Matching patterns to forward to
-                      your actions. (see below for nested schema)
+                      your actions. Creating or updating a rule requires exactly one
+                      matcher. (see below for nested schema)
                     items:
                       properties:
                         field:
                           description: |-
-                            (String) Field for type matcher.
+                            (String) Field for type matcher. Required for literal matchers, and must be to.
                             Available values: "to".
-                            Field for type matcher.
+                            Field for type matcher. Required for `literal` matchers, and must be `to`.
                             Available values: "to".
                           type: string
                         type:
@@ -347,14 +349,15 @@ spec:
                     type: string
                   matchers:
                     description: (Attributes List) Matching patterns to forward to
-                      your actions. (see below for nested schema)
+                      your actions. Creating or updating a rule requires exactly one
+                      matcher. (see below for nested schema)
                     items:
                       properties:
                         field:
                           description: |-
-                            (String) Field for type matcher.
+                            (String) Field for type matcher. Required for literal matchers, and must be to.
                             Available values: "to".
-                            Field for type matcher.
+                            Field for type matcher. Required for `literal` matchers, and must be `to`.
                             Available values: "to".
                           type: string
                         type:

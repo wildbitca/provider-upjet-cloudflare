@@ -36,7 +36,8 @@ spec:
       openAPIV3Schema:
         description: 'TrustAccessPolicy is the Schema for the TrustAccessPolicys API.
           Accepted Permissions Access: Apps and Policies ReadAccess: Apps and Policies
-          Write'
+          WriteAccess: Policies ReadAccess: Policies WriteIndividual Access Policy
+          AdminIndividual Access Policy ReadZero Trust ReadZero Trust Write'
         properties:
           apiVersion:
             description: |-

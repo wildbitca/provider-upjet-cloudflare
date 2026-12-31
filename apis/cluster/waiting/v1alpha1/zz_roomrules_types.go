@@ -28,7 +28,7 @@ type RoomRulesInitParameters struct {
 
 type RoomRulesObservation struct {
 
-	// (String) The ID of the rule.
+	// (String) The ID of this resource.
 	ID *string `json:"id,omitempty" tf:"id,omitempty"`
 
 	// (Attributes List) (see below for nested schema)

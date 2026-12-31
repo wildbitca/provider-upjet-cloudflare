@@ -84,13 +84,13 @@ spec:
                       properties:
                         description:
                           description: |-
-                            (String) A description of the fallback domain, displayed in the client UI.
-                            A description of the fallback domain, displayed in the client UI.
+                            (String) A description of the fallback domain, displayed in the client UI. Null is treated as an empty description.
+                            A description of the fallback domain, displayed in the client UI. Null is treated as an empty description.
                           type: string
                         dnsServer:
                           description: |-
-                            (List of String) A list of IP addresses to handle domain resolution.
-                            A list of IP addresses to handle domain resolution.
+                            (List of String) A list of IP addresses to handle domain resolution. Null is treated as an empty list.
+                            A list of IP addresses to handle domain resolution. Null is treated as an empty list.
                           items:
                             type: string
                           type: array
@@ -127,13 +127,13 @@ spec:
                       properties:
                         description:
                           description: |-
-                            (String) A description of the fallback domain, displayed in the client UI.
-                            A description of the fallback domain, displayed in the client UI.
+                            (String) A description of the fallback domain, displayed in the client UI. Null is treated as an empty description.
+                            A description of the fallback domain, displayed in the client UI. Null is treated as an empty description.
                           type: string
                         dnsServer:
                           description: |-
-                            (List of String) A list of IP addresses to handle domain resolution.
-                            A list of IP addresses to handle domain resolution.
+                            (List of String) A list of IP addresses to handle domain resolution. Null is treated as an empty list.
+                            A list of IP addresses to handle domain resolution. Null is treated as an empty list.
                           items:
                             type: string
                           type: array
@@ -262,13 +262,13 @@ spec:
                       properties:
                         description:
                           description: |-
-                            (String) A description of the fallback domain, displayed in the client UI.
-                            A description of the fallback domain, displayed in the client UI.
+                            (String) A description of the fallback domain, displayed in the client UI. Null is treated as an empty description.
+                            A description of the fallback domain, displayed in the client UI. Null is treated as an empty description.
                           type: string
                         dnsServer:
                           description: |-
-                            (List of String) A list of IP addresses to handle domain resolution.
-                            A list of IP addresses to handle domain resolution.
+                            (List of String) A list of IP addresses to handle domain resolution. Null is treated as an empty list.
+                            A list of IP addresses to handle domain resolution. Null is treated as an empty list.
                           items:
                             type: string
                           type: array

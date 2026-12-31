@@ -165,7 +165,7 @@ type BucketEventNotificationStatus struct {
 // +kubebuilder:subresource:status
 // +kubebuilder:storageversion
 
-// BucketEventNotification is the Schema for the BucketEventNotifications API. Accepted Permissions Workers R2 Storage ReadWorkers R2 Storage Write
+// BucketEventNotification is the Schema for the BucketEventNotifications API. Accepted Permissions AI Search Index EngineAuto Rag Write Run EngineWorkers R2 Storage Metadata ReadWorkers R2 Storage ReadWorkers R2 Storage Write
 // +kubebuilder:printcolumn:name="SYNCED",type="string",JSONPath=".status.conditions[?(@.type=='Synced')].status"
 // +kubebuilder:printcolumn:name="READY",type="string",JSONPath=".status.conditions[?(@.type=='Ready')].status"
 // +kubebuilder:printcolumn:name="EXTERNAL-NAME",type="string",JSONPath=".metadata.annotations.crossplane\\.io/external-name"

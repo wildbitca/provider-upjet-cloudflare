@@ -178,7 +178,7 @@ type TrustAccessServiceTokenStatus struct {
 // +kubebuilder:subresource:status
 // +kubebuilder:storageversion
 
-// TrustAccessServiceToken is the Schema for the TrustAccessServiceTokens API. Accepted Permissions Access: Service Tokens ReadAccess: Service Tokens Write
+// TrustAccessServiceToken is the Schema for the TrustAccessServiceTokens API. Accepted Permissions Access: Service Tokens ReadAccess: Service Tokens WriteIndividual Access Service Token AdminIndividual Access Service Token ReadZero Trust ReadZero Trust Write
 // +kubebuilder:printcolumn:name="SYNCED",type="string",JSONPath=".status.conditions[?(@.type=='Synced')].status"
 // +kubebuilder:printcolumn:name="READY",type="string",JSONPath=".status.conditions[?(@.type=='Ready')].status"
 // +kubebuilder:printcolumn:name="EXTERNAL-NAME",type="string",JSONPath=".metadata.annotations.crossplane\\.io/external-name"

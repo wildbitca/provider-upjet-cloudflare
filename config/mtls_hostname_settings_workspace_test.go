@@ -17,7 +17,7 @@ func TestMTLSHostnameSettingsWorkspace(t *testing.T) {
 	cfg := GetProviderNamespaced().Resources["cloudflare_zero_trust_access_mtls_hostname_settings"]
 	setup := terraform.Setup{
 		Version:     "1.13.9",
-		Requirement: terraform.ProviderRequirement{Source: "cloudflare/cloudflare", Version: "5.29.0"},
+		Requirement: terraform.ProviderRequirement{Source: "cloudflare/cloudflare", Version: "5.30.0"},
 	}
 	const accountID = "023e105f4ecef8ad9ca31a8372d0c353"
 

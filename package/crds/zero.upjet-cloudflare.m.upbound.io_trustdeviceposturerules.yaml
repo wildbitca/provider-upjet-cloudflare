@@ -115,9 +115,9 @@ spec:
                       complianceStatus:
                         description: |-
                           (String) Compliance Status.
-                          Available values: "compliant", "noncompliant", "unknown", "notapplicable", "ingraceperiod", "error".
+                          Available values: "compliant", "noncompliant", "unknown", "notapplicable", "ingraceperiod", "error", "conflict", "configmanager".
                           Compliance Status.
-                          Available values: "compliant", "noncompliant", "unknown", "notapplicable", "ingraceperiod", "error".
+                          Available values: "compliant", "noncompliant", "unknown", "notapplicable", "ingraceperiod", "error", "conflict", "configmanager".
                         type: string
                       connectionId:
                         description: |-
@@ -442,9 +442,9 @@ spec:
                       complianceStatus:
                         description: |-
                           (String) Compliance Status.
-                          Available values: "compliant", "noncompliant", "unknown", "notapplicable", "ingraceperiod", "error".
+                          Available values: "compliant", "noncompliant", "unknown", "notapplicable", "ingraceperiod", "error", "conflict", "configmanager".
                           Compliance Status.
-                          Available values: "compliant", "noncompliant", "unknown", "notapplicable", "ingraceperiod", "error".
+                          Available values: "compliant", "noncompliant", "unknown", "notapplicable", "ingraceperiod", "error", "conflict", "configmanager".
                         type: string
                       connectionId:
                         description: |-
@@ -837,9 +837,9 @@ spec:
                       complianceStatus:
                         description: |-
                           (String) Compliance Status.
-                          Available values: "compliant", "noncompliant", "unknown", "notapplicable", "ingraceperiod", "error".
+                          Available values: "compliant", "noncompliant", "unknown", "notapplicable", "ingraceperiod", "error", "conflict", "configmanager".
                           Compliance Status.
-                          Available values: "compliant", "noncompliant", "unknown", "notapplicable", "ingraceperiod", "error".
+                          Available values: "compliant", "noncompliant", "unknown", "notapplicable", "ingraceperiod", "error", "conflict", "configmanager".
                         type: string
                       connectionId:
                         description: |-

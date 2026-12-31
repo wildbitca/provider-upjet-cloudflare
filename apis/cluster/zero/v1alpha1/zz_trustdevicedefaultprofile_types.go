@@ -15,7 +15,7 @@ import (
 
 type TrustDeviceDefaultProfileDNSSearchSuffixesInitParameters struct {
 
-	// (String) A description of the DNS search suffix.
+	// (String) A description of the profile. Set to null to unset.
 	// A description of the DNS search suffix.
 	Description *string `json:"description,omitempty" tf:"description,omitempty"`
 
@@ -26,7 +26,7 @@ type TrustDeviceDefaultProfileDNSSearchSuffixesInitParameters struct {
 
 type TrustDeviceDefaultProfileDNSSearchSuffixesObservation struct {
 
-	// (String) A description of the DNS search suffix.
+	// (String) A description of the profile. Set to null to unset.
 	// A description of the DNS search suffix.
 	Description *string `json:"description,omitempty" tf:"description,omitempty"`
 
@@ -37,7 +37,7 @@ type TrustDeviceDefaultProfileDNSSearchSuffixesObservation struct {
 
 type TrustDeviceDefaultProfileDNSSearchSuffixesParameters struct {
 
-	// (String) A description of the DNS search suffix.
+	// (String) A description of the profile. Set to null to unset.
 	// A description of the DNS search suffix.
 	// +kubebuilder:validation:Optional
 	Description *string `json:"description,omitempty" tf:"description,omitempty"`
@@ -54,7 +54,7 @@ type TrustDeviceDefaultProfileExcludeInitParameters struct {
 	// The address in CIDR format to exclude from the tunnel. If `address` is present, `host` must not be present.
 	Address *string `json:"address,omitempty" tf:"address,omitempty"`
 
-	// (String) A description of the DNS search suffix.
+	// (String) A description of the profile. Set to null to unset.
 	// A description of the Split Tunnel item, displayed in the client UI.
 	Description *string `json:"description,omitempty" tf:"description,omitempty"`
 
@@ -69,7 +69,7 @@ type TrustDeviceDefaultProfileExcludeObservation struct {
 	// The address in CIDR format to exclude from the tunnel. If `address` is present, `host` must not be present.
 	Address *string `json:"address,omitempty" tf:"address,omitempty"`
 
-	// (String) A description of the DNS search suffix.
+	// (String) A description of the profile. Set to null to unset.
 	// A description of the Split Tunnel item, displayed in the client UI.
 	Description *string `json:"description,omitempty" tf:"description,omitempty"`
 
@@ -85,7 +85,7 @@ type TrustDeviceDefaultProfileExcludeParameters struct {
 	// +kubebuilder:validation:Optional
 	Address *string `json:"address,omitempty" tf:"address,omitempty"`
 
-	// (String) A description of the DNS search suffix.
+	// (String) A description of the profile. Set to null to unset.
 	// A description of the Split Tunnel item, displayed in the client UI.
 	// +kubebuilder:validation:Optional
 	Description *string `json:"description,omitempty" tf:"description,omitempty"`
@@ -105,7 +105,7 @@ type TrustDeviceDefaultProfileFallbackDomainsObservation struct {
 	// A list of IP addresses to handle domain resolution.
 	DNSServer []*string `json:"dnsServer,omitempty" tf:"dns_server,omitempty"`
 
-	// (String) A description of the DNS search suffix.
+	// (String) A description of the profile. Set to null to unset.
 	// A description of the fallback domain, displayed in the client UI.
 	Description *string `json:"description,omitempty" tf:"description,omitempty"`
 
@@ -210,7 +210,7 @@ type TrustDeviceDefaultProfileIncludeInitParameters struct {
 	// The address in CIDR format to include in the tunnel. If `address` is present, `host` must not be present.
 	Address *string `json:"address,omitempty" tf:"address,omitempty"`
 
-	// (String) A description of the DNS search suffix.
+	// (String) A description of the profile. Set to null to unset.
 	// A description of the Split Tunnel item, displayed in the client UI.
 	Description *string `json:"description,omitempty" tf:"description,omitempty"`
 
@@ -225,7 +225,7 @@ type TrustDeviceDefaultProfileIncludeObservation struct {
 	// The address in CIDR format to include in the tunnel. If `address` is present, `host` must not be present.
 	Address *string `json:"address,omitempty" tf:"address,omitempty"`
 
-	// (String) A description of the DNS search suffix.
+	// (String) A description of the profile. Set to null to unset.
 	// A description of the Split Tunnel item, displayed in the client UI.
 	Description *string `json:"description,omitempty" tf:"description,omitempty"`
 
@@ -241,7 +241,7 @@ type TrustDeviceDefaultProfileIncludeParameters struct {
 	// +kubebuilder:validation:Optional
 	Address *string `json:"address,omitempty" tf:"address,omitempty"`
 
-	// (String) A description of the DNS search suffix.
+	// (String) A description of the profile. Set to null to unset.
 	// A description of the Split Tunnel item, displayed in the client UI.
 	// +kubebuilder:validation:Optional
 	Description *string `json:"description,omitempty" tf:"description,omitempty"`
@@ -269,6 +269,14 @@ type TrustDeviceDefaultProfileInitParameters struct {
 	// Whether to allow devices to leave the organization.
 	AllowedToLeave *bool `json:"allowedToLeave,omitempty" tf:"allowed_to_leave,omitempty"`
 
+	// (List of Map of String, Deprecated) Deprecated and unused. This field is ignored by the server.
+	// Deprecated and unused. This field is ignored by the server.
+	AlwaysExclude []map[string]*string `json:"alwaysExclude,omitempty" tf:"always_exclude,omitempty"`
+
+	// (List of Map of String, Deprecated) Deprecated and unused. This field is ignored by the server.
+	// Deprecated and unused. This field is ignored by the server.
+	AlwaysInclude []map[string]*string `json:"alwaysInclude,omitempty" tf:"always_include,omitempty"`
+
 	// (Number) The amount of time in seconds to reconnect after having been disabled.
 	// The amount of time in seconds to reconnect after having been disabled.
 	AutoConnect *float64 `json:"autoConnect,omitempty" tf:"auto_connect,omitempty"`
@@ -280,6 +288,10 @@ type TrustDeviceDefaultProfileInitParameters struct {
 	// (Attributes List) List of DNS search suffixes to apply to clients. Suffixes are evaluated in order. Use an empty array to clear. (see below for nested schema)
 	DNSSearchSuffixes []TrustDeviceDefaultProfileDNSSearchSuffixesInitParameters `json:"dnsSearchSuffixes,omitempty" tf:"dns_search_suffixes,omitempty"`
 
+	// (String) A description of the profile. Set to null to unset.
+	// A description of the profile. Set to null to unset.
+	Description *string `json:"description,omitempty" tf:"description,omitempty"`
+
 	// (Boolean) If the dns_server field of a fallback domain is not present, the client will fall back to a best guess of the default/system DNS resolvers unless this policy option is set to true.
 	// If the `dns_server` field of a fallback domain is not present, the client will fall back to a best guess of the default/system DNS resolvers unless this policy option is set to `true`.
 	DisableAutoFallback *bool `json:"disableAutoFallback,omitempty" tf:"disable_auto_fallback,omitempty"`
@@ -287,6 +299,10 @@ type TrustDeviceDefaultProfileInitParameters struct {
 	// based reauthentication.
 	// Determines whether the WARP client can silently reauthenticate the user with device credentials (Microsoft Entra) instead of prompting for browser-based reauthentication.
 	EnableDeviceCredentialAuthentication *bool `json:"enableDeviceCredentialAuthentication,omitempty" tf:"enable_device_credential_authentication,omitempty"`
+
+	// (Boolean) Determines whether NetBIOS over TCP/IP (NetBT) is enabled on the WARP tunnel interface. (Windows only). NetBT is disabled by default for security reasons.
+	// Determines whether NetBIOS over TCP/IP (NetBT) is enabled on the WARP tunnel interface. (Windows only). NetBT is disabled by default for security reasons.
+	EnableNetbt *bool `json:"enableNetbt,omitempty" tf:"enable_netbt,omitempty"`
 
 	// (Attributes List) List of routes excluded in the WARP client's tunnel. Both 'exclude' and 'include' cannot be set in the same request. (see below for nested schema)
 	Exclude []TrustDeviceDefaultProfileExcludeInitParameters `json:"exclude,omitempty" tf:"exclude,omitempty"`
@@ -301,12 +317,12 @@ type TrustDeviceDefaultProfileInitParameters struct {
 	// (Attributes List) List of routes included in the WARP client's tunnel. Both 'exclude' and 'include' cannot be set in the same request. (see below for nested schema)
 	Include []TrustDeviceDefaultProfileIncludeInitParameters `json:"include,omitempty" tf:"include,omitempty"`
 
-	// (Number) The amount of time in minutes a user is allowed access to their LAN. A value of 0 will allow LAN access until the next WARP reconnection, such as a reboot or a laptop waking from sleep. Note that this field is omitted from the response if null or unset.
-	// The amount of time in minutes a user is allowed access to their LAN. A value of 0 will allow LAN access until the next WARP reconnection, such as a reboot or a laptop waking from sleep. Note that this field is omitted from the response if null or unset.
+	// (Number) The amount of time in minutes a user is allowed access to their LAN. A value of 0 will allow LAN access until the next WARP reconnection, such as a reboot or a laptop waking from sleep. Set to null to unset.
+	// The amount of time in minutes a user is allowed access to their LAN. A value of 0 will allow LAN access until the next WARP reconnection, such as a reboot or a laptop waking from sleep. Set to null to unset.
 	LanAllowMinutes *float64 `json:"lanAllowMinutes,omitempty" tf:"lan_allow_minutes,omitempty"`
 
-	// (Number) The size of the subnet for the local access network. Note that this field is omitted from the response if null or unset.
-	// The size of the subnet for the local access network. Note that this field is omitted from the response if null or unset.
+	// (Number) The size of the subnet for the local access network. Set to null to unset.
+	// The size of the subnet for the local access network. Set to null to unset.
 	LanAllowSubnetSize *float64 `json:"lanAllowSubnetSize,omitempty" tf:"lan_allow_subnet_size,omitempty"`
 
 	// premises DNS server.
@@ -319,6 +335,11 @@ type TrustDeviceDefaultProfileInitParameters struct {
 
 	// (Attributes) (see below for nested schema)
 	ServiceModeV2 *TrustDeviceDefaultProfileServiceModeV2InitParameters `json:"serviceModeV2,omitempty" tf:"service_mode_v2,omitempty"`
+
+	// (Map of String, Deprecated) Deprecated and unused. This field is ignored by the server.
+	// Deprecated and unused. This field is ignored by the server.
+	// +mapType=granular
+	SpeedTestSettings map[string]*string `json:"speedTestSettings,omitempty" tf:"speed_test_settings,omitempty"`
 
 	// (String) The URL to launch when the Send Feedback button is clicked.
 	// The URL to launch when the Send Feedback button is clicked.
@@ -336,7 +357,7 @@ type TrustDeviceDefaultProfileInitParameters struct {
 	// Determines whether uninstalling the WARP client requires an override code. (Windows only).
 	UninstallProtection *bool `json:"uninstallProtection,omitempty" tf:"uninstall_protection,omitempty"`
 
-	// (Attributes) Virtual network access settings for the device. (see below for nested schema)
+	// (Attributes) Virtual network access settings for the device. Both allowed and default are required when configuring virtual_networks for the first time; either may be omitted when updating an existing configuration. (see below for nested schema)
 	VirtualNetworks *TrustDeviceDefaultProfileVirtualNetworksInitParameters `json:"virtualNetworks,omitempty" tf:"virtual_networks,omitempty"`
 }
 
@@ -357,6 +378,14 @@ type TrustDeviceDefaultProfileObservation struct {
 	// Whether to allow devices to leave the organization.
 	AllowedToLeave *bool `json:"allowedToLeave,omitempty" tf:"allowed_to_leave,omitempty"`
 
+	// (List of Map of String, Deprecated) Deprecated and unused. This field is ignored by the server.
+	// Deprecated and unused. This field is ignored by the server.
+	AlwaysExclude []map[string]*string `json:"alwaysExclude,omitempty" tf:"always_exclude,omitempty"`
+
+	// (List of Map of String, Deprecated) Deprecated and unused. This field is ignored by the server.
+	// Deprecated and unused. This field is ignored by the server.
+	AlwaysInclude []map[string]*string `json:"alwaysInclude,omitempty" tf:"always_include,omitempty"`
+
 	// (Number) The amount of time in seconds to reconnect after having been disabled.
 	// The amount of time in seconds to reconnect after having been disabled.
 	AutoConnect *float64 `json:"autoConnect,omitempty" tf:"auto_connect,omitempty"`
@@ -372,6 +401,10 @@ type TrustDeviceDefaultProfileObservation struct {
 	// Whether the policy will be applied to matching devices.
 	Default *bool `json:"default,omitempty" tf:"default,omitempty"`
 
+	// (String) A description of the profile. Set to null to unset.
+	// A description of the profile. Set to null to unset.
+	Description *string `json:"description,omitempty" tf:"description,omitempty"`
+
 	// (Boolean) If the dns_server field of a fallback domain is not present, the client will fall back to a best guess of the default/system DNS resolvers unless this policy option is set to true.
 	// If the `dns_server` field of a fallback domain is not present, the client will fall back to a best guess of the default/system DNS resolvers unless this policy option is set to `true`.
 	DisableAutoFallback *bool `json:"disableAutoFallback,omitempty" tf:"disable_auto_fallback,omitempty"`
@@ -379,6 +412,10 @@ type TrustDeviceDefaultProfileObservation struct {
 	// based reauthentication.
 	// Determines whether the WARP client can silently reauthenticate the user with device credentials (Microsoft Entra) instead of prompting for browser-based reauthentication.
 	EnableDeviceCredentialAuthentication *bool `json:"enableDeviceCredentialAuthentication,omitempty" tf:"enable_device_credential_authentication,omitempty"`
+
+	// (Boolean) Determines whether NetBIOS over TCP/IP (NetBT) is enabled on the WARP tunnel interface. (Windows only). NetBT is disabled by default for security reasons.
+	// Determines whether NetBIOS over TCP/IP (NetBT) is enabled on the WARP tunnel interface. (Windows only). NetBT is disabled by default for security reasons.
+	EnableNetbt *bool `json:"enableNetbt,omitempty" tf:"enable_netbt,omitempty"`
 
 	// (Boolean) Whether the policy will be applied to matching devices.
 	// Whether the policy will be applied to matching devices.
@@ -406,20 +443,20 @@ type TrustDeviceDefaultProfileObservation struct {
 	// (Attributes List) List of routes included in the WARP client's tunnel. Both 'exclude' and 'include' cannot be set in the same request. (see below for nested schema)
 	Include []TrustDeviceDefaultProfileIncludeObservation `json:"include,omitempty" tf:"include,omitempty"`
 
-	// (Number) The amount of time in minutes a user is allowed access to their LAN. A value of 0 will allow LAN access until the next WARP reconnection, such as a reboot or a laptop waking from sleep. Note that this field is omitted from the response if null or unset.
-	// The amount of time in minutes a user is allowed access to their LAN. A value of 0 will allow LAN access until the next WARP reconnection, such as a reboot or a laptop waking from sleep. Note that this field is omitted from the response if null or unset.
+	// (Number) The amount of time in minutes a user is allowed access to their LAN. A value of 0 will allow LAN access until the next WARP reconnection, such as a reboot or a laptop waking from sleep. Set to null to unset.
+	// The amount of time in minutes a user is allowed access to their LAN. A value of 0 will allow LAN access until the next WARP reconnection, such as a reboot or a laptop waking from sleep. Set to null to unset.
 	LanAllowMinutes *float64 `json:"lanAllowMinutes,omitempty" tf:"lan_allow_minutes,omitempty"`
 
-	// (Number) The size of the subnet for the local access network. Note that this field is omitted from the response if null or unset.
-	// The size of the subnet for the local access network. Note that this field is omitted from the response if null or unset.
+	// (Number) The size of the subnet for the local access network. Set to null to unset.
+	// The size of the subnet for the local access network. Set to null to unset.
 	LanAllowSubnetSize *float64 `json:"lanAllowSubnetSize,omitempty" tf:"lan_allow_subnet_size,omitempty"`
 
 	// (String)
 	PolicyID *string `json:"policyId,omitempty" tf:"policy_id,omitempty"`
 
-	// (String) The client type to which the device settings profile applies. This field is set when the profile is created and cannot be changed.
+	// (String) The client type to which the device settings profile applies. This field is set when the profile is created, cannot be changed, and is ignored on updates.
 	// Available values: "warp", "browser_extension".
-	// The client type to which the device settings profile applies. This field is set when the profile is created and cannot be changed.
+	// The client type to which the device settings profile applies. This field is set when the profile is created, cannot be changed, and is ignored on updates.
 	// Available values: "warp", "browser_extension".
 	ProfileType *string `json:"profileType,omitempty" tf:"profile_type,omitempty"`
 
@@ -433,6 +470,11 @@ type TrustDeviceDefaultProfileObservation struct {
 
 	// (Attributes) (see below for nested schema)
 	ServiceModeV2 *TrustDeviceDefaultProfileServiceModeV2Observation `json:"serviceModeV2,omitempty" tf:"service_mode_v2,omitempty"`
+
+	// (Map of String, Deprecated) Deprecated and unused. This field is ignored by the server.
+	// Deprecated and unused. This field is ignored by the server.
+	// +mapType=granular
+	SpeedTestSettings map[string]*string `json:"speedTestSettings,omitempty" tf:"speed_test_settings,omitempty"`
 
 	// (String) The URL to launch when the Send Feedback button is clicked.
 	// The URL to launch when the Send Feedback button is clicked.
@@ -450,7 +492,7 @@ type TrustDeviceDefaultProfileObservation struct {
 	// Determines whether uninstalling the WARP client requires an override code. (Windows only).
 	UninstallProtection *bool `json:"uninstallProtection,omitempty" tf:"uninstall_protection,omitempty"`
 
-	// (Attributes) Virtual network access settings for the device. (see below for nested schema)
+	// (Attributes) Virtual network access settings for the device. Both allowed and default are required when configuring virtual_networks for the first time; either may be omitted when updating an existing configuration. (see below for nested schema)
 	VirtualNetworks *TrustDeviceDefaultProfileVirtualNetworksObservation `json:"virtualNetworks,omitempty" tf:"virtual_networks,omitempty"`
 }
 
@@ -475,6 +517,16 @@ type TrustDeviceDefaultProfileParameters struct {
 	// +kubebuilder:validation:Optional
 	AllowedToLeave *bool `json:"allowedToLeave,omitempty" tf:"allowed_to_leave,omitempty"`
 
+	// (List of Map of String, Deprecated) Deprecated and unused. This field is ignored by the server.
+	// Deprecated and unused. This field is ignored by the server.
+	// +kubebuilder:validation:Optional
+	AlwaysExclude []map[string]*string `json:"alwaysExclude,omitempty" tf:"always_exclude,omitempty"`
+
+	// (List of Map of String, Deprecated) Deprecated and unused. This field is ignored by the server.
+	// Deprecated and unused. This field is ignored by the server.
+	// +kubebuilder:validation:Optional
+	AlwaysInclude []map[string]*string `json:"alwaysInclude,omitempty" tf:"always_include,omitempty"`
+
 	// (Number) The amount of time in seconds to reconnect after having been disabled.
 	// The amount of time in seconds to reconnect after having been disabled.
 	// +kubebuilder:validation:Optional
@@ -489,6 +541,11 @@ type TrustDeviceDefaultProfileParameters struct {
 	// +kubebuilder:validation:Optional
 	DNSSearchSuffixes []TrustDeviceDefaultProfileDNSSearchSuffixesParameters `json:"dnsSearchSuffixes,omitempty" tf:"dns_search_suffixes,omitempty"`
 
+	// (String) A description of the profile. Set to null to unset.
+	// A description of the profile. Set to null to unset.
+	// +kubebuilder:validation:Optional
+	Description *string `json:"description,omitempty" tf:"description,omitempty"`
+
 	// (Boolean) If the dns_server field of a fallback domain is not present, the client will fall back to a best guess of the default/system DNS resolvers unless this policy option is set to true.
 	// If the `dns_server` field of a fallback domain is not present, the client will fall back to a best guess of the default/system DNS resolvers unless this policy option is set to `true`.
 	// +kubebuilder:validation:Optional
@@ -498,6 +555,11 @@ type TrustDeviceDefaultProfileParameters struct {
 	// Determines whether the WARP client can silently reauthenticate the user with device credentials (Microsoft Entra) instead of prompting for browser-based reauthentication.
 	// +kubebuilder:validation:Optional
 	EnableDeviceCredentialAuthentication *bool `json:"enableDeviceCredentialAuthentication,omitempty" tf:"enable_device_credential_authentication,omitempty"`
+
+	// (Boolean) Determines whether NetBIOS over TCP/IP (NetBT) is enabled on the WARP tunnel interface. (Windows only). NetBT is disabled by default for security reasons.
+	// Determines whether NetBIOS over TCP/IP (NetBT) is enabled on the WARP tunnel interface. (Windows only). NetBT is disabled by default for security reasons.
+	// +kubebuilder:validation:Optional
+	EnableNetbt *bool `json:"enableNetbt,omitempty" tf:"enable_netbt,omitempty"`
 
 	// (Attributes List) List of routes excluded in the WARP client's tunnel. Both 'exclude' and 'include' cannot be set in the same request. (see below for nested schema)
 	// +kubebuilder:validation:Optional
@@ -516,13 +578,13 @@ type TrustDeviceDefaultProfileParameters struct {
 	// +kubebuilder:validation:Optional
 	Include []TrustDeviceDefaultProfileIncludeParameters `json:"include,omitempty" tf:"include,omitempty"`
 
-	// (Number) The amount of time in minutes a user is allowed access to their LAN. A value of 0 will allow LAN access until the next WARP reconnection, such as a reboot or a laptop waking from sleep. Note that this field is omitted from the response if null or unset.
-	// The amount of time in minutes a user is allowed access to their LAN. A value of 0 will allow LAN access until the next WARP reconnection, such as a reboot or a laptop waking from sleep. Note that this field is omitted from the response if null or unset.
+	// (Number) The amount of time in minutes a user is allowed access to their LAN. A value of 0 will allow LAN access until the next WARP reconnection, such as a reboot or a laptop waking from sleep. Set to null to unset.
+	// The amount of time in minutes a user is allowed access to their LAN. A value of 0 will allow LAN access until the next WARP reconnection, such as a reboot or a laptop waking from sleep. Set to null to unset.
 	// +kubebuilder:validation:Optional
 	LanAllowMinutes *float64 `json:"lanAllowMinutes,omitempty" tf:"lan_allow_minutes,omitempty"`
 
-	// (Number) The size of the subnet for the local access network. Note that this field is omitted from the response if null or unset.
-	// The size of the subnet for the local access network. Note that this field is omitted from the response if null or unset.
+	// (Number) The size of the subnet for the local access network. Set to null to unset.
+	// The size of the subnet for the local access network. Set to null to unset.
 	// +kubebuilder:validation:Optional
 	LanAllowSubnetSize *float64 `json:"lanAllowSubnetSize,omitempty" tf:"lan_allow_subnet_size,omitempty"`
 
@@ -539,6 +601,12 @@ type TrustDeviceDefaultProfileParameters struct {
 	// (Attributes) (see below for nested schema)
 	// +kubebuilder:validation:Optional
 	ServiceModeV2 *TrustDeviceDefaultProfileServiceModeV2Parameters `json:"serviceModeV2,omitempty" tf:"service_mode_v2,omitempty"`
+
+	// (Map of String, Deprecated) Deprecated and unused. This field is ignored by the server.
+	// Deprecated and unused. This field is ignored by the server.
+	// +kubebuilder:validation:Optional
+	// +mapType=granular
+	SpeedTestSettings map[string]*string `json:"speedTestSettings,omitempty" tf:"speed_test_settings,omitempty"`
 
 	// (String) The URL to launch when the Send Feedback button is clicked.
 	// The URL to launch when the Send Feedback button is clicked.
@@ -560,7 +628,7 @@ type TrustDeviceDefaultProfileParameters struct {
 	// +kubebuilder:validation:Optional
 	UninstallProtection *bool `json:"uninstallProtection,omitempty" tf:"uninstall_protection,omitempty"`
 
-	// (Attributes) Virtual network access settings for the device. (see below for nested schema)
+	// (Attributes) Virtual network access settings for the device. Both allowed and default are required when configuring virtual_networks for the first time; either may be omitted when updating an existing configuration. (see below for nested schema)
 	// +kubebuilder:validation:Optional
 	VirtualNetworks *TrustDeviceDefaultProfileVirtualNetworksParameters `json:"virtualNetworks,omitempty" tf:"virtual_networks,omitempty"`
 }
@@ -627,12 +695,12 @@ type TrustDeviceDefaultProfileVirtualNetworksParameters struct {
 	// (List of String) List of virtual network IDs the device is allowed to access. When virtual_networks is set, at least one entry is required.
 	// List of virtual network IDs the device is allowed to access. When virtual_networks is set, at least one entry is required.
 	// +kubebuilder:validation:Optional
-	Allowed []*string `json:"allowed" tf:"allowed,omitempty"`
+	Allowed []*string `json:"allowed,omitempty" tf:"allowed,omitempty"`
 
 	// (Boolean) Whether the policy will be applied to matching devices.
 	// The default virtual network ID. Must be included in the `allowed` list.
 	// +kubebuilder:validation:Optional
-	Default *string `json:"default" tf:"default,omitempty"`
+	Default *string `json:"default,omitempty" tf:"default,omitempty"`
 }
 
 // TrustDeviceDefaultProfileSpec defines the desired state of TrustDeviceDefaultProfile

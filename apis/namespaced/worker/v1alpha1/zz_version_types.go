@@ -1998,7 +1998,10 @@ type VersionInitParameters struct {
 	// (Attributes) Configuration for assets within a Worker.
 	Assets *AssetsInitParameters `json:"assets,omitempty" tf:"assets,omitempty"`
 
-	// upload-metadata/#bindings. (see below for nested schema)
+	// (Attributes List) Bindings attached to the version, as an array of objects that
+	// each name themselves. A create or patch request can send
+	// bindings or env, and a read returns both. A request that
+	// sends both fails with error 10021. (see below for nested schema)
 	Bindings []BindingsInitParameters `json:"bindings,omitempty" tf:"bindings,omitempty"`
 
 	// (Attributes) Global CacheW configuration for the Worker. When caching is on,
@@ -2086,7 +2089,10 @@ type VersionObservation struct {
 	// Identifier of the user who created the version.
 	AuthorID *string `json:"authorId,omitempty" tf:"author_id,omitempty"`
 
-	// upload-metadata/#bindings. (see below for nested schema)
+	// (Attributes List) Bindings attached to the version, as an array of objects that
+	// each name themselves. A create or patch request can send
+	// bindings or env, and a read returns both. A request that
+	// sends both fails with error 10021. (see below for nested schema)
 	Bindings []BindingsObservation `json:"bindings,omitempty" tf:"bindings,omitempty"`
 
 	// (Attributes) Global CacheW configuration for the Worker. When caching is on,
@@ -2203,7 +2209,10 @@ type VersionParameters struct {
 	// +kubebuilder:validation:Optional
 	Assets *AssetsParameters `json:"assets,omitempty" tf:"assets,omitempty"`
 
-	// upload-metadata/#bindings. (see below for nested schema)
+	// (Attributes List) Bindings attached to the version, as an array of objects that
+	// each name themselves. A create or patch request can send
+	// bindings or env, and a read returns both. A request that
+	// sends both fails with error 10021. (see below for nested schema)
 	// +kubebuilder:validation:Optional
 	Bindings []BindingsParameters `json:"bindings,omitempty" tf:"bindings,omitempty"`
 

@@ -11,7 +11,7 @@ spec:
   forProvider:
     frequency: monthly
     ratePlan:
-      id: free
+      id: business
       scope: zone
     zoneIdSelector:
       matchLabels:

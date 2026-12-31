@@ -13,6 +13,54 @@ import (
 	v2 "github.com/crossplane/crossplane/apis/v2/core/v2"
 )
 
+type AgentsInitParameters struct {
+
+	// (Boolean) Whether observability is enabled for the Worker.
+	// Whether Agents observability is enabled for the Worker.
+	Enabled *bool `json:"enabled,omitempty" tf:"enabled,omitempty"`
+
+	// (Number) The sampling rate for observability. From 0 to 1 (1 = 100%, 0.1 = 10%).
+	// The sampling rate for Agents observability. From 0 to 1 (1 = 100%, 0.1 = 10%).
+	HeadSamplingRate *float64 `json:"headSamplingRate,omitempty" tf:"head_sampling_rate,omitempty"`
+
+	// (Boolean) Whether Agents observability data is persisted for the Worker.
+	// Whether Agents observability data is persisted for the Worker.
+	Persist *bool `json:"persist,omitempty" tf:"persist,omitempty"`
+}
+
+type AgentsObservation struct {
+
+	// (Boolean) Whether observability is enabled for the Worker.
+	// Whether Agents observability is enabled for the Worker.
+	Enabled *bool `json:"enabled,omitempty" tf:"enabled,omitempty"`
+
+	// (Number) The sampling rate for observability. From 0 to 1 (1 = 100%, 0.1 = 10%).
+	// The sampling rate for Agents observability. From 0 to 1 (1 = 100%, 0.1 = 10%).
+	HeadSamplingRate *float64 `json:"headSamplingRate,omitempty" tf:"head_sampling_rate,omitempty"`
+
+	// (Boolean) Whether Agents observability data is persisted for the Worker.
+	// Whether Agents observability data is persisted for the Worker.
+	Persist *bool `json:"persist,omitempty" tf:"persist,omitempty"`
+}
+
+type AgentsParameters struct {
+
+	// (Boolean) Whether observability is enabled for the Worker.
+	// Whether Agents observability is enabled for the Worker.
+	// +kubebuilder:validation:Optional
+	Enabled *bool `json:"enabled,omitempty" tf:"enabled,omitempty"`
+
+	// (Number) The sampling rate for observability. From 0 to 1 (1 = 100%, 0.1 = 10%).
+	// The sampling rate for Agents observability. From 0 to 1 (1 = 100%, 0.1 = 10%).
+	// +kubebuilder:validation:Optional
+	HeadSamplingRate *float64 `json:"headSamplingRate,omitempty" tf:"head_sampling_rate,omitempty"`
+
+	// (Boolean) Whether Agents observability data is persisted for the Worker.
+	// Whether Agents observability data is persisted for the Worker.
+	// +kubebuilder:validation:Optional
+	Persist *bool `json:"persist,omitempty" tf:"persist,omitempty"`
+}
+
 type CacheOptionsInitParameters struct {
 
 	// (Boolean) Whether cached responses are shared across Worker version
@@ -242,7 +290,7 @@ type LogsInitParameters struct {
 	// Whether [invocation logs](https://developers.cloudflare.com/workers/observability/logs/workers-logs/#invocation-logs) are enabled for the Worker.
 	InvocationLogs *bool `json:"invocationLogs,omitempty" tf:"invocation_logs,omitempty"`
 
-	// (Boolean) Whether log persistence is enabled for the Worker.
+	// (Boolean) Whether Agents observability data is persisted for the Worker.
 	// Whether log persistence is enabled for the Worker.
 	Persist *bool `json:"persist,omitempty" tf:"persist,omitempty"`
 }
@@ -265,7 +313,7 @@ type LogsObservation struct {
 	// Whether [invocation logs](https://developers.cloudflare.com/workers/observability/logs/workers-logs/#invocation-logs) are enabled for the Worker.
 	InvocationLogs *bool `json:"invocationLogs,omitempty" tf:"invocation_logs,omitempty"`
 
-	// (Boolean) Whether log persistence is enabled for the Worker.
+	// (Boolean) Whether Agents observability data is persisted for the Worker.
 	// Whether log persistence is enabled for the Worker.
 	Persist *bool `json:"persist,omitempty" tf:"persist,omitempty"`
 }
@@ -292,13 +340,64 @@ type LogsParameters struct {
 	// +kubebuilder:validation:Optional
 	InvocationLogs *bool `json:"invocationLogs,omitempty" tf:"invocation_logs,omitempty"`
 
-	// (Boolean) Whether log persistence is enabled for the Worker.
+	// (Boolean) Whether Agents observability data is persisted for the Worker.
 	// Whether log persistence is enabled for the Worker.
 	// +kubebuilder:validation:Optional
 	Persist *bool `json:"persist,omitempty" tf:"persist,omitempty"`
 }
 
+type ObservabilityAgentsInitParameters struct {
+
+	// (Boolean) Whether observability is enabled for the Worker.
+	// Whether Agents observability is enabled for the Worker.
+	Enabled *bool `json:"enabled,omitempty" tf:"enabled,omitempty"`
+
+	// (Number) The sampling rate for observability. From 0 to 1 (1 = 100%, 0.1 = 10%).
+	// The sampling rate for Agents observability. From 0 to 1 (1 = 100%, 0.1 = 10%).
+	HeadSamplingRate *float64 `json:"headSamplingRate,omitempty" tf:"head_sampling_rate,omitempty"`
+
+	// (Boolean) Whether Agents observability data is persisted for the Worker.
+	// Whether Agents observability data is persisted for the Worker.
+	Persist *bool `json:"persist,omitempty" tf:"persist,omitempty"`
+}
+
+type ObservabilityAgentsObservation struct {
+
+	// (Boolean) Whether observability is enabled for the Worker.
+	// Whether Agents observability is enabled for the Worker.
+	Enabled *bool `json:"enabled,omitempty" tf:"enabled,omitempty"`
+
+	// (Number) The sampling rate for observability. From 0 to 1 (1 = 100%, 0.1 = 10%).
+	// The sampling rate for Agents observability. From 0 to 1 (1 = 100%, 0.1 = 10%).
+	HeadSamplingRate *float64 `json:"headSamplingRate,omitempty" tf:"head_sampling_rate,omitempty"`
+
+	// (Boolean) Whether Agents observability data is persisted for the Worker.
+	// Whether Agents observability data is persisted for the Worker.
+	Persist *bool `json:"persist,omitempty" tf:"persist,omitempty"`
+}
+
+type ObservabilityAgentsParameters struct {
+
+	// (Boolean) Whether observability is enabled for the Worker.
+	// Whether Agents observability is enabled for the Worker.
+	// +kubebuilder:validation:Optional
+	Enabled *bool `json:"enabled,omitempty" tf:"enabled,omitempty"`
+
+	// (Number) The sampling rate for observability. From 0 to 1 (1 = 100%, 0.1 = 10%).
+	// The sampling rate for Agents observability. From 0 to 1 (1 = 100%, 0.1 = 10%).
+	// +kubebuilder:validation:Optional
+	HeadSamplingRate *float64 `json:"headSamplingRate,omitempty" tf:"head_sampling_rate,omitempty"`
+
+	// (Boolean) Whether Agents observability data is persisted for the Worker.
+	// Whether Agents observability data is persisted for the Worker.
+	// +kubebuilder:validation:Optional
+	Persist *bool `json:"persist,omitempty" tf:"persist,omitempty"`
+}
+
 type ObservabilityInitParameters struct {
+
+	// (Attributes) Agents observability settings for the Worker. (see below for nested schema)
+	Agents *AgentsInitParameters `json:"agents,omitempty" tf:"agents,omitempty"`
 
 	// (Boolean) Whether observability is enabled for the Worker.
 	// Whether observability is enabled for the Worker.
@@ -313,6 +412,10 @@ type ObservabilityInitParameters struct {
 
 	// (Attributes) Log settings for the Worker. (see below for nested schema)
 	Logs *LogsInitParameters `json:"logs,omitempty" tf:"logs,omitempty"`
+
+	// (Boolean) Whether query strings are removed from request URLs in logs and traces.
+	// Whether query strings are removed from request URLs in logs and traces.
+	RedactQueryString *bool `json:"redactQueryString,omitempty" tf:"redact_query_string,omitempty"`
 
 	// (Attributes) Trace settings for the Worker. (see below for nested schema)
 	Traces *TracesInitParameters `json:"traces,omitempty" tf:"traces,omitempty"`
@@ -358,7 +461,7 @@ type ObservabilityLogsInitParameters struct {
 	// Whether [invocation logs](https://developers.cloudflare.com/workers/observability/logs/workers-logs/#invocation-logs) are enabled for the Worker.
 	InvocationLogs *bool `json:"invocationLogs,omitempty" tf:"invocation_logs,omitempty"`
 
-	// (Boolean) Whether log persistence is enabled for the Worker.
+	// (Boolean) Whether Agents observability data is persisted for the Worker.
 	// Whether log persistence is enabled for the Worker.
 	Persist *bool `json:"persist,omitempty" tf:"persist,omitempty"`
 }
@@ -381,7 +484,7 @@ type ObservabilityLogsObservation struct {
 	// Whether [invocation logs](https://developers.cloudflare.com/workers/observability/logs/workers-logs/#invocation-logs) are enabled for the Worker.
 	InvocationLogs *bool `json:"invocationLogs,omitempty" tf:"invocation_logs,omitempty"`
 
-	// (Boolean) Whether log persistence is enabled for the Worker.
+	// (Boolean) Whether Agents observability data is persisted for the Worker.
 	// Whether log persistence is enabled for the Worker.
 	Persist *bool `json:"persist,omitempty" tf:"persist,omitempty"`
 }
@@ -408,13 +511,16 @@ type ObservabilityLogsParameters struct {
 	// +kubebuilder:validation:Optional
 	InvocationLogs *bool `json:"invocationLogs,omitempty" tf:"invocation_logs,omitempty"`
 
-	// (Boolean) Whether log persistence is enabled for the Worker.
+	// (Boolean) Whether Agents observability data is persisted for the Worker.
 	// Whether log persistence is enabled for the Worker.
 	// +kubebuilder:validation:Optional
 	Persist *bool `json:"persist,omitempty" tf:"persist,omitempty"`
 }
 
 type ObservabilityObservation struct {
+
+	// (Attributes) Agents observability settings for the Worker. (see below for nested schema)
+	Agents *AgentsObservation `json:"agents,omitempty" tf:"agents,omitempty"`
 
 	// (Boolean) Whether observability is enabled for the Worker.
 	// Whether observability is enabled for the Worker.
@@ -430,11 +536,19 @@ type ObservabilityObservation struct {
 	// (Attributes) Log settings for the Worker. (see below for nested schema)
 	Logs *LogsObservation `json:"logs,omitempty" tf:"logs,omitempty"`
 
+	// (Boolean) Whether query strings are removed from request URLs in logs and traces.
+	// Whether query strings are removed from request URLs in logs and traces.
+	RedactQueryString *bool `json:"redactQueryString,omitempty" tf:"redact_query_string,omitempty"`
+
 	// (Attributes) Trace settings for the Worker. (see below for nested schema)
 	Traces *TracesObservation `json:"traces,omitempty" tf:"traces,omitempty"`
 }
 
 type ObservabilityParameters struct {
+
+	// (Attributes) Agents observability settings for the Worker. (see below for nested schema)
+	// +kubebuilder:validation:Optional
+	Agents *AgentsParameters `json:"agents,omitempty" tf:"agents,omitempty"`
 
 	// (Boolean) Whether observability is enabled for the Worker.
 	// Whether observability is enabled for the Worker.
@@ -453,6 +567,11 @@ type ObservabilityParameters struct {
 	// (Attributes) Log settings for the Worker. (see below for nested schema)
 	// +kubebuilder:validation:Optional
 	Logs *LogsParameters `json:"logs,omitempty" tf:"logs,omitempty"`
+
+	// (Boolean) Whether query strings are removed from request URLs in logs and traces.
+	// Whether query strings are removed from request URLs in logs and traces.
+	// +kubebuilder:validation:Optional
+	RedactQueryString *bool `json:"redactQueryString,omitempty" tf:"redact_query_string,omitempty"`
 
 	// (Attributes) Trace settings for the Worker. (see below for nested schema)
 	// +kubebuilder:validation:Optional
@@ -473,7 +592,7 @@ type ObservabilityTracesInitParameters struct {
 	// The sampling rate for traces. From 0 to 1 (1 = 100%, 0.1 = 10%).
 	HeadSamplingRate *float64 `json:"headSamplingRate,omitempty" tf:"head_sampling_rate,omitempty"`
 
-	// (Boolean) Whether log persistence is enabled for the Worker.
+	// (Boolean) Whether Agents observability data is persisted for the Worker.
 	// Whether trace persistence is enabled for the Worker.
 	Persist *bool `json:"persist,omitempty" tf:"persist,omitempty"`
 
@@ -498,7 +617,7 @@ type ObservabilityTracesObservation struct {
 	// The sampling rate for traces. From 0 to 1 (1 = 100%, 0.1 = 10%).
 	HeadSamplingRate *float64 `json:"headSamplingRate,omitempty" tf:"head_sampling_rate,omitempty"`
 
-	// (Boolean) Whether log persistence is enabled for the Worker.
+	// (Boolean) Whether Agents observability data is persisted for the Worker.
 	// Whether trace persistence is enabled for the Worker.
 	Persist *bool `json:"persist,omitempty" tf:"persist,omitempty"`
 
@@ -526,7 +645,7 @@ type ObservabilityTracesParameters struct {
 	// +kubebuilder:validation:Optional
 	HeadSamplingRate *float64 `json:"headSamplingRate,omitempty" tf:"head_sampling_rate,omitempty"`
 
-	// (Boolean) Whether log persistence is enabled for the Worker.
+	// (Boolean) Whether Agents observability data is persisted for the Worker.
 	// Whether trace persistence is enabled for the Worker.
 	// +kubebuilder:validation:Optional
 	Persist *bool `json:"persist,omitempty" tf:"persist,omitempty"`
@@ -646,6 +765,9 @@ type PreviewsBaseConfigInitParameters struct {
 
 type PreviewsBaseConfigObservabilityInitParameters struct {
 
+	// (Attributes) Agents observability settings for the Worker. (see below for nested schema)
+	Agents *ObservabilityAgentsInitParameters `json:"agents,omitempty" tf:"agents,omitempty"`
+
 	// (Boolean) Whether observability is enabled for the Worker.
 	// Whether observability is enabled for the Worker.
 	Enabled *bool `json:"enabled,omitempty" tf:"enabled,omitempty"`
@@ -670,6 +792,9 @@ type PreviewsBaseConfigObservabilityInitParameters struct {
 
 type PreviewsBaseConfigObservabilityObservation struct {
 
+	// (Attributes) Agents observability settings for the Worker. (see below for nested schema)
+	Agents *ObservabilityAgentsObservation `json:"agents,omitempty" tf:"agents,omitempty"`
+
 	// (Boolean) Whether observability is enabled for the Worker.
 	// Whether observability is enabled for the Worker.
 	Enabled *bool `json:"enabled,omitempty" tf:"enabled,omitempty"`
@@ -693,6 +818,10 @@ type PreviewsBaseConfigObservabilityObservation struct {
 }
 
 type PreviewsBaseConfigObservabilityParameters struct {
+
+	// (Attributes) Agents observability settings for the Worker. (see below for nested schema)
+	// +kubebuilder:validation:Optional
+	Agents *ObservabilityAgentsParameters `json:"agents,omitempty" tf:"agents,omitempty"`
 
 	// (Boolean) Whether observability is enabled for the Worker.
 	// Whether observability is enabled for the Worker.
@@ -951,7 +1080,7 @@ type TracesInitParameters struct {
 	// The sampling rate for traces. From 0 to 1 (1 = 100%, 0.1 = 10%).
 	HeadSamplingRate *float64 `json:"headSamplingRate,omitempty" tf:"head_sampling_rate,omitempty"`
 
-	// (Boolean) Whether log persistence is enabled for the Worker.
+	// (Boolean) Whether Agents observability data is persisted for the Worker.
 	// Whether trace persistence is enabled for the Worker.
 	Persist *bool `json:"persist,omitempty" tf:"persist,omitempty"`
 
@@ -976,7 +1105,7 @@ type TracesObservation struct {
 	// The sampling rate for traces. From 0 to 1 (1 = 100%, 0.1 = 10%).
 	HeadSamplingRate *float64 `json:"headSamplingRate,omitempty" tf:"head_sampling_rate,omitempty"`
 
-	// (Boolean) Whether log persistence is enabled for the Worker.
+	// (Boolean) Whether Agents observability data is persisted for the Worker.
 	// Whether trace persistence is enabled for the Worker.
 	Persist *bool `json:"persist,omitempty" tf:"persist,omitempty"`
 
@@ -1004,7 +1133,7 @@ type TracesParameters struct {
 	// +kubebuilder:validation:Optional
 	HeadSamplingRate *float64 `json:"headSamplingRate,omitempty" tf:"head_sampling_rate,omitempty"`
 
-	// (Boolean) Whether log persistence is enabled for the Worker.
+	// (Boolean) Whether Agents observability data is persisted for the Worker.
 	// Whether trace persistence is enabled for the Worker.
 	// +kubebuilder:validation:Optional
 	Persist *bool `json:"persist,omitempty" tf:"persist,omitempty"`

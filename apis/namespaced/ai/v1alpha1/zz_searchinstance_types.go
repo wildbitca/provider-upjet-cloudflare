@@ -145,6 +145,38 @@ type CustomMetadataParameters struct {
 	FieldName *string `json:"fieldName" tf:"field_name,omitempty"`
 }
 
+type D1InitParameters struct {
+
+	// Read-only SELECT query run against the D1 database. It must return an `id` column that uniquely identifies each row. Columns named `title` and `content` set the document title and body, and up to 5 `meta_*` columns become filterable custom metadata; any other column is indexed as a labelled field. Every sync reads the full result, up to 100,000 rows, with the instance's token, and those reads count against your D1 usage. Leading and trailing whitespace is trimmed before the query is stored.
+	Query *string `json:"query,omitempty" tf:"query,omitempty"`
+
+	// How each row is rendered into the indexed document: labelled renders the title, the labelled fields, then the content; content_only renders the title and content (labelled fields only when there is no content); key_value renders every column as name: value; json renders every column as a JSON object.
+	// Available values: "labelled", "content_only", "key_value", "json".
+	Template *string `json:"template,omitempty" tf:"template,omitempty"`
+}
+
+type D1Observation struct {
+
+	// Read-only SELECT query run against the D1 database. It must return an `id` column that uniquely identifies each row. Columns named `title` and `content` set the document title and body, and up to 5 `meta_*` columns become filterable custom metadata; any other column is indexed as a labelled field. Every sync reads the full result, up to 100,000 rows, with the instance's token, and those reads count against your D1 usage. Leading and trailing whitespace is trimmed before the query is stored.
+	Query *string `json:"query,omitempty" tf:"query,omitempty"`
+
+	// How each row is rendered into the indexed document: labelled renders the title, the labelled fields, then the content; content_only renders the title and content (labelled fields only when there is no content); key_value renders every column as name: value; json renders every column as a JSON object.
+	// Available values: "labelled", "content_only", "key_value", "json".
+	Template *string `json:"template,omitempty" tf:"template,omitempty"`
+}
+
+type D1Parameters struct {
+
+	// Read-only SELECT query run against the D1 database. It must return an `id` column that uniquely identifies each row. Columns named `title` and `content` set the document title and body, and up to 5 `meta_*` columns become filterable custom metadata; any other column is indexed as a labelled field. Every sync reads the full result, up to 100,000 rows, with the instance's token, and those reads count against your D1 usage. Leading and trailing whitespace is trimmed before the query is stored.
+	// +kubebuilder:validation:Optional
+	Query *string `json:"query" tf:"query,omitempty"`
+
+	// How each row is rendered into the indexed document: labelled renders the title, the labelled fields, then the content; content_only renders the title and content (labelled fields only when there is no content); key_value renders every column as name: value; json renders every column as a JSON object.
+	// Available values: "labelled", "content_only", "key_value", "json".
+	// +kubebuilder:validation:Optional
+	Template *string `json:"template,omitempty" tf:"template,omitempty"`
+}
+
 type DiscoverOptionsInitParameters struct {
 
 	// Maximum link-follow depth from the seed URL.
@@ -248,7 +280,10 @@ type IndexMethodParameters struct {
 
 type IndexingOptionsInitParameters struct {
 
-	// Tokenizer used for keyword search indexing. porter provides word-level tokenization with Porter stemming (good for natural language queries). trigram enables character-level substring matching (good for partial matches, code, identifiers). Changing this triggers a full re-index. Defaults to porter.
+	// Generates a per-file summary, topics, and keywords during indexing for text files and media transcripts of at least three chunks. The summary and keywords are stored as the item's context metadata (a context you set is kept), and the topics are added to chunk context headers where they fit. Best effort: a file whose summary fails is indexed without one. The model calls are billed to your account through the instance's AI Gateway. Changing this triggers a full re-index. Defaults to false.
+	FileSummary *bool `json:"fileSummary,omitempty" tf:"file_summary,omitempty"`
+
+	// Tokenizer used for keyword search indexing. porter provides word-level tokenization with Porter stemming (good for natural language queries). trigram enables character-level substring matching (good for partial matches, code, identifiers). Changing this rebuilds the keyword index and triggers a full re-index. Defaults to porter on create; on update, omitting it keeps the current tokenizer.
 	// Available values: "porter", "trigram".
 	KeywordTokenizer *string `json:"keywordTokenizer,omitempty" tf:"keyword_tokenizer,omitempty"`
 
@@ -258,7 +293,10 @@ type IndexingOptionsInitParameters struct {
 
 type IndexingOptionsObservation struct {
 
-	// Tokenizer used for keyword search indexing. porter provides word-level tokenization with Porter stemming (good for natural language queries). trigram enables character-level substring matching (good for partial matches, code, identifiers). Changing this triggers a full re-index. Defaults to porter.
+	// Generates a per-file summary, topics, and keywords during indexing for text files and media transcripts of at least three chunks. The summary and keywords are stored as the item's context metadata (a context you set is kept), and the topics are added to chunk context headers where they fit. Best effort: a file whose summary fails is indexed without one. The model calls are billed to your account through the instance's AI Gateway. Changing this triggers a full re-index. Defaults to false.
+	FileSummary *bool `json:"fileSummary,omitempty" tf:"file_summary,omitempty"`
+
+	// Tokenizer used for keyword search indexing. porter provides word-level tokenization with Porter stemming (good for natural language queries). trigram enables character-level substring matching (good for partial matches, code, identifiers). Changing this rebuilds the keyword index and triggers a full re-index. Defaults to porter on create; on update, omitting it keeps the current tokenizer.
 	// Available values: "porter", "trigram".
 	KeywordTokenizer *string `json:"keywordTokenizer,omitempty" tf:"keyword_tokenizer,omitempty"`
 
@@ -268,7 +306,11 @@ type IndexingOptionsObservation struct {
 
 type IndexingOptionsParameters struct {
 
-	// Tokenizer used for keyword search indexing. porter provides word-level tokenization with Porter stemming (good for natural language queries). trigram enables character-level substring matching (good for partial matches, code, identifiers). Changing this triggers a full re-index. Defaults to porter.
+	// Generates a per-file summary, topics, and keywords during indexing for text files and media transcripts of at least three chunks. The summary and keywords are stored as the item's context metadata (a context you set is kept), and the topics are added to chunk context headers where they fit. Best effort: a file whose summary fails is indexed without one. The model calls are billed to your account through the instance's AI Gateway. Changing this triggers a full re-index. Defaults to false.
+	// +kubebuilder:validation:Optional
+	FileSummary *bool `json:"fileSummary,omitempty" tf:"file_summary,omitempty"`
+
+	// Tokenizer used for keyword search indexing. porter provides word-level tokenization with Porter stemming (good for natural language queries). trigram enables character-level substring matching (good for partial matches, code, identifiers). Changing this rebuilds the keyword index and triggers a full re-index. Defaults to porter on create; on update, omitting it keeps the current tokenizer.
 	// Available values: "porter", "trigram".
 	// +kubebuilder:validation:Optional
 	KeywordTokenizer *string `json:"keywordTokenizer,omitempty" tf:"keyword_tokenizer,omitempty"`
@@ -331,6 +373,11 @@ type MetadataParameters struct {
 }
 
 type ParseOptionsInitParameters struct {
+
+	// Page load event Browser Rendering waits for before capturing content. Defaults to `networkidle2` when omitted. Use `load` or `domcontentloaded` for pages that keep network connections open and never reach network idle. Ignored when `use_browser_rendering` is false.
+	// Available values: "load", "domcontentloaded", "networkidle0", "networkidle2".
+	BrowserRenderingWaitUntil *string `json:"browserRenderingWaitUntil,omitempty" tf:"browser_rendering_wait_until,omitempty"`
+
 	ContentSelector []ContentSelectorInitParameters `json:"contentSelector,omitempty" tf:"content_selector,omitempty"`
 
 	// Up to 5 custom HTTP headers sent with each crawl request. Names must use RFC-7230 token characters, excluding spaces, colons, and control characters. Values must use HTAB and printable ASCII only, excluding CR and LF.
@@ -346,6 +393,11 @@ type ParseOptionsInitParameters struct {
 }
 
 type ParseOptionsObservation struct {
+
+	// Page load event Browser Rendering waits for before capturing content. Defaults to `networkidle2` when omitted. Use `load` or `domcontentloaded` for pages that keep network connections open and never reach network idle. Ignored when `use_browser_rendering` is false.
+	// Available values: "load", "domcontentloaded", "networkidle0", "networkidle2".
+	BrowserRenderingWaitUntil *string `json:"browserRenderingWaitUntil,omitempty" tf:"browser_rendering_wait_until,omitempty"`
+
 	ContentSelector []ContentSelectorObservation `json:"contentSelector,omitempty" tf:"content_selector,omitempty"`
 
 	// Up to 5 custom HTTP headers sent with each crawl request. Names must use RFC-7230 token characters, excluding spaces, colons, and control characters. Values must use HTAB and printable ASCII only, excluding CR and LF.
@@ -361,6 +413,11 @@ type ParseOptionsObservation struct {
 }
 
 type ParseOptionsParameters struct {
+
+	// Page load event Browser Rendering waits for before capturing content. Defaults to `networkidle2` when omitted. Use `load` or `domcontentloaded` for pages that keep network connections open and never reach network idle. Ignored when `use_browser_rendering` is false.
+	// Available values: "load", "domcontentloaded", "networkidle0", "networkidle2".
+	// +kubebuilder:validation:Optional
+	BrowserRenderingWaitUntil *string `json:"browserRenderingWaitUntil,omitempty" tf:"browser_rendering_wait_until,omitempty"`
 
 	// +kubebuilder:validation:Optional
 	ContentSelector []ContentSelectorParameters `json:"contentSelector,omitempty" tf:"content_selector,omitempty"`
@@ -588,12 +645,15 @@ type SearchInstanceInitParameters struct {
 	// Minimum similarity score a chunk must reach to be returned. Defaults to 0.4.
 	ScoreThreshold *float64 `json:"scoreThreshold,omitempty" tf:"score_threshold,omitempty"`
 
+	// The R2 bucket name for r2, the website URL for web-crawler, or the D1 database ID (UUID) for d1. A d1 instance also requires token_id, and the token needs D1 Read permission. The d1 database cannot be changed after creation.
 	Source *string `json:"source,omitempty" tf:"source,omitempty"`
 
 	SourceParams *SourceParamsInitParameters `json:"sourceParams,omitempty" tf:"source_params,omitempty"`
 
+	// Deprecated and ignored during indexing and search; changing it still re-indexes existing files on the next sync. Use indexing_options.file_summary instead.
 	Summarization *bool `json:"summarization,omitempty" tf:"summarization,omitempty"`
 
+	// Deprecated and ignored during indexing and search; changing it still re-indexes existing files on the next sync. Use indexing_options.file_summary instead.
 	SummarizationModel *string `json:"summarizationModel,omitempty" tf:"summarization_model,omitempty"`
 
 	// Interval between automatic syncs, in seconds. Allowed values: 900 (15min), 1800 (30min), 3600 (1h), 7200 (2h), 14400 (4h), 21600 (6h), 43200 (12h), 86400 (24h). Defaults to 86400 (24h).
@@ -602,14 +662,15 @@ type SearchInstanceInitParameters struct {
 
 	SystemPromptAisearch *string `json:"systemPromptAisearch,omitempty" tf:"system_prompt_aisearch,omitempty"`
 
+	// Deprecated and has no effect. Use indexing_options.file_summary instead.
 	SystemPromptIndexSummarization *string `json:"systemPromptIndexSummarization,omitempty" tf:"system_prompt_index_summarization,omitempty"`
 
 	SystemPromptRewriteQuery *string `json:"systemPromptRewriteQuery,omitempty" tf:"system_prompt_rewrite_query,omitempty"`
 
 	TokenID *string `json:"tokenId,omitempty" tf:"token_id,omitempty"`
 
-	// Source type. When omitted or null with a non-blank source, HTTP(S) URLs infer web-crawler and existing R2 bucket names infer r2. A missing or blank source without a type uses managed upload-only storage.
-	// Available values: "r2", "web-crawler".
+	// Source type. When omitted or null with a non-blank source, HTTP(S) URLs infer web-crawler and existing R2 bucket names infer r2. A missing or blank source without a type uses managed upload-only storage. d1 is never inferred; it indexes the rows returned by source_params.d1.query.
+	// Available values: "r2", "web-crawler", "d1".
 	Type *string `json:"type,omitempty" tf:"type,omitempty"`
 }
 
@@ -692,14 +753,17 @@ type SearchInstanceObservation struct {
 	// Minimum similarity score a chunk must reach to be returned. Defaults to 0.4.
 	ScoreThreshold *float64 `json:"scoreThreshold,omitempty" tf:"score_threshold,omitempty"`
 
+	// The R2 bucket name for r2, the website URL for web-crawler, or the D1 database ID (UUID) for d1. A d1 instance also requires token_id, and the token needs D1 Read permission. The d1 database cannot be changed after creation.
 	Source *string `json:"source,omitempty" tf:"source,omitempty"`
 
 	SourceParams *SourceParamsObservation `json:"sourceParams,omitempty" tf:"source_params,omitempty"`
 
 	Status *string `json:"status,omitempty" tf:"status,omitempty"`
 
+	// Deprecated and ignored during indexing and search; changing it still re-indexes existing files on the next sync. Use indexing_options.file_summary instead.
 	Summarization *bool `json:"summarization,omitempty" tf:"summarization,omitempty"`
 
+	// Deprecated and ignored during indexing and search; changing it still re-indexes existing files on the next sync. Use indexing_options.file_summary instead.
 	SummarizationModel *string `json:"summarizationModel,omitempty" tf:"summarization_model,omitempty"`
 
 	// Interval between automatic syncs, in seconds. Allowed values: 900 (15min), 1800 (30min), 3600 (1h), 7200 (2h), 14400 (4h), 21600 (6h), 43200 (12h), 86400 (24h). Defaults to 86400 (24h).
@@ -708,14 +772,15 @@ type SearchInstanceObservation struct {
 
 	SystemPromptAisearch *string `json:"systemPromptAisearch,omitempty" tf:"system_prompt_aisearch,omitempty"`
 
+	// Deprecated and has no effect. Use indexing_options.file_summary instead.
 	SystemPromptIndexSummarization *string `json:"systemPromptIndexSummarization,omitempty" tf:"system_prompt_index_summarization,omitempty"`
 
 	SystemPromptRewriteQuery *string `json:"systemPromptRewriteQuery,omitempty" tf:"system_prompt_rewrite_query,omitempty"`
 
 	TokenID *string `json:"tokenId,omitempty" tf:"token_id,omitempty"`
 
-	// Source type. When omitted or null with a non-blank source, HTTP(S) URLs infer web-crawler and existing R2 bucket names infer r2. A missing or blank source without a type uses managed upload-only storage.
-	// Available values: "r2", "web-crawler".
+	// Source type. When omitted or null with a non-blank source, HTTP(S) URLs infer web-crawler and existing R2 bucket names infer r2. A missing or blank source without a type uses managed upload-only storage. d1 is never inferred; it indexes the rows returned by source_params.d1.query.
+	// Available values: "r2", "web-crawler", "d1".
 	Type *string `json:"type,omitempty" tf:"type,omitempty"`
 }
 
@@ -807,15 +872,18 @@ type SearchInstanceParameters struct {
 	// +kubebuilder:validation:Optional
 	ScoreThreshold *float64 `json:"scoreThreshold,omitempty" tf:"score_threshold,omitempty"`
 
+	// The R2 bucket name for r2, the website URL for web-crawler, or the D1 database ID (UUID) for d1. A d1 instance also requires token_id, and the token needs D1 Read permission. The d1 database cannot be changed after creation.
 	// +kubebuilder:validation:Optional
 	Source *string `json:"source,omitempty" tf:"source,omitempty"`
 
 	// +kubebuilder:validation:Optional
 	SourceParams *SourceParamsParameters `json:"sourceParams,omitempty" tf:"source_params,omitempty"`
 
+	// Deprecated and ignored during indexing and search; changing it still re-indexes existing files on the next sync. Use indexing_options.file_summary instead.
 	// +kubebuilder:validation:Optional
 	Summarization *bool `json:"summarization,omitempty" tf:"summarization,omitempty"`
 
+	// Deprecated and ignored during indexing and search; changing it still re-indexes existing files on the next sync. Use indexing_options.file_summary instead.
 	// +kubebuilder:validation:Optional
 	SummarizationModel *string `json:"summarizationModel,omitempty" tf:"summarization_model,omitempty"`
 
@@ -827,6 +895,7 @@ type SearchInstanceParameters struct {
 	// +kubebuilder:validation:Optional
 	SystemPromptAisearch *string `json:"systemPromptAisearch,omitempty" tf:"system_prompt_aisearch,omitempty"`
 
+	// Deprecated and has no effect. Use indexing_options.file_summary instead.
 	// +kubebuilder:validation:Optional
 	SystemPromptIndexSummarization *string `json:"systemPromptIndexSummarization,omitempty" tf:"system_prompt_index_summarization,omitempty"`
 
@@ -836,13 +905,14 @@ type SearchInstanceParameters struct {
 	// +kubebuilder:validation:Optional
 	TokenID *string `json:"tokenId,omitempty" tf:"token_id,omitempty"`
 
-	// Source type. When omitted or null with a non-blank source, HTTP(S) URLs infer web-crawler and existing R2 bucket names infer r2. A missing or blank source without a type uses managed upload-only storage.
-	// Available values: "r2", "web-crawler".
+	// Source type. When omitted or null with a non-blank source, HTTP(S) URLs infer web-crawler and existing R2 bucket names infer r2. A missing or blank source without a type uses managed upload-only storage. d1 is never inferred; it indexes the rows returned by source_params.d1.query.
+	// Available values: "r2", "web-crawler", "d1".
 	// +kubebuilder:validation:Optional
 	Type *string `json:"type,omitempty" tf:"type,omitempty"`
 }
 
 type SourceParamsInitParameters struct {
+	D1 *D1InitParameters `json:"d1,omitempty" tf:"d1,omitempty"`
 
 	// List of path patterns to exclude. Uses micromatch glob syntax: * matches within a path segment, ** matches across path segments (e.g., /admin/** matches /admin/users and /admin/settings/advanced). Most accounts have a limit of 10 rules; contact support to raise it.
 	ExcludeItems []*string `json:"excludeItems,omitempty" tf:"exclude_items,omitempty"`
@@ -858,6 +928,7 @@ type SourceParamsInitParameters struct {
 }
 
 type SourceParamsObservation struct {
+	D1 *D1Observation `json:"d1,omitempty" tf:"d1,omitempty"`
 
 	// List of path patterns to exclude. Uses micromatch glob syntax: * matches within a path segment, ** matches across path segments (e.g., /admin/** matches /admin/users and /admin/settings/advanced). Most accounts have a limit of 10 rules; contact support to raise it.
 	ExcludeItems []*string `json:"excludeItems,omitempty" tf:"exclude_items,omitempty"`
@@ -873,6 +944,9 @@ type SourceParamsObservation struct {
 }
 
 type SourceParamsParameters struct {
+
+	// +kubebuilder:validation:Optional
+	D1 *D1Parameters `json:"d1,omitempty" tf:"d1,omitempty"`
 
 	// List of path patterns to exclude. Uses micromatch glob syntax: * matches within a path segment, ** matches across path segments (e.g., /admin/** matches /admin/users and /admin/settings/advanced). Most accounts have a limit of 10 rules; contact support to raise it.
 	// +kubebuilder:validation:Optional

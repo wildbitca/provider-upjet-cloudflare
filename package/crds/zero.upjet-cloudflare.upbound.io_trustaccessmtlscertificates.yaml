@@ -36,7 +36,7 @@ spec:
       openAPIV3Schema:
         description: 'TrustAccessMtlsCertificate is the Schema for the TrustAccessMtlsCertificates
           API. Accepted Permissions Access: Mutual TLS Certificates ReadAccess: Mutual
-          TLS Certificates Write'
+          TLS Certificates WriteZero Trust ReadZero Trust Write'
         properties:
           apiVersion:
             description: |-

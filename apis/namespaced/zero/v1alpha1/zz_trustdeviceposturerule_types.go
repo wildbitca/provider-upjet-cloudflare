@@ -42,9 +42,9 @@ type InputInitParameters struct {
 	Cn *string `json:"cn,omitempty" tf:"cn,omitempty"`
 
 	// (String) Compliance Status.
-	// Available values: "compliant", "noncompliant", "unknown", "notapplicable", "ingraceperiod", "error".
+	// Available values: "compliant", "noncompliant", "unknown", "notapplicable", "ingraceperiod", "error", "conflict", "configmanager".
 	// Compliance Status.
-	// Available values: "compliant", "noncompliant", "unknown", "notapplicable", "ingraceperiod", "error".
+	// Available values: "compliant", "noncompliant", "unknown", "notapplicable", "ingraceperiod", "error", "conflict", "configmanager".
 	ComplianceStatus *string `json:"complianceStatus,omitempty" tf:"compliance_status,omitempty"`
 
 	// (String) Posture Integration ID.
@@ -246,9 +246,9 @@ type InputObservation struct {
 	Cn *string `json:"cn,omitempty" tf:"cn,omitempty"`
 
 	// (String) Compliance Status.
-	// Available values: "compliant", "noncompliant", "unknown", "notapplicable", "ingraceperiod", "error".
+	// Available values: "compliant", "noncompliant", "unknown", "notapplicable", "ingraceperiod", "error", "conflict", "configmanager".
 	// Compliance Status.
-	// Available values: "compliant", "noncompliant", "unknown", "notapplicable", "ingraceperiod", "error".
+	// Available values: "compliant", "noncompliant", "unknown", "notapplicable", "ingraceperiod", "error", "conflict", "configmanager".
 	ComplianceStatus *string `json:"complianceStatus,omitempty" tf:"compliance_status,omitempty"`
 
 	// (String) Posture Integration ID.
@@ -456,9 +456,9 @@ type InputParameters struct {
 	Cn *string `json:"cn,omitempty" tf:"cn,omitempty"`
 
 	// (String) Compliance Status.
-	// Available values: "compliant", "noncompliant", "unknown", "notapplicable", "ingraceperiod", "error".
+	// Available values: "compliant", "noncompliant", "unknown", "notapplicable", "ingraceperiod", "error", "conflict", "configmanager".
 	// Compliance Status.
-	// Available values: "compliant", "noncompliant", "unknown", "notapplicable", "ingraceperiod", "error".
+	// Available values: "compliant", "noncompliant", "unknown", "notapplicable", "ingraceperiod", "error", "conflict", "configmanager".
 	// +kubebuilder:validation:Optional
 	ComplianceStatus *string `json:"complianceStatus,omitempty" tf:"compliance_status,omitempty"`
 

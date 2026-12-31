@@ -36,7 +36,8 @@ spec:
       openAPIV3Schema:
         description: 'TrustAccessServiceToken is the Schema for the TrustAccessServiceTokens
           API. Accepted Permissions Access: Service Tokens ReadAccess: Service Tokens
-          Write'
+          WriteIndividual Access Service Token AdminIndividual Access Service Token
+          ReadZero Trust ReadZero Trust Write'
         properties:
           apiVersion:
             description: |-

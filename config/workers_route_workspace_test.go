@@ -26,7 +26,7 @@ func TestWorkersRouteWorkspace(t *testing.T) {
 	// actual workspace and state production without running any CLI commands.
 	setup := terraform.Setup{
 		Version:     "1.13.9",
-		Requirement: terraform.ProviderRequirement{Source: "cloudflare/cloudflare", Version: "5.29.0"},
+		Requirement: terraform.ProviderRequirement{Source: "cloudflare/cloudflare", Version: "5.30.0"},
 	}
 	for _, script := range []string{"", "example-worker"} {
 		name := "without_script"

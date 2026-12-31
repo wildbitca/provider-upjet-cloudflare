@@ -54,7 +54,7 @@ type ConsumerObservation struct {
 	// (String)
 	DeadLetterQueue *string `json:"deadLetterQueue,omitempty" tf:"dead_letter_queue,omitempty"`
 
-	// (String) The email address.
+	// (String) A Resource identifier.
 	ID *string `json:"id,omitempty" tf:"id,omitempty"`
 
 	// (String) A Resource identifier.
@@ -109,21 +109,21 @@ type ConsumerParameters struct {
 
 type EmailInitParameters struct {
 
-	// (String) The email address.
+	// (String) A Resource identifier.
 	// The email address.
 	ID *string `json:"id,omitempty" tf:"id,omitempty"`
 }
 
 type EmailObservation struct {
 
-	// (String) The email address.
+	// (String) A Resource identifier.
 	// The email address.
 	ID *string `json:"id,omitempty" tf:"id,omitempty"`
 }
 
 type EmailParameters struct {
 
-	// (String) The email address.
+	// (String) A Resource identifier.
 	// The email address.
 	// +kubebuilder:validation:Optional
 	ID *string `json:"id" tf:"id,omitempty"`
@@ -131,21 +131,21 @@ type EmailParameters struct {
 
 type PagerdutyInitParameters struct {
 
-	// (String) The email address.
+	// (String) A Resource identifier.
 	// UUID.
 	ID *string `json:"id,omitempty" tf:"id,omitempty"`
 }
 
 type PagerdutyObservation struct {
 
-	// (String) The email address.
+	// (String) A Resource identifier.
 	// UUID.
 	ID *string `json:"id,omitempty" tf:"id,omitempty"`
 }
 
 type PagerdutyParameters struct {
 
-	// (String) The email address.
+	// (String) A Resource identifier.
 	// UUID.
 	// +kubebuilder:validation:Optional
 	ID *string `json:"id" tf:"id,omitempty"`
@@ -270,21 +270,21 @@ type SettingsParameters struct {
 
 type WebhooksInitParameters struct {
 
-	// (String) The email address.
+	// (String) A Resource identifier.
 	// UUID.
 	ID *string `json:"id,omitempty" tf:"id,omitempty"`
 }
 
 type WebhooksObservation struct {
 
-	// (String) The email address.
+	// (String) A Resource identifier.
 	// UUID.
 	ID *string `json:"id,omitempty" tf:"id,omitempty"`
 }
 
 type WebhooksParameters struct {
 
-	// (String) The email address.
+	// (String) A Resource identifier.
 	// UUID.
 	// +kubebuilder:validation:Optional
 	ID *string `json:"id" tf:"id,omitempty"`
@@ -317,7 +317,7 @@ type ConsumerStatus struct {
 // +kubebuilder:subresource:status
 // +kubebuilder:storageversion
 
-// Consumer is the Schema for the Consumers API. Accepted Permissions Queues ReadQueues WriteWorkers Scripts ReadWorkers Scripts Write
+// Consumer is the Schema for the Consumers API. Accepted Permissions Queues Metadata ReadQueues ReadQueues WriteWorkers AdminWorkers Content Read-OnlyWorkers EditorWorkers Metadata Read-OnlyWorkers Scripts ReadWorkers Scripts Write
 // +kubebuilder:printcolumn:name="SYNCED",type="string",JSONPath=".status.conditions[?(@.type=='Synced')].status"
 // +kubebuilder:printcolumn:name="READY",type="string",JSONPath=".status.conditions[?(@.type=='Ready')].status"
 // +kubebuilder:printcolumn:name="EXTERNAL-NAME",type="string",JSONPath=".metadata.annotations.crossplane\\.io/external-name"

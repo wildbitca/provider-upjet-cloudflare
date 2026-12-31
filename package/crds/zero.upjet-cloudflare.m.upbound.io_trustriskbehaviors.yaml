@@ -66,15 +66,25 @@ spec:
                     additionalProperties:
                       properties:
                         enabled:
-                          description: (Boolean)
+                          description: |-
+                            (Boolean) Whether the behavior counts toward the risk score.
+                            Whether the behavior counts toward the risk score.
                           type: boolean
+                        points:
+                          description: |-
+                            (Number) Risk score points of the behavior. A null value is the same as an omitted value.
+                            Risk score points of the behavior. A null value is the same as an omitted value.
+                          type: number
                         riskLevel:
                           description: |-
-                            (String) Available values: "info", "low", "medium", "high".
+                            (String) Risk level of a behavior or an event.
+                            Available values: "info", "low", "medium", "high".
+                            Risk level of a behavior or an event.
                             Available values: "info", "low", "medium", "high".
                           type: string
                       type: object
-                    description: (Attributes Map) (see below for nested schema)
+                    description: (Attributes Map) Settings for each behavior to update,
+                      keyed by behavior ID. (see below for nested schema)
                     type: object
                 type: object
               initProvider:
@@ -97,15 +107,25 @@ spec:
                     additionalProperties:
                       properties:
                         enabled:
-                          description: (Boolean)
+                          description: |-
+                            (Boolean) Whether the behavior counts toward the risk score.
+                            Whether the behavior counts toward the risk score.
                           type: boolean
+                        points:
+                          description: |-
+                            (Number) Risk score points of the behavior. A null value is the same as an omitted value.
+                            Risk score points of the behavior. A null value is the same as an omitted value.
+                          type: number
                         riskLevel:
                           description: |-
-                            (String) Available values: "info", "low", "medium", "high".
+                            (String) Risk level of a behavior or an event.
+                            Available values: "info", "low", "medium", "high".
+                            Risk level of a behavior or an event.
                             Available values: "info", "low", "medium", "high".
                           type: string
                       type: object
-                    description: (Attributes Map) (see below for nested schema)
+                    description: (Attributes Map) Settings for each behavior to update,
+                      keyed by behavior ID. (see below for nested schema)
                     type: object
                 type: object
               managementPolicies:
@@ -187,15 +207,25 @@ spec:
                     additionalProperties:
                       properties:
                         enabled:
-                          description: (Boolean)
+                          description: |-
+                            (Boolean) Whether the behavior counts toward the risk score.
+                            Whether the behavior counts toward the risk score.
                           type: boolean
+                        points:
+                          description: |-
+                            (Number) Risk score points of the behavior. A null value is the same as an omitted value.
+                            Risk score points of the behavior. A null value is the same as an omitted value.
+                          type: number
                         riskLevel:
                           description: |-
-                            (String) Available values: "info", "low", "medium", "high".
+                            (String) Risk level of a behavior or an event.
+                            Available values: "info", "low", "medium", "high".
+                            Risk level of a behavior or an event.
                             Available values: "info", "low", "medium", "high".
                           type: string
                       type: object
-                    description: (Attributes Map) (see below for nested schema)
+                    description: (Attributes Map) Settings for each behavior to update,
+                      keyed by behavior ID. (see below for nested schema)
                     type: object
                   id:
                     type: string

@@ -24,6 +24,7 @@ spec:
     - description: Example internal domains
       suffix: internal.corp
     enableDeviceCredentialAuthentication: false
+    enableNetbt: false
     enabled: true
     exclude:
     - address: 192.0.2.0/24

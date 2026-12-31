@@ -35,8 +35,11 @@ spec:
     schema:
       openAPIV3Schema:
         description: 'TrustAccessIdentityProvider is the Schema for the TrustAccessIdentityProviders
-          API. Accepted Permissions Access: Organizations, Identity Providers, and
-          Groups ReadAccess: Organizations, Identity Providers, and Groups Write'
+          API. Accepted Permissions Access: Identity Providers ReadAccess: Identity
+          Providers WriteAccess: Organizations, Identity Providers, and Groups ReadAccess:
+          Organizations, Identity Providers, and Groups WriteIndividual Access Identity
+          Provider AdminIndividual Access Identity Provider ReadZero Trust ReadZero
+          Trust Write'
         properties:
           apiVersion:
             description: |-
@@ -291,8 +294,8 @@ spec:
                         type: array
                       idpPublicCerts:
                         description: |-
-                          (List of String) X509 certificate to verify the signature in the SAML authentication response
-                          X509 certificate to verify the signature in the SAML authentication response
+                          (List of String) X509 certificate to verify the signature in the SAML authentication response. Mutually exclusive with metadata_url.
+                          X509 certificate to verify the signature in the SAML authentication response. Mutually exclusive with `metadata_url`.
                         items:
                           type: string
                         type: array
@@ -317,6 +320,11 @@ spec:
                           is stored server-side and a short nonce is passed to the IdP instead.
                           Set this if your IdP enforces a URL length limit.
                         type: number
+                      metadataUrl:
+                        description: |-
+                          (String) HTTPS URL of the IdP's SAML metadata document from which Access reads the signing certificates used to verify SAML authentication responses. Mutually exclusive with idp_public_certs.
+                          HTTPS URL of the IdP's SAML metadata document from which Access reads the signing certificates used to verify SAML authentication responses. Mutually exclusive with `idp_public_certs`.
+                        type: string
                       oktaAccount:
                         description: |-
                           (String) Your okta account url
@@ -670,8 +678,8 @@ spec:
                         type: array
                       idpPublicCerts:
                         description: |-
-                          (List of String) X509 certificate to verify the signature in the SAML authentication response
-                          X509 certificate to verify the signature in the SAML authentication response
+                          (List of String) X509 certificate to verify the signature in the SAML authentication response. Mutually exclusive with metadata_url.
+                          X509 certificate to verify the signature in the SAML authentication response. Mutually exclusive with `metadata_url`.
                         items:
                           type: string
                         type: array
@@ -696,6 +704,11 @@ spec:
                           is stored server-side and a short nonce is passed to the IdP instead.
                           Set this if your IdP enforces a URL length limit.
                         type: number
+                      metadataUrl:
+                        description: |-
+                          (String) HTTPS URL of the IdP's SAML metadata document from which Access reads the signing certificates used to verify SAML authentication responses. Mutually exclusive with idp_public_certs.
+                          HTTPS URL of the IdP's SAML metadata document from which Access reads the signing certificates used to verify SAML authentication responses. Mutually exclusive with `idp_public_certs`.
+                        type: string
                       oktaAccount:
                         description: |-
                           (String) Your okta account url
@@ -1046,8 +1059,8 @@ spec:
                         type: array
                       idpPublicCerts:
                         description: |-
-                          (List of String) X509 certificate to verify the signature in the SAML authentication response
-                          X509 certificate to verify the signature in the SAML authentication response
+                          (List of String) X509 certificate to verify the signature in the SAML authentication response. Mutually exclusive with metadata_url.
+                          X509 certificate to verify the signature in the SAML authentication response. Mutually exclusive with `metadata_url`.
                         items:
                           type: string
                         type: array
@@ -1072,6 +1085,11 @@ spec:
                           is stored server-side and a short nonce is passed to the IdP instead.
                           Set this if your IdP enforces a URL length limit.
                         type: number
+                      metadataUrl:
+                        description: |-
+                          (String) HTTPS URL of the IdP's SAML metadata document from which Access reads the signing certificates used to verify SAML authentication responses. Mutually exclusive with idp_public_certs.
+                          HTTPS URL of the IdP's SAML metadata document from which Access reads the signing certificates used to verify SAML authentication responses. Mutually exclusive with `idp_public_certs`.
+                        type: string
                       oktaAccount:
                         description: |-
                           (String) Your okta account url

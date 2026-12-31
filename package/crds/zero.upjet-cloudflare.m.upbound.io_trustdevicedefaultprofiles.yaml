@@ -78,6 +78,24 @@ spec:
                       (Boolean) Whether to allow devices to leave the organization.
                       Whether to allow devices to leave the organization.
                     type: boolean
+                  alwaysExclude:
+                    description: |-
+                      (List of Map of String, Deprecated) Deprecated and unused. This field is ignored by the server.
+                      Deprecated and unused. This field is ignored by the server.
+                    items:
+                      additionalProperties:
+                        type: string
+                      type: object
+                    type: array
+                  alwaysInclude:
+                    description: |-
+                      (List of Map of String, Deprecated) Deprecated and unused. This field is ignored by the server.
+                      Deprecated and unused. This field is ignored by the server.
+                    items:
+                      additionalProperties:
+                        type: string
+                      type: object
+                    type: array
                   autoConnect:
                     description: |-
                       (Number) The amount of time in seconds to reconnect after having been disabled.
@@ -88,6 +106,11 @@ spec:
                       (Number) Turn on the captive portal after the specified amount of time.
                       Turn on the captive portal after the specified amount of time.
                     type: number
+                  description:
+                    description: |-
+                      (String) A description of the profile. Set to null to unset.
+                      A description of the profile. Set to null to unset.
+                    type: string
                   disableAutoFallback:
                     description: |-
                       (Boolean) If the dns_server field of a fallback domain is not present, the client will fall back to a best guess of the default/system DNS resolvers unless this policy option is set to true.
@@ -101,7 +124,7 @@ spec:
                       properties:
                         description:
                           description: |-
-                            (String) A description of the DNS search suffix.
+                            (String) A description of the profile. Set to null to unset.
                             A description of the DNS search suffix.
                           type: string
                         suffix:
@@ -116,6 +139,11 @@ spec:
                       based reauthentication.
                       Determines whether the WARP client can silently reauthenticate the user with device credentials (Microsoft Entra) instead of prompting for browser-based reauthentication.
                     type: boolean
+                  enableNetbt:
+                    description: |-
+                      (Boolean) Determines whether NetBIOS over TCP/IP (NetBT) is enabled on the WARP tunnel interface. (Windows only). NetBT is disabled by default for security reasons.
+                      Determines whether NetBIOS over TCP/IP (NetBT) is enabled on the WARP tunnel interface. (Windows only). NetBT is disabled by default for security reasons.
+                    type: boolean
                   exclude:
                     description: (Attributes List) List of routes excluded in the
                       WARP client's tunnel. Both 'exclude' and 'include' cannot be
@@ -129,7 +157,7 @@ spec:
                           type: string
                         description:
                           description: |-
-                            (String) A description of the DNS search suffix.
+                            (String) A description of the profile. Set to null to unset.
                             A description of the Split Tunnel item, displayed in the client UI.
                           type: string
                         host:
@@ -198,7 +226,7 @@ spec:
                           type: string
                         description:
                           description: |-
-                            (String) A description of the DNS search suffix.
+                            (String) A description of the profile. Set to null to unset.
                             A description of the Split Tunnel item, displayed in the client UI.
                           type: string
                         host:
@@ -210,13 +238,13 @@ spec:
                     type: array
                   lanAllowMinutes:
                     description: |-
-                      (Number) The amount of time in minutes a user is allowed access to their LAN. A value of 0 will allow LAN access until the next WARP reconnection, such as a reboot or a laptop waking from sleep. Note that this field is omitted from the response if null or unset.
-                      The amount of time in minutes a user is allowed access to their LAN. A value of 0 will allow LAN access until the next WARP reconnection, such as a reboot or a laptop waking from sleep. Note that this field is omitted from the response if null or unset.
+                      (Number) The amount of time in minutes a user is allowed access to their LAN. A value of 0 will allow LAN access until the next WARP reconnection, such as a reboot or a laptop waking from sleep. Set to null to unset.
+                      The amount of time in minutes a user is allowed access to their LAN. A value of 0 will allow LAN access until the next WARP reconnection, such as a reboot or a laptop waking from sleep. Set to null to unset.
                     type: number
                   lanAllowSubnetSize:
                     description: |-
-                      (Number) The size of the subnet for the local access network. Note that this field is omitted from the response if null or unset.
-                      The size of the subnet for the local access network. Note that this field is omitted from the response if null or unset.
+                      (Number) The size of the subnet for the local access network. Set to null to unset.
+                      The size of the subnet for the local access network. Set to null to unset.
                     type: number
                   registerInterfaceIpWithDns:
                     description: |-
@@ -242,6 +270,14 @@ spec:
                           The port number when used with proxy mode.
                         type: number
                     type: object
+                  speedTestSettings:
+                    additionalProperties:
+                      type: string
+                    description: |-
+                      (Map of String, Deprecated) Deprecated and unused. This field is ignored by the server.
+                      Deprecated and unused. This field is ignored by the server.
+                    type: object
+                    x-kubernetes-map-type: granular
                   supportUrl:
                     description: |-
                       (String) The URL to launch when the Send Feedback button is clicked.
@@ -264,7 +300,9 @@ spec:
                     type: boolean
                   virtualNetworks:
                     description: (Attributes) Virtual network access settings for
-                      the device. (see below for nested schema)
+                      the device. Both allowed and default are required when configuring
+                      virtual_networks for the first time; either may be omitted when
+                      updating an existing configuration. (see below for nested schema)
                     properties:
                       allowed:
                         description: |-
@@ -311,6 +349,24 @@ spec:
                       (Boolean) Whether to allow devices to leave the organization.
                       Whether to allow devices to leave the organization.
                     type: boolean
+                  alwaysExclude:
+                    description: |-
+                      (List of Map of String, Deprecated) Deprecated and unused. This field is ignored by the server.
+                      Deprecated and unused. This field is ignored by the server.
+                    items:
+                      additionalProperties:
+                        type: string
+                      type: object
+                    type: array
+                  alwaysInclude:
+                    description: |-
+                      (List of Map of String, Deprecated) Deprecated and unused. This field is ignored by the server.
+                      Deprecated and unused. This field is ignored by the server.
+                    items:
+                      additionalProperties:
+                        type: string
+                      type: object
+                    type: array
                   autoConnect:
                     description: |-
                       (Number) The amount of time in seconds to reconnect after having been disabled.
@@ -321,6 +377,11 @@ spec:
                       (Number) Turn on the captive portal after the specified amount of time.
                       Turn on the captive portal after the specified amount of time.
                     type: number
+                  description:
+                    description: |-
+                      (String) A description of the profile. Set to null to unset.
+                      A description of the profile. Set to null to unset.
+                    type: string
                   disableAutoFallback:
                     description: |-
                       (Boolean) If the dns_server field of a fallback domain is not present, the client will fall back to a best guess of the default/system DNS resolvers unless this policy option is set to true.
@@ -334,7 +395,7 @@ spec:
                       properties:
                         description:
                           description: |-
-                            (String) A description of the DNS search suffix.
+                            (String) A description of the profile. Set to null to unset.
                             A description of the DNS search suffix.
                           type: string
                         suffix:
@@ -349,6 +410,11 @@ spec:
                       based reauthentication.
                       Determines whether the WARP client can silently reauthenticate the user with device credentials (Microsoft Entra) instead of prompting for browser-based reauthentication.
                     type: boolean
+                  enableNetbt:
+                    description: |-
+                      (Boolean) Determines whether NetBIOS over TCP/IP (NetBT) is enabled on the WARP tunnel interface. (Windows only). NetBT is disabled by default for security reasons.
+                      Determines whether NetBIOS over TCP/IP (NetBT) is enabled on the WARP tunnel interface. (Windows only). NetBT is disabled by default for security reasons.
+                    type: boolean
                   exclude:
                     description: (Attributes List) List of routes excluded in the
                       WARP client's tunnel. Both 'exclude' and 'include' cannot be
@@ -362,7 +428,7 @@ spec:
                           type: string
                         description:
                           description: |-
-                            (String) A description of the DNS search suffix.
+                            (String) A description of the profile. Set to null to unset.
                             A description of the Split Tunnel item, displayed in the client UI.
                           type: string
                         host:
@@ -431,7 +497,7 @@ spec:
                           type: string
                         description:
                           description: |-
-                            (String) A description of the DNS search suffix.
+                            (String) A description of the profile. Set to null to unset.
                             A description of the Split Tunnel item, displayed in the client UI.
                           type: string
                         host:
@@ -443,13 +509,13 @@ spec:
                     type: array
                   lanAllowMinutes:
                     description: |-
-                      (Number) The amount of time in minutes a user is allowed access to their LAN. A value of 0 will allow LAN access until the next WARP reconnection, such as a reboot or a laptop waking from sleep. Note that this field is omitted from the response if null or unset.
-                      The amount of time in minutes a user is allowed access to their LAN. A value of 0 will allow LAN access until the next WARP reconnection, such as a reboot or a laptop waking from sleep. Note that this field is omitted from the response if null or unset.
+                      (Number) The amount of time in minutes a user is allowed access to their LAN. A value of 0 will allow LAN access until the next WARP reconnection, such as a reboot or a laptop waking from sleep. Set to null to unset.
+                      The amount of time in minutes a user is allowed access to their LAN. A value of 0 will allow LAN access until the next WARP reconnection, such as a reboot or a laptop waking from sleep. Set to null to unset.
                     type: number
                   lanAllowSubnetSize:
                     description: |-
-                      (Number) The size of the subnet for the local access network. Note that this field is omitted from the response if null or unset.
-                      The size of the subnet for the local access network. Note that this field is omitted from the response if null or unset.
+                      (Number) The size of the subnet for the local access network. Set to null to unset.
+                      The size of the subnet for the local access network. Set to null to unset.
                     type: number
                   registerInterfaceIpWithDns:
                     description: |-
@@ -475,6 +541,14 @@ spec:
                           The port number when used with proxy mode.
                         type: number
                     type: object
+                  speedTestSettings:
+                    additionalProperties:
+                      type: string
+                    description: |-
+                      (Map of String, Deprecated) Deprecated and unused. This field is ignored by the server.
+                      Deprecated and unused. This field is ignored by the server.
+                    type: object
+                    x-kubernetes-map-type: granular
                   supportUrl:
                     description: |-
                       (String) The URL to launch when the Send Feedback button is clicked.
@@ -497,7 +571,9 @@ spec:
                     type: boolean
                   virtualNetworks:
                     description: (Attributes) Virtual network access settings for
-                      the device. (see below for nested schema)
+                      the device. Both allowed and default are required when configuring
+                      virtual_networks for the first time; either may be omitted when
+                      updating an existing configuration. (see below for nested schema)
                     properties:
                       allowed:
                         description: |-
@@ -600,6 +676,24 @@ spec:
                       (Boolean) Whether to allow devices to leave the organization.
                       Whether to allow devices to leave the organization.
                     type: boolean
+                  alwaysExclude:
+                    description: |-
+                      (List of Map of String, Deprecated) Deprecated and unused. This field is ignored by the server.
+                      Deprecated and unused. This field is ignored by the server.
+                    items:
+                      additionalProperties:
+                        type: string
+                      type: object
+                    type: array
+                  alwaysInclude:
+                    description: |-
+                      (List of Map of String, Deprecated) Deprecated and unused. This field is ignored by the server.
+                      Deprecated and unused. This field is ignored by the server.
+                    items:
+                      additionalProperties:
+                        type: string
+                      type: object
+                    type: array
                   autoConnect:
                     description: |-
                       (Number) The amount of time in seconds to reconnect after having been disabled.
@@ -615,6 +709,11 @@ spec:
                       (Boolean) Whether the policy will be applied to matching devices.
                       Whether the policy will be applied to matching devices.
                     type: boolean
+                  description:
+                    description: |-
+                      (String) A description of the profile. Set to null to unset.
+                      A description of the profile. Set to null to unset.
+                    type: string
                   disableAutoFallback:
                     description: |-
                       (Boolean) If the dns_server field of a fallback domain is not present, the client will fall back to a best guess of the default/system DNS resolvers unless this policy option is set to true.
@@ -628,7 +727,7 @@ spec:
                       properties:
                         description:
                           description: |-
-                            (String) A description of the DNS search suffix.
+                            (String) A description of the profile. Set to null to unset.
                             A description of the DNS search suffix.
                           type: string
                         suffix:
@@ -642,6 +741,11 @@ spec:
                     description: |-
                       based reauthentication.
                       Determines whether the WARP client can silently reauthenticate the user with device credentials (Microsoft Entra) instead of prompting for browser-based reauthentication.
+                    type: boolean
+                  enableNetbt:
+                    description: |-
+                      (Boolean) Determines whether NetBIOS over TCP/IP (NetBT) is enabled on the WARP tunnel interface. (Windows only). NetBT is disabled by default for security reasons.
+                      Determines whether NetBIOS over TCP/IP (NetBT) is enabled on the WARP tunnel interface. (Windows only). NetBT is disabled by default for security reasons.
                     type: boolean
                   enabled:
                     description: |-
@@ -661,7 +765,7 @@ spec:
                           type: string
                         description:
                           description: |-
-                            (String) A description of the DNS search suffix.
+                            (String) A description of the profile. Set to null to unset.
                             A description of the Split Tunnel item, displayed in the client UI.
                           type: string
                         host:
@@ -682,7 +786,7 @@ spec:
                       properties:
                         description:
                           description: |-
-                            (String) A description of the DNS search suffix.
+                            (String) A description of the profile. Set to null to unset.
                             A description of the fallback domain, displayed in the client UI.
                           type: string
                         dnsServer:
@@ -759,7 +863,7 @@ spec:
                           type: string
                         description:
                           description: |-
-                            (String) A description of the DNS search suffix.
+                            (String) A description of the profile. Set to null to unset.
                             A description of the Split Tunnel item, displayed in the client UI.
                           type: string
                         host:
@@ -771,22 +875,22 @@ spec:
                     type: array
                   lanAllowMinutes:
                     description: |-
-                      (Number) The amount of time in minutes a user is allowed access to their LAN. A value of 0 will allow LAN access until the next WARP reconnection, such as a reboot or a laptop waking from sleep. Note that this field is omitted from the response if null or unset.
-                      The amount of time in minutes a user is allowed access to their LAN. A value of 0 will allow LAN access until the next WARP reconnection, such as a reboot or a laptop waking from sleep. Note that this field is omitted from the response if null or unset.
+                      (Number) The amount of time in minutes a user is allowed access to their LAN. A value of 0 will allow LAN access until the next WARP reconnection, such as a reboot or a laptop waking from sleep. Set to null to unset.
+                      The amount of time in minutes a user is allowed access to their LAN. A value of 0 will allow LAN access until the next WARP reconnection, such as a reboot or a laptop waking from sleep. Set to null to unset.
                     type: number
                   lanAllowSubnetSize:
                     description: |-
-                      (Number) The size of the subnet for the local access network. Note that this field is omitted from the response if null or unset.
-                      The size of the subnet for the local access network. Note that this field is omitted from the response if null or unset.
+                      (Number) The size of the subnet for the local access network. Set to null to unset.
+                      The size of the subnet for the local access network. Set to null to unset.
                     type: number
                   policyId:
                     description: (String)
                     type: string
                   profileType:
                     description: |-
-                      (String) The client type to which the device settings profile applies. This field is set when the profile is created and cannot be changed.
+                      (String) The client type to which the device settings profile applies. This field is set when the profile is created, cannot be changed, and is ignored on updates.
                       Available values: "warp", "browser_extension".
-                      The client type to which the device settings profile applies. This field is set when the profile is created and cannot be changed.
+                      The client type to which the device settings profile applies. This field is set when the profile is created, cannot be changed, and is ignored on updates.
                       Available values: "warp", "browser_extension".
                     type: string
                   registerInterfaceIpWithDns:
@@ -813,6 +917,14 @@ spec:
                           The port number when used with proxy mode.
                         type: number
                     type: object
+                  speedTestSettings:
+                    additionalProperties:
+                      type: string
+                    description: |-
+                      (Map of String, Deprecated) Deprecated and unused. This field is ignored by the server.
+                      Deprecated and unused. This field is ignored by the server.
+                    type: object
+                    x-kubernetes-map-type: granular
                   supportUrl:
                     description: |-
                       (String) The URL to launch when the Send Feedback button is clicked.
@@ -835,7 +947,9 @@ spec:
                     type: boolean
                   virtualNetworks:
                     description: (Attributes) Virtual network access settings for
-                      the device. (see below for nested schema)
+                      the device. Both allowed and default are required when configuring
+                      virtual_networks for the first time; either may be omitted when
+                      updating an existing configuration. (see below for nested schema)
                     properties:
                       allowed:
                         description: |-

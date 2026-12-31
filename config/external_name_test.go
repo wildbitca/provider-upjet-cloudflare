@@ -449,3 +449,16 @@ func TestIDLessResourcesYieldExternalName(t *testing.T) {
 		}
 	}
 }
+
+func TestStreamKeyImportUsesAccountScope(t *testing.T) {
+	cfg := ExternalNameConfigs["cloudflare_stream_key"]
+	params := map[string]any{"account_id": "account"}
+	importID, err := cfg.GetImportIDFn(t.Context(), "key", params, nil)
+	if err != nil || importID != "account/key" {
+		t.Fatalf("import ID = %q, error = %v, want account/key", importID, err)
+	}
+	stateID, err := cfg.GetIDFn(t.Context(), "key", params, nil)
+	if err != nil || stateID != "key" {
+		t.Fatalf("state ID = %q, error = %v, want key", stateID, err)
+	}
+}

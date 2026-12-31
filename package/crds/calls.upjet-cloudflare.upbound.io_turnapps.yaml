@@ -35,7 +35,7 @@ spec:
     schema:
       openAPIV3Schema:
         description: TurnApp is the Schema for the TurnApps API. Accepted Permissions
-          Calls ReadCalls Write
+          Calls ReadCalls WriteRealtimeRealtime AdminRealtime Read
         properties:
           apiVersion:
             description: |-

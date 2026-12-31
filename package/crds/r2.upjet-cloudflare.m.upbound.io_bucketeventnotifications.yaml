@@ -35,7 +35,8 @@ spec:
     schema:
       openAPIV3Schema:
         description: BucketEventNotification is the Schema for the BucketEventNotifications
-          API. Accepted Permissions Workers R2 Storage ReadWorkers R2 Storage Write
+          API. Accepted Permissions AI Search Index EngineAuto Rag Write Run EngineWorkers
+          R2 Storage Metadata ReadWorkers R2 Storage ReadWorkers R2 Storage Write
         properties:
           apiVersion:
             description: |-

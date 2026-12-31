@@ -15,12 +15,12 @@ import (
 
 type TrustDeviceDefaultProfileLocalDomainFallbackDomainsInitParameters struct {
 
-	// (List of String) A list of IP addresses to handle domain resolution.
-	// A list of IP addresses to handle domain resolution.
+	// (List of String) A list of IP addresses to handle domain resolution. Null is treated as an empty list.
+	// A list of IP addresses to handle domain resolution. Null is treated as an empty list.
 	DNSServer []*string `json:"dnsServer,omitempty" tf:"dns_server,omitempty"`
 
-	// (String) A description of the fallback domain, displayed in the client UI.
-	// A description of the fallback domain, displayed in the client UI.
+	// (String) A description of the fallback domain, displayed in the client UI. Null is treated as an empty description.
+	// A description of the fallback domain, displayed in the client UI. Null is treated as an empty description.
 	Description *string `json:"description,omitempty" tf:"description,omitempty"`
 
 	// (String) The domain suffix to match when resolving locally.
@@ -30,12 +30,12 @@ type TrustDeviceDefaultProfileLocalDomainFallbackDomainsInitParameters struct {
 
 type TrustDeviceDefaultProfileLocalDomainFallbackDomainsObservation struct {
 
-	// (List of String) A list of IP addresses to handle domain resolution.
-	// A list of IP addresses to handle domain resolution.
+	// (List of String) A list of IP addresses to handle domain resolution. Null is treated as an empty list.
+	// A list of IP addresses to handle domain resolution. Null is treated as an empty list.
 	DNSServer []*string `json:"dnsServer,omitempty" tf:"dns_server,omitempty"`
 
-	// (String) A description of the fallback domain, displayed in the client UI.
-	// A description of the fallback domain, displayed in the client UI.
+	// (String) A description of the fallback domain, displayed in the client UI. Null is treated as an empty description.
+	// A description of the fallback domain, displayed in the client UI. Null is treated as an empty description.
 	Description *string `json:"description,omitempty" tf:"description,omitempty"`
 
 	// (String) The domain suffix to match when resolving locally.
@@ -45,13 +45,13 @@ type TrustDeviceDefaultProfileLocalDomainFallbackDomainsObservation struct {
 
 type TrustDeviceDefaultProfileLocalDomainFallbackDomainsParameters struct {
 
-	// (List of String) A list of IP addresses to handle domain resolution.
-	// A list of IP addresses to handle domain resolution.
+	// (List of String) A list of IP addresses to handle domain resolution. Null is treated as an empty list.
+	// A list of IP addresses to handle domain resolution. Null is treated as an empty list.
 	// +kubebuilder:validation:Optional
 	DNSServer []*string `json:"dnsServer,omitempty" tf:"dns_server,omitempty"`
 
-	// (String) A description of the fallback domain, displayed in the client UI.
-	// A description of the fallback domain, displayed in the client UI.
+	// (String) A description of the fallback domain, displayed in the client UI. Null is treated as an empty description.
+	// A description of the fallback domain, displayed in the client UI. Null is treated as an empty description.
 	// +kubebuilder:validation:Optional
 	Description *string `json:"description,omitempty" tf:"description,omitempty"`
 

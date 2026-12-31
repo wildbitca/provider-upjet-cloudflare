@@ -35,10 +35,12 @@ spec:
     schema:
       openAPIV3Schema:
         description: NormalizationSettings is the Schema for the NormalizationSettingss
-          API. Accepted Permissions Account Rulesets ReadAccount Rulesets WriteAccount
-          WAF ReadAccount WAF WriteBot Management ReadBot Management WriteCache Settings
-          ReadCache Settings WriteConfig Settings ReadConfig Settings WriteCustom
-          Errors ReadCustom Errors WriteDynamic URL Redirects ReadDynamic URL Redirects
+          API. Accepted Permissions Account Custom Error Rules ReadAccount Custom
+          Error Rules WriteAccount Custom Pages ReadAccount Custom Pages WriteAccount
+          Rulesets ReadAccount Rulesets WriteAccount WAF ReadAccount WAF WriteBot
+          Management ReadBot Management WriteCache Settings ReadCache Settings WriteConfig
+          Settings ReadConfig Settings WriteCustom Errors ReadCustom Errors WriteCustom
+          Pages ReadCustom Pages WriteDynamic URL Redirects ReadDynamic URL Redirects
           WriteHTTP DDoS Managed Ruleset ReadHTTP DDoS Managed Ruleset WriteL4 DDoS
           Managed Ruleset ReadL4 DDoS Managed Ruleset WriteLogs ReadLogs WriteMagic
           Firewall ReadMagic Firewall WriteManaged headers ReadManaged headers WriteMass

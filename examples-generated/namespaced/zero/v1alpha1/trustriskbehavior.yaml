@@ -9,8 +9,9 @@ metadata:
   namespace: crossplane-system
 spec:
   forProvider:
-    accountId: account_id
+    accountId: 0ee7ea44703746e777422a5a11d797b9
     behaviors:
       foo:
         enabled: true
+        points: 50
         risk_level: info

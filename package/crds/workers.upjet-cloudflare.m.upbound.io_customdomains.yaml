@@ -35,7 +35,8 @@ spec:
     schema:
       openAPIV3Schema:
         description: CustomDomain is the Schema for the CustomDomains API. Accepted
-          Permissions Workers Scripts ReadWorkers Scripts Write
+          Permissions Workers AdminWorkers Content Read-OnlyWorkers EditorWorkers
+          Metadata Read-OnlyWorkers Scripts ReadWorkers Scripts Write
         properties:
           apiVersion:
             description: |-

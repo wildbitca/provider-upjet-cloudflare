@@ -88,6 +88,7 @@ type TrustDeviceSettingsObservation struct {
 	// Enable gateway proxy filtering on UDP.
 	GatewayUDPProxyEnabled *bool `json:"gatewayUdpProxyEnabled,omitempty" tf:"gateway_udp_proxy_enabled,omitempty"`
 
+	// (String) The ID of this resource.
 	ID *string `json:"id,omitempty" tf:"id,omitempty"`
 
 	// (Boolean) Enable installation of cloudflare managed root certificate.
