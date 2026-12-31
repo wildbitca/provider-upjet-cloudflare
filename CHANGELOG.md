@@ -20,6 +20,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   - `zero` `TrustGatewayPolicy` `ruleSettings`, `schedule` and `expiration` are no longer computed, so leaving one out now removes it from the policy.
   - `cloudflare` `Worker` `observability.agents` needs the account feature and plans an update on every run while set; leave it unset. The generated `Worker` examples leave it out, although the upstream documentation they are built from sets it.
   - `stream` `Key` imports now use `<account_id>/<key_id>`. The provider builds that import path from the existing account ID and external name and keeps the bare key ID for reads.
+  - `turnstile` `Widget` removes `direction`, `filter`, `order`, `page` and `perPage`; delete them from your manifests.
+  - Zero Trust MCP portal `servers` is now an ordered list: order is significant, so reordering the entries plans an update.
+  - `secretsstore` `StoreSecret` `scopes` are now validated at plan time. Accepted values: `access`, `agents`, `ai_gateway`, `containers`, `dex`, `websearch`, `workers`.
+  - Request pacing is on by default: 4 requests per second (burst 1), 4 retries and 1 to 30 seconds of backoff. The limit applies to each Terraform provider process, and this provider starts one per Terraform operation, so it does not cap the total rate of a provider pod or of an account. To override it, set `CLOUDFLARE_V5_RPS`, `CLOUDFLARE_V5_RETRIES`, `CLOUDFLARE_V5_MIN_BACKOFF` or `CLOUDFLARE_V5_MAX_BACKOFF` on the provider container through a `DeploymentRuntimeConfig` (setting RPS to `0` turns pacing off, and setting retries to `0` turns retries off).
+- Go moves from 1.27.4 to 1.27.5, OpenTofu from 1.13.9 to 1.13.14, golangci-lint from 2.15.0 to 2.16.0 and the runtime image from Alpine 3.24.4 to 3.25.1.
+- Libraries: `crossplane-runtime` 2.5.1, `crossplane/apis` 2.5.0, Kubernetes libraries 0.37.4, `grpc` 1.86.0, OpenTelemetry 1.48.0, `mergo` 1.1.0, `afero` 1.16.1 and `x/tools` 0.54.0.
+- Build and test tooling: the vendored `build/` directory is synced with `crossplane/build` 748c24dd, the Crossplane CLI moves to 2.5.1 (now downloaded from `cli.crossplane.io`), end-to-end tests run Crossplane 2.5.0 on kind 0.33.0, and the pinned GitHub Actions are updated.
 
 ### Fixed
 
