@@ -45,6 +45,14 @@ type fakeSettingServer struct {
 	patches map[string][]map[string]any
 }
 
+// writeJSON encodes v as the fake API response and fails the test if it cannot.
+func writeJSON(t *testing.T, w http.ResponseWriter, v any) {
+	t.Helper()
+	if err := json.NewEncoder(w).Encode(v); err != nil {
+		t.Errorf("cannot encode fake API response: %v", err)
+	}
+}
+
 func newFakeSettingServer(t *testing.T, initial map[string]any) *fakeSettingServer {
 	t.Helper()
 	f := &fakeSettingServer{
@@ -73,7 +81,7 @@ func newFakeSettingServer(t *testing.T, initial map[string]any) *fakeSettingServ
 				w.WriteHeader(http.StatusNotFound)
 				return
 			}
-			_ = json.NewEncoder(w).Encode(map[string]any{
+			writeJSON(t, w, map[string]any{
 				"success":  true,
 				"errors":   []any{},
 				"messages": []any{},
@@ -98,7 +106,7 @@ func newFakeSettingServer(t *testing.T, initial map[string]any) *fakeSettingServ
 			// Reject the upjet dynamicValueConversion envelope just like Cloudflare's API.
 			if m, isMap := body["value"].(map[string]any); isMap && len(m) == 2 && m["type"] != nil && m["value"] != nil {
 				w.WriteHeader(http.StatusBadRequest)
-				_ = json.NewEncoder(w).Encode(map[string]any{
+				writeJSON(t, w, map[string]any{
 					"success": false,
 					"errors":  []any{map[string]any{"code": 1007, "message": "Invalid value for zone setting " + settingID}},
 				})
@@ -108,7 +116,7 @@ func newFakeSettingServer(t *testing.T, initial map[string]any) *fakeSettingServ
 			if v, ok := body["value"]; ok {
 				f.values[settingID] = mergePatchValue(f.values[settingID], v)
 			}
-			_ = json.NewEncoder(w).Encode(map[string]any{
+			writeJSON(t, w, map[string]any{
 				"success":  true,
 				"errors":   []any{},
 				"messages": []any{},
