@@ -10,6 +10,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Added
 
 - CI runs `TestSecretsStoreRefresh` against the released Terraform provider binary (`make test.provider-binary`). It was skipped in every workflow because no binary was provided.
+- The OpenTofu download is checked against the release `SHA256SUMS`.
 
 ### Changed
 

@@ -184,12 +184,34 @@ publish.family:
 	@$(OK) Published all family packages
 
 # ====================================================================================
+# Setup OpenTofu for fetching provider schema (MPL-licensed drop-in replacement for Terraform)
+TOFU := $(TOOLS_HOST_DIR)/tofu-$(OPENTOFU_VERSION)
+TOFU_WORKDIR := $(WORK_DIR)/tofu
+TOFU_ZIP = tofu_$(OPENTOFU_VERSION)_$(SAFEHOST_PLATFORM).zip
+TOFU_DOWNLOAD_URL_PREFIX = https://github.com/opentofu/opentofu/releases/download/v$(OPENTOFU_VERSION)
+TERRAFORM_PROVIDER_SCHEMA := config/schema.json
+
+$(TOFU):
+	@$(INFO) installing opentofu $(HOSTOS)-$(HOSTARCH)
+	@mkdir -p $(TOOLS_HOST_DIR)/tmp-tofu
+	@curl -fsSL $(TOFU_DOWNLOAD_URL_PREFIX)/$(TOFU_ZIP) -o $(TOOLS_HOST_DIR)/tmp-tofu/$(TOFU_ZIP)
+	@curl -fsSL $(TOFU_DOWNLOAD_URL_PREFIX)/tofu_$(OPENTOFU_VERSION)_SHA256SUMS -o $(TOOLS_HOST_DIR)/tmp-tofu/SHA256SUMS
+	@cd $(TOOLS_HOST_DIR)/tmp-tofu && grep ' $(TOFU_ZIP)$$' SHA256SUMS | sha256sum -c -
+	@unzip $(TOOLS_HOST_DIR)/tmp-tofu/$(TOFU_ZIP) tofu -d $(TOOLS_HOST_DIR)/tmp-tofu
+	@mv $(TOOLS_HOST_DIR)/tmp-tofu/tofu $(TOFU)
+	@rm -fr $(TOOLS_HOST_DIR)/tmp-tofu
+	@$(OK) installing opentofu $(HOSTOS)-$(HOSTARCH)
+
+# ====================================================================================
 # Tests against the real Terraform provider binary
 #
 # TestSecretsStoreRefresh drives the released provider binary through OpenTofu
 # against a local fake Cloudflare API, so it needs no credentials. It skips when
 # the binary or tofu is missing, so this target provides both and fails unless
 # the test actually passed.
+#
+# Keep this below the TOFU definition: make expands prerequisites as it reads
+# the rule, so above it $(TOFU) is empty and tofu is never installed.
 
 PROVIDER_TEST_DIR = $(WORK_DIR)/provider-test/$(TERRAFORM_PROVIDER_VERSION)_$(SAFEHOST_PLATFORM)
 PROVIDER_TEST_ZIP = $(TERRAFORM_PROVIDER_DOWNLOAD_NAME)_$(TERRAFORM_PROVIDER_VERSION)_$(SAFEHOST_PLATFORM).zip
@@ -209,21 +231,6 @@ test.provider-binary: $(TOFU)
 	@$(OK) running provider binary tests
 
 .PHONY: test.provider-binary
-
-# ====================================================================================
-# Setup OpenTofu for fetching provider schema (MPL-licensed drop-in replacement for Terraform)
-TOFU := $(TOOLS_HOST_DIR)/tofu-$(OPENTOFU_VERSION)
-TOFU_WORKDIR := $(WORK_DIR)/tofu
-TERRAFORM_PROVIDER_SCHEMA := config/schema.json
-
-$(TOFU):
-	@$(INFO) installing opentofu $(HOSTOS)-$(HOSTARCH)
-	@mkdir -p $(TOOLS_HOST_DIR)/tmp-tofu
-	@curl -fsSL https://github.com/opentofu/opentofu/releases/download/v$(OPENTOFU_VERSION)/tofu_$(OPENTOFU_VERSION)_$(SAFEHOST_PLATFORM).zip -o $(TOOLS_HOST_DIR)/tmp-tofu/tofu.zip
-	@unzip $(TOOLS_HOST_DIR)/tmp-tofu/tofu.zip -d $(TOOLS_HOST_DIR)/tmp-tofu
-	@mv $(TOOLS_HOST_DIR)/tmp-tofu/tofu $(TOFU)
-	@rm -fr $(TOOLS_HOST_DIR)/tmp-tofu
-	@$(OK) installing opentofu $(HOSTOS)-$(HOSTARCH)
 
 $(TERRAFORM_PROVIDER_SCHEMA): $(TOFU)
 	@$(INFO) generating provider schema for $(TERRAFORM_PROVIDER_SOURCE) $(TERRAFORM_PROVIDER_VERSION)
