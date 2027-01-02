@@ -205,10 +205,10 @@ $(TOFU):
 # ====================================================================================
 # Tests against the real Terraform provider binary
 #
-# TestSecretsStoreRefresh drives the released provider binary through OpenTofu
-# against a local fake Cloudflare API, so it needs no credentials. It skips when
-# the binary or tofu is missing, so this target provides both and fails unless
-# the test actually passed.
+# The PROVIDER_TESTS drive the released provider binary through OpenTofu against
+# a local fake Cloudflare API, so they need no credentials. They skip when the
+# binary or tofu is missing, so this target provides both and fails unless every
+# one of them actually passed.
 #
 # Keep this below the TOFU definition: make expands prerequisites as it reads
 # the rule, so above it $(TOFU) is empty and tofu is never installed.
@@ -216,6 +216,7 @@ $(TOFU):
 PROVIDER_TEST_DIR = $(WORK_DIR)/provider-test/$(TERRAFORM_PROVIDER_VERSION)_$(SAFEHOST_PLATFORM)
 PROVIDER_TEST_ZIP = $(TERRAFORM_PROVIDER_DOWNLOAD_NAME)_$(TERRAFORM_PROVIDER_VERSION)_$(SAFEHOST_PLATFORM).zip
 PROVIDER_TEST_BINARY = $(PROVIDER_TEST_DIR)/$(TERRAFORM_NATIVE_PROVIDER_BINARY)
+PROVIDER_TESTS = TestSecretsStoreRefresh TestSecretsStorePlanAfterRefresh TestSecretsStoreLegacyExternalNameRecreate
 
 test.provider-binary: $(TOFU)
 	@$(INFO) running provider binary tests with $(TERRAFORM_PROVIDER_DOWNLOAD_NAME) $(TERRAFORM_PROVIDER_VERSION)
@@ -226,8 +227,10 @@ test.provider-binary: $(TOFU)
 	@unzip -q $(PROVIDER_TEST_DIR)/$(PROVIDER_TEST_ZIP) $(TERRAFORM_NATIVE_PROVIDER_BINARY) -d $(PROVIDER_TEST_DIR)
 	@ln -s $(TOFU) $(PROVIDER_TEST_DIR)/bin/tofu
 	@set -o pipefail; PATH="$(PROVIDER_TEST_DIR)/bin:$$PATH" CLOUDFLARE_PROVIDER_BIN="$(PROVIDER_TEST_BINARY)" ORIGINPULLS_PROVIDER_BIN= \
-		go test ./config -run '^TestSecretsStoreRefresh$$' -count=1 -v 2>&1 | tee $(PROVIDER_TEST_DIR)/test.log
-	@grep -q '^--- PASS: TestSecretsStoreRefresh ' $(PROVIDER_TEST_DIR)/test.log || $(FAIL)
+		go test ./config -run '^($(subst $(SPACE),|,$(PROVIDER_TESTS)))$$' -count=1 -v 2>&1 | tee $(PROVIDER_TEST_DIR)/test.log
+	@for t in $(PROVIDER_TESTS); do \
+		grep -q "^--- PASS: $$t " $(PROVIDER_TEST_DIR)/test.log || { echo "$$t did not pass"; exit 1; }; \
+	done
 	@$(OK) running provider binary tests
 
 .PHONY: test.provider-binary

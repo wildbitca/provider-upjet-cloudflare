@@ -11,6 +11,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - CI runs `TestSecretsStoreRefresh` against the released Terraform provider binary (`make test.provider-binary`). It was skipped in every workflow because no binary was provided.
 - The OpenTofu download is checked against the release `SHA256SUMS`.
+- The same CI step runs `TestSecretsStorePlanAfterRefresh` and `TestSecretsStoreLegacyExternalNameRecreate`. With provider 5.30.0 against a fake API, a refreshed `StoreSecret` plans no change. A `Store` with `force` unset and a policy that reaches `Plan` is not up to date (`force = false` is planned, and the apply fails on an inconsistent `.force`), and declaring `force` on a `Store` already in state plans its replacement. Keep `Store` on `Observe`, `LateInitialize` and leave `force` unset. The second test reproduces `400 secret_name_already_exists` with the external-name config of v2.0.0 and v2.0.1.
 
 ### Changed
 

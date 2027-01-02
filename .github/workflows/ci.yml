@@ -216,7 +216,7 @@ jobs:
 
       # Skipped by `make test`: it needs the Terraform provider binary. It runs
       # against a local fake API, so no Cloudflare credentials are involved.
-      - name: Run SecretsStore Refresh Test Against The Provider Binary
+      - name: Run SecretsStore Tests Against The Provider Binary
         run: make test.provider-binary
 
   local-deploy:
