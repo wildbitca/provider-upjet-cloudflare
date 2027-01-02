@@ -17,6 +17,11 @@ updates:
     groups:
       minor-and-patch:
         update-types: [minor, patch]
+    # controller-runtime 0.25.3 does not support k8s.io 0.38 (apimachinery 0.38 needs
+    # structured-merge-diff v7). Remove this rule when controller-runtime supports 0.38.
+    ignore:
+      - dependency-name: "k8s.io/*"
+        versions: [">= 0.38"]
     cooldown:
       default-days: 7
 
