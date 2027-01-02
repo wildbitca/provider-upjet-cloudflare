@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- CI runs `TestSecretsStoreRefresh` against the released Terraform provider binary (`make test.provider-binary`). It was skipped in every workflow because no binary was provided.
+
 ### Changed
 
 - The wrapped Terraform provider moves from cloudflare 5.29.0 to [5.30.0](https://github.com/cloudflare/terraform-provider-cloudflare/releases/tag/v5.30.0). Its upgrade notes apply. The ones that need action in Kubernetes:

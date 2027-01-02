@@ -214,6 +214,11 @@ jobs:
           flags: unittests
           files: _output/tests/linux_amd64/coverage.txt
 
+      # Skipped by `make test`: it needs the Terraform provider binary. It runs
+      # against a local fake API, so no Cloudflare credentials are involved.
+      - name: Run SecretsStore Refresh Test Against The Provider Binary
+        run: make test.provider-binary
+
   local-deploy:
     runs-on: ${{ fromJSON(vars.CI_RUNNER || '"ubuntu-24.04"') }}
     needs: detect-noop
